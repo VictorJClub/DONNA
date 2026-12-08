@@ -1,0 +1,42 @@
+<div class="custom__variant--picker">
+  {% for colorValue in product.metafields.custom.color.value %}
+    {% assign colorCount = forloop.length %}
+  {% endfor %}
+  <div class="custom__variant--option variant__option--swatch variant__color--swatch">
+    <div class="custom__variant--heading">
+      <div class="variant__head" title="Brunt nålestribet" style="cursor: default;">{{ 'general.theme.color' | t }}: <span></span></div>
+      <div class="variant__more">
+        <div class="block-seeall product-drawer-tabs-trigger-block" {{ block.shopify_attributes }}>
+          <sidebar-button>
+            <button
+              data-sidebar-button
+              class="product-drawer-tabs-trigger-link unstyled-button"
+              data-sidebar-id="product-information-sidebar-seeall-{{ product.id }}-{{ sectionId }}"
+              aria-label="{{ 'general.theme.see_all' | t }}"
+            >
+              <span>{{ 'general.theme.see_all' | t }} ({{ colorCount }})</span>
+            </button>
+          </sidebar-button>
+        </div>
+      </div>
+    </div>
+    <div class="variant__grid--small">
+      <ul>
+        {% for colorValue in product.metafields.custom.color.value limit: 7 %}
+          {% assign product_handle = colorValue %}
+          {%- assign featured_media = product_handle.selected_or_first_available_variant.featured_media | default: product_handle.featured_media -%}
+        <li>
+          <a href="{{ product_handle.url }}" title="{{ product_handle.title }}">
+            {% if product_handle.metafields.custom.color_image != blank %}
+              <img src="{{ product_handle.metafields.custom.color_image | img_url: "120x" }}" width="auto" height="auto" alt="{{ product_handle.title }}">
+            {% else %}
+              <img src="{{ featured_media | img_url: "120x" }}" width="auto" height="auto" alt="{{ product_handle.title }}">
+            {% endif %}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div><!-- /.variant__grid--small -->
+  </div><!-- /.custom__variant--option -->
+</div>
+  

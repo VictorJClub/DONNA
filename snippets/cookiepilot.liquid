@@ -1,0 +1,17 @@
+{%- liquid
+    assign hide_cookiepilot = false
+    assign is_editor_active = false
+    assign host_url = request.host | replace: "www.", ""
+
+    if content_for_header contains "Shopify.designMode"
+        assign is_editor_active = true
+    endif
+
+    if is_editor_active and settings.cookiepilot_show_in_editor == false
+        assign hide_cookiepilot = true
+    endif
+-%}
+
+{%- if settings.cookiepilot_active and hide_cookiepilot == false -%}
+<script type="text/javascript" charset="UTF-8" src="https://app.cookiepilot.dk/js/cookieconsent-{{- host_url -}}.min.js"></script>
+{%- endif -%}

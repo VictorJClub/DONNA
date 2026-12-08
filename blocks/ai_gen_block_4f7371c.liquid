@@ -1,0 +1,1017 @@
+{% doc %}
+  @prompt
+    Create a section named "Complete the look (Hero + 2×2 produkter)" with exact specifications: Left side hero image, right side 2×2 product grid matching hero height. On hover, show overlay button "Se produkt" that opens right-side drawer with product details, variant selection, and AJAX add to cart. Use font-family: halyard-display, sans-serif for all text. Apply .btn and .btn--solid/.btn--outline classes for consistent button styling. Include comprehensive settings: heading toggle, layout (hero_left/hero_right), hero_image with aspect ratio controls, product_list (max 4), gap controls, overlay opacity, button style selection. CSS Grid layout with responsive mobile stacking. Drawer functionality with variant selection, stock checking, money formatting using shop.money_format, focus management, and accessibility features. Scope all CSS with .section-{{ section.id }} and use CSS variables for customizable values. Include complete JavaScript for drawer interaction, product fetching via /products/handle.js, variant management, and cart addition via /cart/add.js with cart refresh events., billederne ksal være ved siden af hinanden så et mail bilelde 2x2 grid til højre for, main billedet skal automatisk tilpasses sig så man kan se hele billedet, lige nu går den ned i footteren vigtigt at den rykker alt længere ned hvis det er, Det fungere egentlig meget godt, jeg vil gerne rykke knappe ned i bunden af produkt billedet. og så må den godt fylde hele bunden af produkt billede når man hover over det., når man hover over knappen skal den ikke ændre farve, og der skal heller ikke være runde hjørner på den, der er noget farve når man hover på knappen til se produkt hvor den er mørk, den skal bare fjernes, hvis der ikke er en variation på produktet så skal den ikke være der i drawn altså så skal der kun være mulighed for at komme den i kurv, det er kun størrelse der skal komme frem i drawen som en drop down menu og så en kom i kurv knap, det er klasse, det er dog vigtigt at hvis produkt at 0 på lager i en størrelse så står der fx 40 (Udsolgt)
+    
+    yderligere vil jeg gerne have fjernet alle runde kanter rundt om billederne, den hvor der står udsolgt og der stod på lager før den skal bare fjernes, istedet så kom en beskrivelse ind fra produktet, i drawen, vil jeg gerne have der øverst er en titel på produktet bare produkt navnet.
+    
+    under der hvor de vælger størrelse skal der være en kom i kurv knap
+    
+    helt i bunden af drawen skal der være en beskrivelse af produktet som tages fra
+
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .complete-look-{{ ai_gen_id }} {
+    --gap: {{ block.settings.gap }}px;
+    --overlay-opacity: {{ block.settings.overlay_opacity | divided_by: 100.0 }};
+    font-family: halyard-display, sans-serif;
+    margin-bottom: 60px;
+    padding: {{ block.settings.section_padding_top }}px {{ block.settings.section_padding_right }}px {{ block.settings.section_padding_bottom }}px {{ block.settings.section_padding_left }}px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .complete-look-heading-{{ ai_gen_id }} {
+    margin-bottom: 24px;
+    font-family: halyard-display, sans-serif;
+    font-size:2rem;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .complete-look-content-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: {{ block.settings.hero_width }}% {{ 100 | minus: block.settings.hero_width }}%;
+    gap: var(--gap);
+    width: {{ block.settings.container_width }}%;
+    max-width: {{ block.settings.container_max_width }}px;
+    align-items: stretch;
+  }
+
+  .complete-look-content-{{ ai_gen_id }}--hero-right {
+    grid-template-columns: {{ 100 | minus: block.settings.hero_width }}% {{ block.settings.hero_width }}%;
+  }
+
+  .complete-look-content-{{ ai_gen_id }}--hero-right .complete-look-hero-{{ ai_gen_id }} {
+    order: 2;
+  }
+
+  .complete-look-hero-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .complete-look-hero-image-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    object-fit: {{ block.settings.hero_object_fit }};
+    display: block;
+  }
+
+  .complete-look-hero-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    background-color: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .complete-look-hero-placeholder-{{ ai_gen_id }} svg {
+    width: 100%;
+    height: 100%;
+    max-width: 200px;
+    max-height: 200px;
+  }
+
+  .complete-look-products-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: var(--gap);
+    height: 100%;
+  }
+
+  .complete-look-product-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .complete-look-product-{{ ai_gen_id }}:hover {
+    transform: scale(1.02);
+  }
+
+  .complete-look-product-image-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .complete-look-product-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    background-color: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .complete-look-product-placeholder-{{ ai_gen_id }} svg {
+    width: 60px;
+    height: 60px;
+  }
+
+  .complete-look-overlay-{{ ai_gen_id }} {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, var(--overlay-opacity)), rgba(0, 0, 0, 0));
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    padding: 0;
+    height: 100%;
+  }
+
+  .complete-look-product-{{ ai_gen_id }}:hover .complete-look-overlay-{{ ai_gen_id }} {
+    opacity: 1;
+  }
+
+  .complete-look-overlay-button-{{ ai_gen_id }} {
+    background-color: {{ block.settings.button_bg_color }};
+    color: {{ block.settings.button_text_color }};
+    border: none;
+    border-radius: 0;
+    padding: {{ block.settings.button_padding_y }}px 24px;
+    font-family: halyard-display, sans-serif;
+    font-size: {{ block.settings.button_font_size }}px;
+    font-weight: {{ block.settings.button_font_weight }};
+    cursor: pointer;
+    transition: none;
+    width: {{ block.settings.button_width }}%;
+    margin-bottom: {{ block.settings.button_margin_bottom }}px;
+    margin-left: {{ block.settings.button_margin_x }}px;
+    margin-right: {{ block.settings.button_margin_x }}px;
+    text-align: center;
+    align-self: flex-end;
+  }
+
+  .complete-look-overlay-button-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.button_bg_color }};
+    color: {{ block.settings.button_text_color }};
+  }
+
+  .complete-look-drawer-{{ ai_gen_id }} {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 400px;
+    height: 100vh;
+    background-color: #ffffff;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    transition: right 0.3s ease;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .complete-look-drawer-{{ ai_gen_id }}.active {
+    right: 0;
+  }
+
+  .complete-look-drawer-overlay-{{ ai_gen_id }} {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+
+  .complete-look-drawer-overlay-{{ ai_gen_id }}.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .complete-look-drawer-close-{{ ai_gen_id }} {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  .complete-look-drawer-content-{{ ai_gen_id }} {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 80px);
+  }
+
+  .complete-look-drawer-title-{{ ai_gen_id }} {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    flex-shrink: 0;
+  }
+
+  .complete-look-drawer-image-{{ ai_gen_id }} {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    margin-bottom: 20px;
+    flex-shrink: 0;
+  }
+
+  .complete-look-drawer-price-{{ ai_gen_id }} {
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+    flex-shrink: 0;
+  }
+
+  .complete-look-variant-selector-{{ ai_gen_id }} {
+    margin-bottom: 20px;
+    flex-shrink: 0;
+  }
+
+  .complete-look-variant-label-{{ ai_gen_id }} {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .complete-look-variant-select-{{ ai_gen_id }} {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: halyard-display, sans-serif;
+  }
+
+  .complete-look-add-to-cart-{{ ai_gen_id }} {
+    width: 100%;
+    margin-bottom: 20px;
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    border-radius: 0;
+    padding: 12px 24px;
+    font-family: halyard-display, sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .complete-look-add-to-cart-{{ ai_gen_id }}:hover {
+    background-color: #000000;
+    color: #ffffff;
+  }
+
+  .complete-look-add-to-cart-{{ ai_gen_id }}:disabled {
+    background-color: #cccccc;
+    color: #666666;
+    cursor: not-allowed;
+  }
+
+  .complete-look-drawer-description-{{ ai_gen_id }} {
+    font-size: {{ block.settings.description_font_size }}px;
+    line-height: 1.5;
+    color: #666;
+    flex-grow: 1;
+    overflow-y: auto;
+  }
+
+  @media screen and (max-width: 768px) {
+    .complete-look-{{ ai_gen_id }} {
+      margin-bottom: 40px;
+      padding: {{ block.settings.section_padding_top_mobile }}px {{ block.settings.section_padding_right_mobile }}px {{ block.settings.section_padding_bottom_mobile }}px {{ block.settings.section_padding_left_mobile }}px;
+    }
+
+    .complete-look-content-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+      gap: calc(var(--gap) / 2);
+      width: {{ block.settings.container_width_mobile }}%;
+    }
+
+    .complete-look-content-{{ ai_gen_id }}--hero-right .complete-look-hero-{{ ai_gen_id }} {
+      order: 0;
+    }
+
+    .complete-look-hero-image-{{ ai_gen_id }} {
+      height: {{ block.settings.hero_height_mobile }}px;
+    }
+
+    .complete-look-hero-placeholder-{{ ai_gen_id }} {
+      height: {{ block.settings.hero_height_mobile }}px;
+    }
+
+    .complete-look-products-{{ ai_gen_id }} {
+      height: {{ block.settings.hero_height_mobile }}px;
+    }
+
+    .complete-look-drawer-{{ ai_gen_id }} {
+      width: 100%;
+      right: -100%;
+    }
+
+    .complete-look-overlay-{{ ai_gen_id }} {
+      padding: 0;
+      height: 100%;
+    }
+  }
+{% endstyle %}
+
+<complete-look-{{ ai_gen_id }}
+  class="complete-look-{{ ai_gen_id }}"
+  {{ block.shopify_attributes }}
+>
+  {% if block.settings.show_heading and block.settings.heading != blank %}
+    <h2 class="complete-look-heading-{{ ai_gen_id }}">{{ block.settings.heading }}</h2>
+  {% endif %}
+
+  <div class="complete-look-content-{{ ai_gen_id }} complete-look-content-{{ ai_gen_id }}--{{ block.settings.layout }}">
+    <div class="complete-look-hero-{{ ai_gen_id }}">
+      {% if block.settings.hero_image %}
+        <img
+          src="{{ block.settings.hero_image | image_url: width: 800 }}"
+          alt="{{ block.settings.hero_image.alt | escape }}"
+          class="complete-look-hero-image-{{ ai_gen_id }}"
+          loading="lazy"
+          width="{{ block.settings.hero_image.width }}"
+          height="{{ block.settings.hero_image.height }}"
+        >
+      {% else %}
+        <div class="complete-look-hero-placeholder-{{ ai_gen_id }}">
+          {{ 'hero-apparel-1' | placeholder_svg_tag }}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="complete-look-products-{{ ai_gen_id }}">
+      {% for product in block.settings.product_list limit: 4 %}
+        <div
+          class="complete-look-product-{{ ai_gen_id }}"
+          data-product-handle="{{ product.handle }}"
+          data-product-id="{{ product.id }}"
+        >
+          {% if product.featured_image %}
+            <img
+              src="{{ product.featured_image | image_url: width: 400 }}"
+              alt="{{ product.featured_image.alt | escape }}"
+              class="complete-look-product-image-{{ ai_gen_id }}"
+              loading="lazy"
+              width="{{ product.featured_image.width }}"
+              height="{{ product.featured_image.height }}"
+            >
+          {% else %}
+            <div class="complete-look-product-placeholder-{{ ai_gen_id }}">
+              {{ 'product-apparel-1' | placeholder_svg_tag }}
+            </div>
+          {% endif %}
+
+          <div class="complete-look-overlay-{{ ai_gen_id }}">
+            <button class="complete-look-overlay-button-{{ ai_gen_id }}">
+              {{ block.settings.button_text }}
+            </button>
+          </div>
+        </div>
+      {% else %}
+        {% for i in (1..4) %}
+          <div class="complete-look-product-placeholder-{{ ai_gen_id }}">
+            {{ 'product-apparel-1' | placeholder_svg_tag }}
+          </div>
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="complete-look-drawer-overlay-{{ ai_gen_id }}"></div>
+
+  <div class="complete-look-drawer-{{ ai_gen_id }}">
+    <button class="complete-look-drawer-close-{{ ai_gen_id }}" aria-label="Close drawer">×</button>
+    <div class="complete-look-drawer-content-{{ ai_gen_id }}">
+      <h3 class="complete-look-drawer-title-{{ ai_gen_id }}"></h3>
+      <img class="complete-look-drawer-image-{{ ai_gen_id }}" alt="">
+      <div class="complete-look-drawer-price-{{ ai_gen_id }}"></div>
+      <div class="complete-look-variant-selector-{{ ai_gen_id }}" style="display: none;">
+        <label class="complete-look-variant-label-{{ ai_gen_id }}" for="variant-select-{{ ai_gen_id }}">
+          Størrelse
+        </label>
+        <select class="complete-look-variant-select-{{ ai_gen_id }}" id="variant-select-{{ ai_gen_id }}"></select>
+      </div>
+
+      <button class="complete-look-add-to-cart-{{ ai_gen_id }}" disabled>
+        Tilføj til kurv
+      </button>
+
+      <div class="complete-look-drawer-description-{{ ai_gen_id }}"></div>
+    </div>
+  </div>
+</complete-look-{{ ai_gen_id }}>
+
+<script>
+(function() {
+  class CompleteLook{{ ai_gen_id }} extends HTMLElement {
+    constructor() {
+      super();
+      this.drawer = this.querySelector('.complete-look-drawer-{{ ai_gen_id }}');
+      this.drawerOverlay = this.querySelector('.complete-look-drawer-overlay-{{ ai_gen_id }}');
+      this.drawerClose = this.querySelector('.complete-look-drawer-close-{{ ai_gen_id }}');
+      this.drawerContent = this.querySelector('.complete-look-drawer-content-{{ ai_gen_id }}');
+      this.variantSelector = this.querySelector('.complete-look-variant-selector-{{ ai_gen_id }}');
+      this.variantSelect = this.querySelector('.complete-look-variant-select-{{ ai_gen_id }}');
+      this.addToCartBtn = this.querySelector('.complete-look-add-to-cart-{{ ai_gen_id }}');
+      this.currentProduct = null;
+      this.currentVariant = null;
+    }
+
+    connectedCallback() {
+      this.setupEventListeners();
+    }
+
+    setupEventListeners() {
+      this.querySelectorAll('.complete-look-product-{{ ai_gen_id }}').forEach(product => {
+        product.addEventListener('click', (e) => {
+          const handle = product.dataset.productHandle;
+          if (handle) {
+            this.openDrawer(handle);
+          }
+        });
+      });
+
+      this.drawerClose.addEventListener('click', () => this.closeDrawer());
+      this.drawerOverlay.addEventListener('click', () => this.closeDrawer());
+
+      this.variantSelect.addEventListener('change', () => {
+        this.updateVariantInfo();
+      });
+
+      this.addToCartBtn.addEventListener('click', () => {
+        this.addToCart();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && this.drawer.classList.contains('active')) {
+          this.closeDrawer();
+        }
+      });
+    }
+
+    async openDrawer(productHandle) {
+      try {
+        const response = await fetch(`/products/${productHandle}.js`);
+        const product = await response.json();
+        this.currentProduct = product;
+        this.populateDrawer(product);
+        this.drawer.classList.add('active');
+        this.drawerOverlay.classList.add('active');
+        this.drawerClose.focus();
+      } catch (error) {
+        console.error('Error fetching product:', error);
+      }
+    }
+
+    closeDrawer() {
+      this.drawer.classList.remove('active');
+      this.drawerOverlay.classList.remove('active');
+      this.addToCartBtn.textContent = 'Tilføj til kurv';
+      this.addToCartBtn.disabled = false;
+    }
+
+    populateDrawer(product) {
+      const image = this.drawerContent.querySelector('.complete-look-drawer-image-{{ ai_gen_id }}');
+      const title = this.drawerContent.querySelector('.complete-look-drawer-title-{{ ai_gen_id }}');
+      const price = this.drawerContent.querySelector('.complete-look-drawer-price-{{ ai_gen_id }}');
+      const description = this.drawerContent.querySelector('.complete-look-drawer-description-{{ ai_gen_id }}');
+
+      title.textContent = product.title;
+
+      if (product.featured_image) {
+        image.src = product.featured_image;
+        image.alt = product.title;
+      }
+
+      price.innerHTML = this.formatMoney(product.price);
+      
+      if (product.description) {
+        description.innerHTML = product.description;
+      } else {
+        description.innerHTML = '';
+      }
+
+      const sizeOptions = product.options.find(option => 
+        option.name.toLowerCase() === 'size' ||
+        option.name.toLowerCase() === 'størrelse'
+      );
+
+      if (sizeOptions && product.variants.length > 1) {
+        this.variantSelector.style.display = 'block';
+        this.populateVariants(product.variants);
+        this.updateVariantInfo();
+      } else {
+        this.variantSelector.style.display = 'none';
+        this.currentVariant = product.variants[0];
+        this.updateAddToCartButton(product.variants[0]);
+      }
+    }
+
+    populateVariants(variants) {
+      this.variantSelect.innerHTML = '';
+      variants.forEach(variant => {
+        const option = document.createElement('option');
+        option.value = variant.id;
+        
+        let optionText = variant.title;
+        if (variant.inventory_quantity !== undefined && variant.inventory_quantity <= 0) {
+          optionText += ' (Udsolgt)';
+        }
+        
+        option.textContent = optionText;
+        option.dataset.price = variant.price;
+        option.dataset.available = variant.available;
+        option.dataset.inventoryQuantity = variant.inventory_quantity || 0;
+        this.variantSelect.appendChild(option);
+      });
+    }
+
+    updateVariantInfo() {
+      const selectedOption = this.variantSelect.selectedOptions[0];
+      if (!selectedOption) return;
+
+      const variantId = selectedOption.value;
+      this.currentVariant = this.currentProduct.variants.find(v => v.id == variantId);
+
+      const price = this.drawerContent.querySelector('.complete-look-drawer-price-{{ ai_gen_id }}');
+      price.innerHTML = this.formatMoney(selectedOption.dataset.price);
+
+      const variant = {
+        available: selectedOption.dataset.available === 'true',
+        inventory_quantity: parseInt(selectedOption.dataset.inventoryQuantity)
+      };
+      this.updateAddToCartButton(variant);
+    }
+
+    updateAddToCartButton(variant) {
+      const isAvailable = variant.available && variant.inventory_quantity > 0;
+      this.addToCartBtn.disabled = !isAvailable;
+    }
+
+    async addToCart() {
+      let variantId;
+      if (this.variantSelector.style.display === 'none') {
+        variantId = this.currentProduct.variants[0].id;
+      } else {
+        variantId = this.currentVariant ? this.currentVariant.id : this.variantSelect.value;
+      }
+      
+      if (!variantId) {
+        console.error('No variant selected');
+        return;
+      }
+
+      try {
+        this.addToCartBtn.disabled = true;
+        this.addToCartBtn.textContent = 'Tilføjer...';
+
+        const formData = new FormData();
+        formData.append('id', variantId);
+        formData.append('quantity', '1');
+
+        const response = await fetch('/cart/add.js', {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest'
+          },
+          body: formData
+        });
+
+        if (response.ok) {
+          const result = await response.json();
+          this.addToCartBtn.textContent = 'Tilføjet!';
+          
+          document.dispatchEvent(new CustomEvent('cart:refresh'));
+          document.dispatchEvent(new CustomEvent('cart:updated', { detail: result }));
+          
+          setTimeout(() => {
+            this.closeDrawer();
+          }, 1000);
+        } else {
+          const errorText = await response.text();
+          let errorMessage = 'Failed to add to cart';
+          
+          try {
+            const errorData = JSON.parse(errorText);
+            errorMessage = errorData.message || errorData.description || errorMessage;
+          } catch (e) {
+            console.error('Error parsing response:', errorText);
+          }
+          
+          throw new Error(errorMessage);
+        }
+      } catch (error) {
+        console.error('Error adding to cart:', error);
+        this.addToCartBtn.textContent = 'Fejl - prøv igen';
+        setTimeout(() => {
+          this.addToCartBtn.textContent = 'Tilføj til kurv';
+          this.addToCartBtn.disabled = false;
+        }, 2000);
+      }
+    }
+
+    formatMoney(cents) {
+      const amount = cents / 100;
+      return new Intl.NumberFormat('da-DK', {
+        style: 'currency',
+        currency: 'DKK'
+      }).format(amount);
+    }
+  }
+
+  customElements.define('complete-look-{{ ai_gen_id }}', CompleteLook{{ ai_gen_id }});
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Complete the look",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Container size"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "min": 60,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Container width",
+      "default": 90
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "min": 800,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "label": "Max container width",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "container_width_mobile",
+      "min": 80,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Mobile container width",
+      "default": 95
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "section_padding_right",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Right padding",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "section_padding_left",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Left padding",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Mobile padding"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Top padding mobile",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "section_padding_right_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Right padding mobile",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom padding mobile",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "section_padding_left_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Left padding mobile",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "label": "Show heading",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading text",
+      "default": "Complete the look"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Hero position",
+      "options": [
+        {
+          "value": "hero_left",
+          "label": "Hero left"
+        },
+        {
+          "value": "hero_right",
+          "label": "Hero right"
+        }
+      ],
+      "default": "hero_left"
+    },
+    {
+      "type": "range",
+      "id": "hero_width",
+      "min": 30,
+      "max": 70,
+      "step": 5,
+      "unit": "%",
+      "label": "Hero width",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "min": 0,
+      "max": 40,
+      "step": 4,
+      "unit": "px",
+      "label": "Gap between elements",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Hero image"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image"
+    },
+    {
+      "type": "range",
+      "id": "hero_height_mobile",
+      "min": 200,
+      "max": 600,
+      "step": 20,
+      "unit": "px",
+      "label": "Mobile hero height",
+      "default": 400
+    },
+    {
+      "type": "select",
+      "id": "hero_object_fit",
+      "label": "Image fit",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Cover"
+        },
+        {
+          "value": "contain",
+          "label": "Contain"
+        },
+        {
+          "value": "fill",
+          "label": "Fill"
+        }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "header",
+      "content": "Products"
+    },
+    {
+      "type": "product_list",
+      "id": "product_list",
+      "label": "Products",
+      "limit": 4
+    },
+    {
+      "type": "header",
+      "content": "Overlay"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay opacity",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Button style"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Se produkt"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Text color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "button_padding_y",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Vertical padding",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "button_font_weight",
+      "label": "Font weight",
+      "options": [
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Normal"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "range",
+      "id": "button_width",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Button width",
+      "default": 90
+    },
+    {
+      "type": "range",
+      "id": "button_margin_bottom",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Bottom margin",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "button_margin_x",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Side margins",
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "Drawer description"
+    },
+    {
+      "type": "range",
+      "id": "description_font_size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Description font size",
+      "default": 14
+    }
+  ],
+  "presets": [
+    {
+      "name": "Complete the look"
+    }
+  ]
+}
+{% endschema %}

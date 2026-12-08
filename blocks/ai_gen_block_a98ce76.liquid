@@ -1,0 +1,564 @@
+{% doc %}
+  @prompt
+    Create a customizable article header section with the following elements: a genre title in italics at the top, reading time text, main headline, author name, and publication date. All text should use Halyard Display font family. Include settings to control text size and alignment/centering for each element. The layout should match a magazine-style article header with clean typography and proper spacing between elements., den skal bare være screen with, kan jeg få det sådan at efter jeg har skrevet genre så kan jeg justere størrelse og andet, jeg vil gerne have muligehden for at vælge farve
+    
+    jeg vil geren have de muligheder efter alle tekster, kan vi lave en der styrer padding i mellem dem alle jeg vil gerne have der er lige stor padding i mellem alt som jeg selv kan styre
+    
+    alt andet er klasse, efter hver tekst vil jeg OGSÅ gerne have muligheden for at besteme det skal være fed skrift eller ej
+    og om det skal være thing, normal osv
+
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-article-header-{{ ai_gen_id }} {
+    padding: 30px 20px 10 20px;
+    width: 100%;
+    margin: 0 auto;
+    font-family: 'Halyard Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .ai-article-header__genre-{{ ai_gen_id }} {
+    font-style: italic;
+    font-size: {{ block.settings.genre_font_size }}px;
+    text-align: {{ block.settings.genre_alignment }};
+    color: {{ block.settings.genre_color }};
+    margin-bottom: {{ block.settings.element_spacing }}px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: {{ block.settings.genre_font_weight }};
+  }
+
+  .ai-article-header__reading-time-{{ ai_gen_id }} {
+    font-size: {{ block.settings.reading_time_font_size }}px;
+    text-align: {{ block.settings.reading_time_alignment }};
+    color: {{ block.settings.reading_time_color }};
+    margin-bottom: {{ block.settings.element_spacing }}px;
+    font-weight: {{ block.settings.reading_time_font_weight }};
+  }
+
+  .ai-article-header__headline-{{ ai_gen_id }} {
+    font-size: {{ block.settings.headline_font_size }}px;
+    text-align: {{ block.settings.headline_alignment }};
+    color: {{ block.settings.headline_color }};
+    margin-bottom: {{ block.settings.element_spacing }}px;
+    font-weight: {{ block.settings.headline_font_weight }};
+    line-height: 1.2;
+  }
+
+  .ai-article-header__meta-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: {{ block.settings.element_spacing }}px;
+  }
+
+  .ai-article-header__author-{{ ai_gen_id }} {
+    font-size: {{ block.settings.author_font_size }}px;
+    text-align: {{ block.settings.author_alignment }};
+    color: {{ block.settings.author_color }};
+    font-weight: {{ block.settings.author_font_weight }};
+  }
+
+  .ai-article-header__date-{{ ai_gen_id }} {
+    font-size: {{ block.settings.date_font_size }}px;
+    text-align: {{ block.settings.date_alignment }};
+    color: {{ block.settings.date_color }};
+    font-weight: {{ block.settings.date_font_weight }};
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-article-header-{{ ai_gen_id }} {
+      padding: 24px 16px;
+    }
+
+    .ai-article-header__genre-{{ ai_gen_id }} {
+      font-size: {{ block.settings.genre_font_size | times: 0.9 }}px;
+    }
+
+    .ai-article-header__reading-time-{{ ai_gen_id }} {
+      font-size: {{ block.settings.reading_time_font_size | times: 0.9 }}px;
+    }
+
+    .ai-article-header__headline-{{ ai_gen_id }} {
+      font-size: {{ block.settings.headline_font_size | times: 0.8 }}px;
+    }
+
+    .ai-article-header__author-{{ ai_gen_id }} {
+      font-size: {{ block.settings.author_font_size | times: 0.9 }}px;
+    }
+
+    .ai-article-header__date-{{ ai_gen_id }} {
+      font-size: {{ block.settings.date_font_size | times: 0.9 }}px;
+    }
+  }
+{% endstyle %}
+
+<article class="ai-article-header-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  {% if block.settings.genre_text != blank %}
+    <div class="ai-article-header__genre-{{ ai_gen_id }}">
+      {{ block.settings.genre_text }}
+    </div>
+  {% endif %}
+
+  {% if block.settings.reading_time != blank %}
+    <div class="ai-article-header__reading-time-{{ ai_gen_id }}">
+      {{ block.settings.reading_time }}
+    </div>
+  {% endif %}
+
+  {% if block.settings.headline != blank %}
+    <h1 class="ai-article-header__headline-{{ ai_gen_id }}">
+      {{ block.settings.headline }}
+    </h1>
+  {% endif %}<div class="ai-article-header__meta-{{ ai_gen_id }}">
+    {% if block.settings.author_name != blank %}
+      <div class="ai-article-header__author-{{ ai_gen_id }}">
+        By {{ block.settings.author_name }}
+      </div>
+    {% endif %}
+
+    {% if block.settings.publication_date != blank %}
+      <div class="ai-article-header__date-{{ ai_gen_id }}">
+        {{ block.settings.publication_date }}
+      </div>
+    {% endif %}
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Article header",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "element_spacing",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Spacing between elements",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Genre"
+    },
+    {
+      "type": "text",
+      "id": "genre_text",
+      "label": "Text",
+      "default": "Technology"
+    },
+    {
+      "type": "range",
+      "id": "genre_font_size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "genre_alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "genre_font_weight",
+      "label": "Font weight",
+      "options": [
+        {
+          "value": "100",
+          "label": "Thin"
+        },
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Normal"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "900",
+          "label": "Black"
+        }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "color",
+      "id": "genre_color",
+      "label": "Text color",
+      "default": "#666666"
+    },
+    {
+      "type": "header",
+      "content": "Reading time"
+    },
+    {
+      "type": "text",
+      "id": "reading_time",
+      "label": "Text",
+      "default": "5 min read"
+    },
+    {
+      "type": "range",
+      "id": "reading_time_font_size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "reading_time_alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "reading_time_font_weight",
+      "label": "Font weight",
+      "options": [
+        {
+          "value": "100",
+          "label": "Thin"
+        },
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Normal"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "900",
+          "label": "Black"
+        }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "color",
+      "id": "reading_time_color",
+      "label": "Text color",
+      "default": "#888888"
+    },
+    {
+      "type": "header",
+      "content": "Headline"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Text",
+      "default": "The Future of Digital Innovation"
+    },
+    {
+      "type": "range",
+      "id": "headline_font_size",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "label": "Font size",
+      "default": 48
+    },
+    {
+      "type": "select",
+      "id": "headline_alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "headline_font_weight",
+      "label": "Font weight",
+      "options": [
+        {
+          "value": "100",
+          "label": "Thin"
+        },
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Normal"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "900",
+          "label": "Black"
+        }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "color",
+      "id": "headline_color",
+      "label": "Text color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Author"
+    },
+    {
+      "type": "text",
+      "id": "author_name",
+      "label": "Name",
+      "default": "Jane Smith"
+    },
+    {
+      "type": "range",
+      "id": "author_font_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "author_alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "author_font_weight",
+      "label": "Font weight",
+      "options": [
+        {
+          "value": "100",
+          "label": "Thin"
+        },
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Normal"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "900",
+          "label": "Black"
+        }
+      ],
+      "default": "500"
+    },
+    {
+      "type": "color",
+      "id": "author_color",
+      "label": "Text color",
+      "default": "#333333"
+    },
+    {
+      "type": "header",
+      "content": "Publication date"
+    },
+    {
+      "type": "text",
+      "id": "publication_date",
+      "label": "Date",
+      "default": "March 15, 2024"
+    },
+    {
+      "type": "range",
+      "id": "date_font_size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 14
+    },
+    {
+      "type": "select",
+      "id": "date_alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "date_font_weight",
+      "label": "Font weight",
+      "options": [
+        {
+          "value": "100",
+          "label": "Thin"
+        },
+        {
+          "value": "300",
+          "label": "Light"
+        },
+        {
+          "value": "400",
+          "label": "Normal"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "900",
+          "label": "Black"
+        }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "color",
+      "id": "date_color",
+      "label": "Text color",
+      "default": "#666666"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Article header"
+    }
+  ],
+  "tag": null
+}
+{% endschema %}

@@ -1,0 +1,764 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "9b530564-abda-4046-a063-19e14830edf5": {
+      "type": "custom-liquid",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "custom_liquid": "<div id=\"section3\"></div>"
+      }
+    },
+    "ss_hero_15_Jg8C3G": {
+      "type": "ss-hero-15",
+      "blocks": {
+        "review_n3FtCW": {
+          "type": "review",
+          "settings": {
+            "stars_count": 5,
+            "stars_size": 20,
+            "stars_size_mobile": 14,
+            "review": "Betroet af mere end 30.000 danskere",
+            "review_custom": false,
+            "review_font": "josefin_sans_n4",
+            "review_size": 18,
+            "review_size_mobile": 14,
+            "review_height": 130,
+            "review_mt": 0,
+            "review_mt_mobile": 0,
+            "stars_color": "#ff6102",
+            "review_color": "#ffffff"
+          }
+        },
+        "heading_yGCamw": {
+          "type": "heading",
+          "settings": {
+            "heading": "<h1>Black Week i butikkerne</h1>",
+            "heading_custom": true,
+            "heading_font": "josefin_sans_n4",
+            "heading_size": 60,
+            "heading_size_mobile": 32,
+            "heading_height": 130,
+            "heading_mt": 20,
+            "heading_mt_mobile": 8,
+            "heading_color": "#ffffff"
+          }
+        },
+        "text_w9pdxH": {
+          "type": "text",
+          "settings": {
+            "text": "<p style=\"background-color:black;color:white;\">Book en tid i en af vores butikker mellem d. 23. &amp; 30. november og få Black Friday priser før tid. <br><br>Besøget er naturligvis gratis og uforpligtende. Begrænsede tider, tidsbooking er påkrævet. </p>",
+            "text_custom": false,
+            "text_font": "josefin_sans_n4",
+            "text_size": 22,
+            "text_size_mobile": 18,
+            "text_height": 140,
+            "text_mt": 20,
+            "text_mt_mobile": 8,
+            "text_color": "#ffffff"
+          }
+        },
+        "text_W8UtLb": {
+          "type": "text",
+          "settings": {
+            "text": "<!-- Calendly inline widget begin -->\n<div class=\"calendly-inline-widget\" data-url=\"https://calendly.com/d/cpyd-64h-7mt?hide_event_type_details=1&amp;hide_gdpr_banner=1&amp;background_color=000000&amp;text_color=ffffff&amp;primary_color=ff6100\" style=\"min-width:320px;height:400px;\"></div>\n<script type=\"text/javascript\" src=\"https://assets.calendly.com/assets/external/widget.js\" async=\"\"></script>\n<!-- Calendly inline widget end -->",
+            "text_custom": false,
+            "text_font": "josefin_sans_n4",
+            "text_size": 20,
+            "text_size_mobile": 20,
+            "text_height": 150,
+            "text_mt": 20,
+            "text_mt_mobile": 8,
+            "text_color": "#ffffff"
+          }
+        },
+        "button_bEMTXn": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button": "Shop Now",
+            "url": "",
+            "button_custom": false,
+            "button_font": "josefin_sans_n4",
+            "button_size": 14,
+            "button_size_mobile": 14,
+            "button_height": 100,
+            "button_padding_vertical": 16,
+            "button_padding_vertical_mobile": 16,
+            "button_padding_horizontal": 20,
+            "button_padding_horizontal_mobile": 20,
+            "button_radius": 100,
+            "button_border_thickness": 1,
+            "button_mt": 40,
+            "button_mt_mobile": 20,
+            "button_style": "outline",
+            "use_shadow": false,
+            "button_color": "#ffffff",
+            "button_hover_color": "#ffffff",
+            "button_bg_color": "#f93822",
+            "button_bg_hover_color": "#f93822",
+            "button_border_color": "#f93822",
+            "button_border_hover_color": "#f93822"
+          }
+        },
+        "tag_6edrzf": {
+          "type": "tag",
+          "disabled": true,
+          "settings": {
+            "item_mt": 20,
+            "item_mt_mobile": 20,
+            "item_gap": 8,
+            "item_gap_mobile": 8,
+            "icon": "shop",
+            "icon_size": 18,
+            "icon_size_mobile": 18,
+            "tag": "Tag",
+            "text_custom": false,
+            "text_font": "josefin_sans_n4",
+            "text_size": 16,
+            "text_size_mobile": 14,
+            "text_height": 130,
+            "icon_color": "#ffffff",
+            "text_color": "#000000"
+          }
+        },
+        "text_fBd9fU": {
+          "type": "text",
+          "settings": {
+            "text": "<a href=\"#section5\" style=\"color: white;\">Se et sneak peak på tilbuddene</a>",
+            "text_custom": false,
+            "text_font": "josefin_sans_n4",
+            "text_size": 20,
+            "text_size_mobile": 20,
+            "text_height": 150,
+            "text_mt": 20,
+            "text_mt_mobile": 8,
+            "text_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "review_n3FtCW",
+        "heading_yGCamw",
+        "text_w9pdxH",
+        "text_W8UtLb",
+        "button_bEMTXn",
+        "tag_6edrzf",
+        "text_fBd9fU"
+      ],
+      "settings": {
+        "hero_height": "fixed_height",
+        "hero_fixed_height": 1000,
+        "body_position": "text_video",
+        "body_position_mobile": "text_video",
+        "body_gap": 8,
+        "body_gap_mobile": 10,
+        "content_radius": 0,
+        "content_align": "left",
+        "content_align_mobile": "center",
+        "content_vertical_align": "start",
+        "content_padding_vertical": 100,
+        "content_padding_vertical_mobile": 36,
+        "content_padding_horizontal": 100,
+        "content_padding_horizontal_mobile": 14,
+        "video_url": "",
+        "video_width": 44,
+        "video_ratio_mobile": "portrait",
+        "video_autoplay": true,
+        "video_button_play_text": "Play",
+        "video_button_pause_text": "Pause",
+        "video_button_text_custom": false,
+        "video_button_text_font": "josefin_sans_n4",
+        "video_button_text_size": 14,
+        "video_button_text_size_mobile": 14,
+        "video_button_text_height": 100,
+        "video_button_padding_vertical": 8,
+        "video_button_padding_vertical_mobile": 8,
+        "video_button_padding_horizontal": 16,
+        "video_button_padding_horizontal_mobile": 16,
+        "video_button_radius": 100,
+        "video_button_border_thickness": 0,
+        "use_play_shadow": true,
+        "content_bg": "#000000",
+        "video_button_text_color": "#000000",
+        "video_button_text_color_hover": "#000000",
+        "video_button_bg_color": "#ffffff",
+        "video_button_border_color": "#ffffff",
+        "video_button_border_color_hover": "#ffffff",
+        "video_button_shadow_color": "#ff6102",
+        "background_color": "#ffffff",
+        "background_gradient": "",
+        "border_color": "#000000",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "margin_horizontal": 0,
+        "margin_horizontal_mobile": 0,
+        "padding_top": 12,
+        "padding_bottom": 12,
+        "padding_horizontal": 1,
+        "padding_horizontal_mobile": 1.5,
+        "full_width": true,
+        "content_width": 1200,
+        "border_thickness": 0,
+        "section_radius": 0,
+        "lazy": true
+      }
+    },
+    "9aa31f50-292c-46f5-845c-ef2ded6368e3": {
+      "type": "split-image-banner",
+      "disabled": true,
+      "custom_css": [
+        ".btn--solid {background: #14213d;}",
+        "h1,.h1 {font-size: var(--gsc-heading-1-mobile-font-size); line-height: var(--gsc-heading-1-mobile-line-height); font-weight: ; margin-top: 0px !important;}"
+      ],
+      "settings": {
+        "color_scheme": "custom-2",
+        "enable_background_around_container": true,
+        "container_size": "full-screen",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "desktop_height": 1120,
+        "image_proportion": 50,
+        "content_wrapper_width": 30,
+        "desktop_left_img": "shopify://shop_images/Besoeg_butik.jpg",
+        "mobile_left_img": "shopify://shop_images/Besoeg_butik.jpg",
+        "desktop_right_img": "shopify://shop_images/The_Suit_Club_1.1.1.jpg",
+        "caption": "",
+        "title": "Besøg vores butikker",
+        "text": "<p>I vores butikker i Aarhus, København & Odense, kan du opleve vores mange særprægede jakkesæt, finde inspiration og prøve dem på egen krop. Besøget er naturligvis gratis og uforpligtende.<br/><br/><strong>Book tid herunder, og vi sætter tiden af til at rådgive dig/jer. Tidsbooking er påkrævet.</strong></p><p> </p>",
+        "heading_size": "h1",
+        "body_size": "body3",
+        "content_max_width": 400,
+        "desktop_content_align": "center",
+        "mobile_content_align": "center",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_style": "solid"
+      }
+    },
+    "5c971b21-2d40-46a3-b058-7368fce46e36": {
+      "type": "images-with-text",
+      "blocks": {
+        "template--18912909918543__5c971b21-2d40-46a3-b058-7368fce46e36-1684833390dbfc8f9f-0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/The_Suit_Club_1.1.1.jpg"
+          }
+        },
+        "ee2896ac-0a2c-41c8-8f19-09479a4f48ab": {
+          "type": "image",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "template--18912909918543__5c971b21-2d40-46a3-b058-7368fce46e36-1684833390dbfc8f9f-0",
+        "ee2896ac-0a2c-41c8-8f19-09479a4f48ab"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48,
+        "content_layout": "left",
+        "image_layout": "grid",
+        "img_ratio": 1.2,
+        "rotate_images": false,
+        "icon": "address-pin",
+        "subheading": "",
+        "heading": "Besøg vores showrooms",
+        "body": "<p>Share information about your brand with your customers. Describe a product, make announcements or welcome customers to your store.</p><p></p><p></p>",
+        "heading_size": "h2",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 780,
+        "first_button_text": "Book tid Aarhus",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "Book tid København",
+        "second_button_link": "",
+        "second_button_style": "solid"
+      }
+    },
+    "custom_liquid_BkfKyD": {
+      "type": "custom-liquid",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "custom_liquid": "<div id=\"section5\"></div>"
+      }
+    },
+    "instagram_NRqbpj": {
+      "type": "instagram",
+      "blocks": {
+        "post_KJUdLt": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Tegnebraet_1_kopier_4_7ea4349a-bc1a-4376-ae61-9a2449a4cfc8.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_hX34nr": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Tegnebraet_1_kopier_5_9c45082e-1553-482b-99d5-277f3b5e7c1a.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_9aUbTp": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Tegnebraet_1_kopier_2_c0e43c2f-f83b-4936-9b76-c295de063c89.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_GAiBYc": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Tegnebraet_1_kopier_4_5dea56b9-18e1-45fb-8f69-ceb0d75d7407.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "post_KJUdLt",
+        "post_hX34nr",
+        "post_9aUbTp",
+        "post_GAiBYc"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 50,
+        "section_spacing_bottom": 0,
+        "title": "Et udpluk af Black Week tilbuddene",
+        "text": "",
+        "heading_size": "h5",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "img_ratio": 1.5,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 4,
+        "mobile_space_between_cards": 4,
+        "enable_carousel_on_mobile": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline"
+      }
+    },
+    "instagram_3nnjK3": {
+      "type": "instagram",
+      "blocks": {
+        "post_B8A3pC": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Tegnebraet_1_b99c7202-b0fe-491e-bfed-24a165d537a8.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_WHDpVh": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Tegnebraet_1_kopier_5_7591bb80-6e51-4acc-832e-28e4113b3762.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_EbKiaN": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Tegnebraet_1_kopier_b80df2ae-2d25-4ad5-a06f-be39a87bba05.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_bF7YBP": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/Tegnebraet_1_kopier_3_5349681c-f14c-4783-a6f5-3895e8a94cb8.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "post_B8A3pC",
+        "post_WHDpVh",
+        "post_EbKiaN",
+        "post_bF7YBP"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 25,
+        "section_spacing_bottom": 0,
+        "title": "",
+        "text": "",
+        "heading_size": "h5",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "img_ratio": 1.5,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 4,
+        "mobile_space_between_cards": 4,
+        "enable_carousel_on_mobile": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline"
+      }
+    },
+    "5ba2a2c6-e2f4-4a1d-9193-3e603e494cf3": {
+      "type": "collection-text",
+      "disabled": true,
+      "custom_css": [
+        ".product-card__title {font-family: \"halyard-display\", sans-serif !important; font-weight: 400; font-size: 15px; font-style: normal;}",
+        ".product-card-badge {border-radius: var(--gsc-product-card-badge-border-radius, 0); font-size: var(--gsc-product-card-badge-font-size); line-height: var(--gsc-product-card-badge-line-height); font-weight: 300; padding: 0.4rem 0.8rem;}",
+        ".product-card__price-item {color: var(--gsc-text-color-100); font-weight: 400; font-size: 12px; line-height: var(--gsc-product-card-price-line-height);}"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "content_position": "left",
+        "collection": "suits",
+        "icon": "none",
+        "caption": "",
+        "title": "Udvalgte jakkesæt du kan prøve i butikken",
+        "text": "",
+        "heading_size": "h5",
+        "body_size": "body3",
+        "link_text": "Book tid",
+        "link_url": "#section3",
+        "img_ratio": "portrait-xl",
+        "product_card_align": "left",
+        "cards_to_show": 6,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 4,
+        "mobile_space_between_cards": 4,
+        "enable_autoplay": false,
+        "autoplay_interval": 3,
+        "show_navigation_on_hover": false
+      }
+    },
+    "643d9de3-2716-4eca-8839-4882394a57f5": {
+      "type": "rich-text",
+      "blocks": {
+        "template--19403777245519__643d9de3-2716-4eca-8839-4882394a57f5-icon-1": {
+          "type": "icon",
+          "disabled": true,
+          "settings": {
+            "icon": "none"
+          }
+        },
+        "template--19403777245519__643d9de3-2716-4eca-8839-4882394a57f5-caption-1": {
+          "type": "caption",
+          "disabled": true,
+          "settings": {
+            "caption": "RICH TEXT"
+          }
+        },
+        "template--19403777245519__643d9de3-2716-4eca-8839-4882394a57f5-heading-1": {
+          "type": "heading",
+          "settings": {
+            "title": "Prøv vores jakkesæt på egen krop",
+            "heading_size": "h2"
+          }
+        },
+        "template--19403777245519__643d9de3-2716-4eca-8839-4882394a57f5-text-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Om du søger et <a href=\"https://suitclub.dk/collections/suits\" title=\"https://suitclub.dk/collections/suits\">jakkesæt</a> til en særlig begivenhed, eller blot til hverdagsbrug, så har SUIT CLUB et af Danmarks bredeste udvalg af jakkesæt. I vores butikker i Aarhus og København, kan du opleve vores mange særprægede jakkesæt og komplementerende produkter, finde inspiration og prøve dem på egen krop. </p><p>Vores venlige og kompetente personale står klar til at hjælpe med at finde det rigtige jakkesæt og vejlede dig til den bedste størrelse og pasform. Vi forstår vigtigheden af at stå skarpt og vil sørge for, at du kan føle dig tryg og selvsikker.</p>",
+            "text_2": "<p>Du har mulighed for at booke en tid til et besøg i vores butikker, når det passer dig bedst. Vi har et nemt bookingsystem, så du kan besøge os uforstyrret, uden at skulle bekymre dig om køer eller lange ventetider.</p><p>Når du besøger vores butikker, kan du nyde godt af at vi sørger for lidt koldt til ganen til dig og resten af dit selskab, så i kan nyde besøget i afslappede og trygge rammer.</p><p>Book en tid allerede i dag og besøg SUTI CLUB i <a href=\"/pages/jakkesaet-aarhus\" title=\"Jakkesæt Aarhus\">Aarhus,</a> <a href=\"/pages/jakkesaet-kobenhavn\" title=\"Jakkesæt københavn\">København</a> & <a href=\"/pages/jakkesaet-odense\" title=\"Jakkesæt Odense\">Odense </a>- vi glæder os til at byde dig velkommen.</p>",
+            "text_3": "",
+            "body_size": "body3"
+          }
+        },
+        "template--19403777245519__643d9de3-2716-4eca-8839-4882394a57f5-buttons-1": {
+          "type": "buttons",
+          "disabled": true,
+          "settings": {
+            "btn_text": "Find vej til showroom",
+            "btn_url": "https://www.google.com/maps/place/Elmegårdsvej+12,+8361+Hasselager/@56.1114716,10.1077975,210m/data=!3m1!1e3!4m5!3m4!1s0x464c6af2338b6115:0xdbcc332edc8337fa!8m2!3d56.1117777!4d10.1088195?shorturl=1",
+            "btn_style": "outline",
+            "extra_btn_text": "",
+            "extra_btn_url": "",
+            "extra_btn_style": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "template--19403777245519__643d9de3-2716-4eca-8839-4882394a57f5-icon-1",
+        "template--19403777245519__643d9de3-2716-4eca-8839-4882394a57f5-caption-1",
+        "template--19403777245519__643d9de3-2716-4eca-8839-4882394a57f5-heading-1",
+        "template--19403777245519__643d9de3-2716-4eca-8839-4882394a57f5-text-1",
+        "template--19403777245519__643d9de3-2716-4eca-8839-4882394a57f5-buttons-1"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "large",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "content_align": "left"
+      }
+    },
+    "7ba525c5-c3b2-46fe-b761-0fda4776f88d": {
+      "type": "video-banner",
+      "settings": {
+        "color_scheme": "white",
+        "enable_background_around_container": false,
+        "container_size": "page-width",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "desktop_height": 740,
+        "mobile_height": 600,
+        "youtube_or_vimeo_video": "https://www.youtube.com/watch?v=U0Eu6JTmy_w",
+        "video_alt_text": "SUIT CLUB book tid video - Youtube",
+        "enable_autoplay": false,
+        "enable_controls": true,
+        "enable_looping": false,
+        "mute_video": false,
+        "cover_image": "shopify://shop_images/DSC08847.jpg",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "subheading": "",
+        "heading": "Book tid til dit næste jakkesæt",
+        "text": "<p>Når du booker en tid til vores showroom vil du oftest blive mødt at vores medejer, Frederik Grove. Hør i videoen hvorfor du skal booke tid</p>",
+        "heading_size": "h2",
+        "body_size": "body3",
+        "desktop_content_position": "center",
+        "desktop_content_align": "center",
+        "content_width": 576,
+        "content_spacing": 80,
+        "mobile_content_position": "center",
+        "mobile_content_align": "center"
+      }
+    },
+    "d8611db2-d58f-42aa-85e6-06d908f273a9": {
+      "type": "faq",
+      "blocks": {
+        "template--19234219262287__d8611db2-d58f-42aa-85e6-06d908f273a9-1688720173e35623d4-1": {
+          "type": "question",
+          "settings": {
+            "title": "Hvad er adressen?",
+            "icon": "none",
+            "text": "<p><strong>Aarhus:<br/></strong>Elmegårdsvej 12,8361 Hasselager.</p><p><strong>København:</strong><br/>Store Kongesgade 69A, 1265 København.</p><p><strong>Odense:</strong><br/>Kongensgade 2A, 5000 Odense.</p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "template--19234219262287__d8611db2-d58f-42aa-85e6-06d908f273a9-1688720173e35623d4-2": {
+          "type": "question",
+          "settings": {
+            "title": "Hvad er åbningstiderne?",
+            "icon": "none",
+            "text": "<p><strong>Åbningstider Aarhus</strong></p><ul><li>Man-Fre: <strong>09:00-19:00</strong></li><li>Lørdage: <strong>10:00-19.00</strong></li></ul><p></p><p><strong>Åbningstider København</strong></p><ul><li>Man-Fre: <strong>11:00-19:00</strong></li><li>Lørdage: <strong>10:00-18.00</strong></li></ul><p></p><p><strong>Åbningstider Odense</strong></p><ul><li>Man-Fre: <strong>10:00-18:00</strong></li><li>Lørdage: <strong>10:00-16.00</strong></li></ul>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "template--19234219262287__d8611db2-d58f-42aa-85e6-06d908f273a9-1688720173e35623d4-4": {
+          "type": "question",
+          "settings": {
+            "title": "Må jeg medbringe venner/familie?",
+            "icon": "none",
+            "text": "<p>Du er meget velkommen til at tage din familie eller nogle venner med når du skal besøge os. Vi sørger for god plads og lidt til ganen til jer alle sammen. </p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "a78a4f14-952e-4596-8544-42fca6bda34b": {
+          "type": "question",
+          "settings": {
+            "title": "Er der mulighed for parkering?",
+            "icon": "none",
+            "text": "<p><strong>Aarhus:</strong><br/>Der er gratis parkering ved vores showroom, hvor du frit må holde så længe du er på besøg hos os.</p><p><strong>København:<br/></strong>Det er muligt at parkere på diverse sidegader tæt op af adressen. Vi anbefaler hvis man tager metroen og stiger af ved marmorkirken. </p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "bb54e25e-11d6-4cf7-8536-801fb1bb3a60": {
+          "type": "question",
+          "settings": {
+            "title": "Skal jeg selv tage en skjorte med?",
+            "icon": "none",
+            "text": "<p>Du er selvfølgelig meget velkommen til at tage din egen skjorte med til at prøve jakkesæt, men vi har også prøveskjorter i flere forskellige størrelser du kan låne. Det er naturligvis ikke nødvendigt at have skjorte på, men som regel giver det, det mest retvisende indtryk af hvordan jakkesættet kommer til at se ud på dig.  </p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "015c370f-b81e-403a-bc9e-2cda0c02c676": {
+          "type": "question",
+          "settings": {
+            "title": "Kan jeg få mit nye jakkesæt med hjem med det samme?",
+            "icon": "none",
+            "text": "<p>Ja! Givet at du er glad og tilfreds med dit nye jakkesæt kan du få det med dig hjem, med det samme. Det samme gælder naturligvis også alle vores andre produkter som f.eks. sko, skjorter og meget mere. </p>",
+            "page": "",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "template--19234219262287__d8611db2-d58f-42aa-85e6-06d908f273a9-1688720173e35623d4-1",
+        "template--19234219262287__d8611db2-d58f-42aa-85e6-06d908f273a9-1688720173e35623d4-2",
+        "template--19234219262287__d8611db2-d58f-42aa-85e6-06d908f273a9-1688720173e35623d4-4",
+        "a78a4f14-952e-4596-8544-42fca6bda34b",
+        "bb54e25e-11d6-4cf7-8536-801fb1bb3a60",
+        "015c370f-b81e-403a-bc9e-2cda0c02c676"
+      ],
+      "custom_css": [
+        ".faq__category {font-weight: 500; text-transform: normal; background-color: white; border-radius: var(--gsc-faq-category-border-radius, 0); align-items: center; column-gap: 1.2rem; padding: 1.6rem 2rem; display: flex;}",
+        ".faq__accordeon-plus-btn {font-weight: 300; column-gap: 1.2rem; padding: 1.6rem 1.6rem 1.6rem 2rem;}"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "section_spacing_top": 78,
+        "section_spacing_bottom": 96,
+        "section_layout": "right-tabs",
+        "title": "Ofte stillede spørgsmål",
+        "text": "",
+        "heading_size": "h5",
+        "body_size": "body3",
+        "btn_text": "Book tid",
+        "btn_url": "#section3",
+        "btn_style": "solid"
+      }
+    },
+    "9c760212-8e61-4e18-82d7-98d475a5f725": {
+      "type": "custom-html",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "custom_html": "<!-- TrustBox widget - Carousel -->\n<div class=\"trustpilot-widget\" data-locale=\"da-DK\" data-template-id=\"53aa8912dec7e10d38f59f36\" data-businessunit-id=\"5fb6e4ef38ca240001ad2a8c\" data-style-height=\"140px\" data-style-width=\"100%\" data-theme=\"light\" data-stars=\"4,5\" data-review-languages=\"da\">\n  <a href=\"https://dk.trustpilot.com/review/suitclub.dk\" target=\"_blank\" rel=\"noopener\">Trustpilot</a>\n</div>\n<!-- End TrustBox widget -->"
+      }
+    },
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96,
+        "show_heading": true
+      }
+    },
+    "81e71f9a-fd42-43b7-b671-96fb7a0bb5ea": {
+      "type": "instagram",
+      "blocks": {
+        "template--19585477411151__81e71f9a-fd42-43b7-b671-96fb7a0bb5ea-post-1": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/DSC08837.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "template--19585477411151__81e71f9a-fd42-43b7-b671-96fb7a0bb5ea-post-2": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/DSC08804.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "template--19585477411151__81e71f9a-fd42-43b7-b671-96fb7a0bb5ea-post-3": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/DSC08676.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "template--19585477411151__81e71f9a-fd42-43b7-b671-96fb7a0bb5ea-post-4": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/DSC08982.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "template--19585477411151__81e71f9a-fd42-43b7-b671-96fb7a0bb5ea-post-1",
+        "template--19585477411151__81e71f9a-fd42-43b7-b671-96fb7a0bb5ea-post-2",
+        "template--19585477411151__81e71f9a-fd42-43b7-b671-96fb7a0bb5ea-post-3",
+        "template--19585477411151__81e71f9a-fd42-43b7-b671-96fb7a0bb5ea-post-4"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "title": "Gallery",
+        "text": "Show your products, collections, and social media posts or tell about recent events.",
+        "heading_size": "h5",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "img_ratio": 1.8,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 4,
+        "mobile_space_between_cards": 4,
+        "enable_carousel_on_mobile": false,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline"
+      }
+    },
+    "1477e15d-14da-40de-b944-c4e7aac30943": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48,
+        "custom_liquid": "<!-- Calendly link widget begin -->\n<link href=\"https://assets.calendly.com/assets/external/widget.css\" rel=\"stylesheet\">\n<script src=\"https://assets.calendly.com/assets/external/widget.js\" type=\"text/javascript\" async></script>\n<a href=\"\" onclick=\"Calendly.initPopupWidget({url: 'https://calendly.com/suitclub-denmark?hide_landing_page_details=1&hide_gdpr_banner=1&primary_color=000000'});return false;\">Book tid</a>\n<!-- Calendly link widget end -->"
+      }
+    }
+  },
+  "order": [
+    "9b530564-abda-4046-a063-19e14830edf5",
+    "ss_hero_15_Jg8C3G",
+    "9aa31f50-292c-46f5-845c-ef2ded6368e3",
+    "5c971b21-2d40-46a3-b058-7368fce46e36",
+    "custom_liquid_BkfKyD",
+    "instagram_NRqbpj",
+    "instagram_3nnjK3",
+    "5ba2a2c6-e2f4-4a1d-9193-3e603e494cf3",
+    "643d9de3-2716-4eca-8839-4882394a57f5",
+    "7ba525c5-c3b2-46fe-b761-0fda4776f88d",
+    "d8611db2-d58f-42aa-85e6-06d908f273a9",
+    "9c760212-8e61-4e18-82d7-98d475a5f725",
+    "page",
+    "81e71f9a-fd42-43b7-b671-96fb7a0bb5ea",
+    "1477e15d-14da-40de-b944-c4e7aac30943"
+  ]
+}

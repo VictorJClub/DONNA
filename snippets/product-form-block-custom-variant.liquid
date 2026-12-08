@@ -1,0 +1,239 @@
+{%- liquid
+  assign options = block.settings
+  assign enable_pickup_availability = options.enable_pickup_availability
+  assign show_pickup_availability = false
+  assign selected_variant = product.selected_or_first_available_variant
+  assign available = selected_variant.available
+  assign product_form_id = 'product-form-' | append: product.id | append: '-' | append: sectionId
+  assign pick_up_locations = product.selected_or_first_available_variant.store_availabilities | where: 'pick_up_enabled', true
+  assign pick_up_availabilities = false
+  assign add_to_cart_label = 'product.store_front.add_to_cart' | t
+  assign sold_out_label = 'product.store_front.sold_out' | t
+
+  for location in pick_up_locations
+    if location.available == true
+      assign pick_up_availabilities = true
+    endif
+  endfor
+
+  assign enable_gift_card = false
+  if options.enable_gift_card and product.gift_card?
+    assign enable_gift_card = true
+  endif
+
+  assign show_dynamic_checkout = false
+  if options.show_dynamic_checkout and enable_gift_card == false
+    assign show_dynamic_checkout = true
+  endif
+
+  # Tjek variant metafelt først
+  if selected_variant.metafields.custom.preorder == true
+    assign show_dynamic_checkout = false
+    assign add_to_cart_label = 'Forudbestil'
+  elsif product.template_suffix contains 'pre-order'
+    assign show_dynamic_checkout = false
+    assign add_to_cart_label = 'product.store_front.pre_order' | t
+  endif
+
+  if enable_pickup_availability and pick_up_availabilities == true
+    unless product.template_suffix contains 'pre-order' or selected_variant.metafields.custom.preorder == true
+      assign show_pickup_availability = true
+    endunless
+  endif
+-%}
+<div class="form__sticky"> 
+{%- if product != blank -%} 
+  
+  <div class="product-form-component product-form-component--no-variant" {{ block.shopify_attributes }}>
+    <div class="sticky__head">
+      <h2 class="h7">{{ product.title }}</h2>
+      {% render 'product-price-block', product: product, section: section, block: block, sectionId: sectionId %}
+    </div>
+    {%- liquid
+      assign customBlock = block.settings
+      assign book_title = customBlock.book_title
+    -%}
+    {% if book_title != blank %}
+    <div class="inventroy__content">
+      <sidebar-button>
+        <button
+          data-sidebar-button
+          class="product-drawer-tabs-trigger-link unstyled-button btn btn--lg"
+          data-sidebar-id="product-information-sidebar-included-drawer-book-{{ product.id }}-{{ sectionId }}"
+          aria-label="{{ book }}"
+        >
+          <span>{{ book_title }}</span>
+          <div class="icon__arrow"><svg class="icon icon--micro" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.75 8a.75.75 0 0 0-.75-.75H2a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 .75-.75Z"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M9.403 3.47a.75.75 0 0 0 0 1.06L12.873 8l-3.47 3.47a.75.75 0 1 0 1.06 1.06l4-4a.75.75 0 0 0 0-1.06l-4-4a.75.75 0 0 0-1.06 0Z"></path></svg></div>
+        </button>
+      </sidebar-button>
+    </div>
+    {% endif %}
+    <div class="sidebar-button__bundle">
+      <sidebar-button>
+        <a
+          data-sidebar-button
+          class="product-drawer-tabs-trigger-link atc pproduct-form__btns  btn btn--lg btn--solid"
+          data-sidebar-id="product-information-sidebar-included-drawer-bundle-{{ product.id }}-{{ sectionId }}"
+          aria-label="{{ block_5_title }}"
+          href="javascript:void(0);"
+        >
+          <span>Vælg størrelse</span>          
+        </a>
+      </sidebar-button>
+    </div>
+    {% comment %}
+    <product-form data-product-id="{{ product.id }}" id="product-form-component-{{ product.id }}-{{ sectionId }}">
+      {%- form 'product',
+        product,
+        id: product_form_id,
+        class: 'product-form',
+        novalidate: 'novalidate',
+        data-type: 'add-to-cart-form'
+      -%}
+        {% if enable_gift_card %}
+          {% render 'gift-card-recipient-form', product: product, form: form, section: section, block: block %}
+        {% endif %}
+
+        <input
+          type="hidden"
+          name="id"
+          value="{{ selected_variant.id }}"
+          data-product-form-variant
+          id="{{ product_form_id }}-IdInput-{{ form.id }}"
+        >
+        {{ form | payment_terms }}
+        <div class="product-form__btns">
+          {% if template.name == 'product' and sectionId contains '---MainSection' %}
+            <div>
+              <div class="product-form__btn-wrapper ">
+               {% if product.metafields.custom.bundle_product.value -%}
+                 {% for item in product.metafields.custom.bundle_product.value -%}
+                   {% assign ProductAvailable = item.available %}
+                 {% endfor %}
+                 
+                 <button
+                  class=" {% if product.metafields.custom.bundle_product.value -%}atc pproduct-form__btns {% endif %} btn btn--lg {% if show_dynamic_checkout == true %}btn--outline{% else %}btn--solid{% endif %} {%- unless ProductAvailable -%}disabled{% endunless %}"
+                  
+                  aria-label="{%- if ProductAvailable -%}{{ add_to_cart_label }}{%- else -%}{{ sold_out_label }}{%- endif -%}" {%- unless ProductAvailable -%}disabled{% endunless %}
+                >
+                  <span data-button-text>
+                    {%- if ProductAvailable -%}
+                      {{ add_to_cart_label }}
+                    {%- else -%}
+                      {{ sold_out_label }}
+                    {%- endif -%}
+                  </span>
+                  {% render 'icon', icon_name: 'spinner', class: 'loading-spinner btn__loading-spinner' %}
+                </button>
+                {% else %}
+                <button
+                  type="submit"
+                  name="add"
+                  id="product-buy-btn-{{ product.id }}-{{ sectionId }}"
+                  class="product-form__btn btn btn--lg {% if show_dynamic_checkout == true %}btn--outline{% else %}btn--solid{% endif %}"
+                  {% if available == false %}
+                    disabled
+                  {% endif %}
+                  aria-label="{%- if available -%}{{ add_to_cart_label }}{%- else -%}{{ sold_out_label }}{%- endif -%}"
+                >
+                  <span data-button-text>
+                    {%- if available -%}
+                      {{ add_to_cart_label }}
+                    {%- else -%}
+                      {{ sold_out_label }}
+                    {%- endif -%}
+                  </span>
+                  {% render 'icon', icon_name: 'spinner', class: 'loading-spinner btn__loading-spinner' %}
+                </button>
+             {% endif %}
+              </div>
+            </div>
+
+            <product-form-button class="product-form__mobile-sticky-button">
+              <div
+                class="product-form__btn-wrapper product-form__btn-wrapper--sticky-mobile-button"
+              >
+                <button
+                  type="submit"
+                  name="add"
+                  id="sticky-product-buy-btn-{{ product.id }}-{{ sectionId }}"
+                  class="{% if product.metafields.custom.bundle_product.value -%}product-form__btns{% else %} product-form__btn {% endif %} btn btn--lg btn--solid"
+                  {% if available == false %}
+                    disabled
+                  {% endif %}
+                  data-product-form-button
+                  aria-label="{%- if available -%}{{ add_to_cart_label }}{%- else -%}{{ sold_out_label }}{%- endif -%}"
+                >
+                  <span data-button-text>
+                    {%- if available -%}
+                      {{ add_to_cart_label }}
+                    {%- else -%}
+                      {{ sold_out_label }}
+                    {%- endif -%}
+                  </span>
+                  {% render 'icon', icon_name: 'spinner', class: 'loading-spinner btn__loading-spinner' %}
+                </button>
+              </div>
+            </product-form-button>
+          {%- else -%}
+            <button
+              type="submit"
+              name="add"
+              id="product-buy-btn-{{ product.id }}-{{ sectionId }}"
+              class="product-form__btn btn btn--lg {% if show_dynamic_checkout == true %}btn--outline{% else %}btn--solid{% endif %}"
+              {% if available == false %}
+                disabled
+              {% endif %}
+              aria-label="{%- if available -%}{{ add_to_cart_label }}{%- else -%}{{ sold_out_label }}{%- endif -%}"
+            >
+              <span data-button-text>
+                {%- if available -%}
+                  {{ add_to_cart_label }}
+                {%- else -%}
+                  {{ sold_out_label }}
+                {%- endif -%}
+              </span>
+              {% render 'icon', icon_name: 'spinner', class: 'loading-spinner btn__loading-spinner' %}
+            </button>
+          {% endif %}
+
+          {%- if show_dynamic_checkout == true -%}
+            <div class="dynamic-checkout-buttons">
+              {{ form | payment_button }}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endform -%}
+    </product-form>
+    {% endcomment %}
+    {%- if show_pickup_availability == true -%}
+      <pickup-availability
+        class="pickup-availability body-font-weight-from-global-settings"
+        data-base-url="{{ shop.url }}{{ routes.root_url }}"
+        data-variant-id="{{ selected_variant.id }}"
+        data-has-only-default-variant="{{ product.has_only_default_variant }}"
+        id="product-pickup-availability-{{ product.id }}-{{ sectionId }}"
+      >
+        <pickup-availability-content class="pickup-availability-info"> </pickup-availability-content>
+      </pickup-availability>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+</div>
+<script>
+const target = document.querySelector('.product-form-component--no-variant');
+const sentinel = document.querySelector('.form__sticky');
+const observer = new IntersectionObserver(entries => {
+  const entry = entries[0];
+
+  if (entry.isIntersecting) {
+    target.classList.remove('sticky');
+    target.classList.add('relative');
+  } else {
+    target.classList.remove('relative');
+    target.classList.add('sticky');
+  }
+});
+
+observer.observe(sentinel);
+</script>

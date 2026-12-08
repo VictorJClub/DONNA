@@ -1,0 +1,1143 @@
+{% doc %}
+  @prompt
+    Create a modern, minimalist article/inspiration section with the following specifications:
+    
+    Layout Requirements:
+    - Desktop: 3 cards side by side in a row
+    - Mobile: cards stack vertically 
+    - Support for unlimited cards (automatically wrap to next row after 3)
+    - Option to offset card heights slightly or keep them aligned
+    - Fully responsive design
+    
+    Card Content (top to bottom):
+    - Image at top with customizable size
+    - Genre/category in italics above title (e.g. "Fashion", "Lifestyle")
+    - Large, clear title using Halyard Display font or similar
+    - Publication date
+    - Reading time with icon and text like "4 MIN READ"
+    
+    Styling:
+    - Clean lines, black/white text, minimal color usage
+    - Generous spacing around cards for elegant feel, not compact
+    - Smooth hover effect that slightly zooms the image
+    - Match the style and typography of existing "Opdag & Bliv Inspireret" section
+    
+    Technical Requirements:
+    - Fully responsive
+    - Easy to add/edit content via Shopify theme editor
+    - Can be inserted on any page
+    - Danish language support for settings, på telefon skal billedet automatisk udfylde boksen,
+    jeg vil gerne have muligehden for at lave genre teksten for kusiv
+    og have muligheden for at styler om skriven skal være bold normalt osv helt ned til thin,
+    alt tekst skal være halyard display, og vigtigt at billederne på telefon også automatisk tilpasses, alt er skide godt men jeg vil gerne have at jeg har muligheden for at tilpasse størrelsen på alle teksterne.
+    det med at ændre billede højde er klasse dog på telefon skal billedet automatisk udfylde, fantastisk 
+    nu skal jeg have muligheden for ikke kun at vælge artikler/blogs men også pages, her skal den ved blogs stadig tage det billeder den bruger
+
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-article-section-{{ ai_gen_id }} {
+    padding: 60px 20px;
+    background-color: {{ block.settings.background_color }};
+    font-family: 'Halyard Display', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .ai-article-container-{{ ai_gen_id }} {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .ai-article-header-{{ ai_gen_id }} {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .ai-article-title-{{ ai_gen_id }} {
+    font-family: 'Halyard Display', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: {{ block.settings.section_title_size }}px;
+    font-weight: {{ block.settings.title_font_weight }};
+    color: {{ block.settings.text_color }};
+    margin: 0 0 16px;
+    letter-spacing: -0.02em;
+  }
+
+  .ai-article-subtitle-{{ ai_gen_id }} {
+    font-family: 'Halyard Display', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: {{ block.settings.section_subtitle_size }}px;
+    color: {{ block.settings.text_color }};
+    opacity: 0.7;
+    margin: 0;
+    font-weight: 300;
+  }
+
+  .ai-article-grid-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    {% if block.settings.offset_heights %}
+      align-items: start;
+    {% else %}
+      align-items: stretch;
+    {% endif %}
+  }
+
+  .ai-article-card-{{ ai_gen_id }} {
+    background: transparent;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    {% if block.settings.offset_heights %}
+      transform: translateY(var(--ai-card-offset-{{ ai_gen_id }}));
+    {% endif %}
+  }
+
+  .ai-article-card-{{ ai_gen_id }}:hover .ai-article-image-{{ ai_gen_id }} img {
+    transform: scale(1.05);
+  }
+
+  .ai-article-image-{{ ai_gen_id }} {
+    width: 100%;
+    height: {{ block.settings.image_height }}px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    border-radius: 0px;
+  }
+
+  .ai-article-image-{{ ai_gen_id }} img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .ai-article-image-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    background-color: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-article-image-placeholder-{{ ai_gen_id }} svg {
+    width: 60px;
+    height: 60px;
+    opacity: 0.3;
+  }
+
+  .ai-article-content-{{ ai_gen_id }} {
+    padding: 0 8px;
+  }
+
+  .ai-article-genre-{{ ai_gen_id }} {
+    font-family: 'Halyard Display', -apple-system, BlinkMacSystemFont, sans-serif;
+    {% if block.settings.genre_italic %}font-style: italic;{% endif %}
+    font-size: {{ block.settings.genre_size }}px;
+    font-weight: {{ block.settings.genre_font_weight }};
+    color: {{ block.settings.text_color }};
+    opacity: 0.6;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .ai-article-card-title-{{ ai_gen_id }} {
+    font-family: 'Halyard Display', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: {{ block.settings.card_title_size }}px;
+    font-weight: {{ block.settings.card_title_font_weight }};
+    line-height: 1.2;
+    color: {{ block.settings.text_color }};
+    margin: 0 0 16px;
+    letter-spacing: -0.01em;
+  }
+
+  .ai-article-meta-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+
+  .ai-article-date-{{ ai_gen_id }} {
+    font-family: 'Halyard Display', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: {{ block.settings.date_size }}px;
+    font-weight: {{ block.settings.meta_font_weight }};
+    color: {{ block.settings.text_color }};
+    opacity: 0.6;
+  }
+
+  .ai-article-reading-time-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Halyard Display', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: {{ block.settings.reading_time_size }}px;
+    font-weight: {{ block.settings.meta_font_weight }};
+    color: {{ block.settings.text_color }};
+    opacity: 0.6;
+  }
+
+  .ai-article-reading-icon-{{ ai_gen_id }} {
+    width: 16px;
+    height: 16px;
+  }
+
+  @media screen and (max-width: 990px) {
+    .ai-article-grid-{{ ai_gen_id }} {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+
+    .ai-article-title-{{ ai_gen_id }} {
+      font-size: {{ block.settings.section_title_size | times: 0.8 }}px;
+    }
+
+    .ai-article-card-title-{{ ai_gen_id }} {
+      font-size: {{ block.settings.card_title_size | times: 0.9 }}px;
+    }
+
+    .ai-article-genre-{{ ai_gen_id }} {
+      font-size: {{ block.settings.genre_size | times: 0.9 }}px;
+    }
+
+    .ai-article-date-{{ ai_gen_id }} {
+      font-size: {{ block.settings.date_size | times: 0.9 }}px;
+    }
+
+    .ai-article-reading-time-{{ ai_gen_id }} {
+      font-size: {{ block.settings.reading_time_size | times: 0.9 }}px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-article-section-{{ ai_gen_id }} {
+      padding: 40px 16px;
+    }
+
+    .ai-article-grid-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .ai-article-header-{{ ai_gen_id }} {
+      margin-bottom: 40px;
+    }
+
+    .ai-article-title-{{ ai_gen_id }} {
+      font-size: {{ block.settings.section_title_size | times: 0.7 }}px;
+    }
+
+    .ai-article-subtitle-{{ ai_gen_id }} {
+      font-size: {{ block.settings.section_subtitle_size | times: 0.9 }}px;
+    }
+
+    .ai-article-card-title-{{ ai_gen_id }} {
+      font-size: {{ block.settings.card_title_size | times: 0.8 }}px;
+    }
+
+    .ai-article-genre-{{ ai_gen_id }} {
+      font-size: {{ block.settings.genre_size | times: 0.8 }}px;
+    }
+
+    .ai-article-date-{{ ai_gen_id }} {
+      font-size: {{ block.settings.date_size | times: 0.8 }}px;
+    }
+
+    .ai-article-reading-time-{{ ai_gen_id }} {
+      font-size: {{ block.settings.reading_time_size | times: 0.8 }}px;
+    }
+
+    .ai-article-image-{{ ai_gen_id }} {
+      height: auto;
+      aspect-ratio: 4/3;
+    }
+
+    .ai-article-card-{{ ai_gen_id }} {
+      transform: none !important;
+    }
+  }
+{% endstyle %}
+
+<div class="ai-article-section-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-article-container-{{ ai_gen_id }}">
+    {% if block.settings.section_title != blank or block.settings.section_subtitle != blank %}
+      <div class="ai-article-header-{{ ai_gen_id }}">
+        {% if block.settings.section_title != blank %}
+          <h2 class="ai-article-title-{{ ai_gen_id }}">{{ block.settings.section_title }}</h2>
+        {% endif %}
+        {% if block.settings.section_subtitle != blank %}
+          <p class="ai-article-subtitle-{{ ai_gen_id }}">{{ block.settings.section_subtitle }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="ai-article-grid-{{ ai_gen_id }}">
+      {% for i in (1..12) %}
+        {% liquid
+          assign article_key = 'article_' | append: i
+          assign page_key = 'page_' | append: i
+          assign image_key = 'image_' | append: i
+          assign genre_key = 'genre_' | append: i
+          assign title_key = 'title_' | append: i
+          assign date_key = 'date_' | append: i
+          assign reading_time_key = 'reading_time_' | append: i
+          assign link_key = 'link_' | append: i
+
+          assign selected_article = block.settings[article_key]
+          assign selected_page = block.settings[page_key]
+          assign custom_image = block.settings[image_key]
+          assign custom_genre = block.settings[genre_key]
+          assign custom_title = block.settings[title_key]
+          assign custom_date = block.settings[date_key]
+          assign custom_reading_time = block.settings[reading_time_key]
+          assign custom_link = block.settings[link_key]
+
+          assign offset_value = 0
+          if block.settings.offset_heights
+            assign offset_remainder = forloop.index | modulo: 3
+            case offset_remainder
+              when 1
+                assign offset_value = 0
+              when 2
+                assign offset_value = 20
+              when 0
+                assign offset_value = 40
+            endcase
+          endif
+
+          assign content_url = ''
+          assign content_title = ''
+          assign content_image = ''
+          assign content_date = ''
+
+          if custom_link != blank
+            assign content_url = custom_link
+          elsif selected_article != blank
+            assign content_url = selected_article.url
+            assign content_title = selected_article.title
+            assign content_image = selected_article.image
+            assign content_date = selected_article.published_at
+          elsif selected_page != blank
+            assign content_url = selected_page.url
+            assign content_title = selected_page.title
+          endif
+
+          if custom_title != blank
+            assign content_title = custom_title
+          endif
+
+          if custom_image != blank
+            assign content_image = custom_image
+          endif
+
+          if custom_date != blank
+            assign content_date = custom_date
+          endif
+        %}
+
+        {% if selected_article != blank or selected_page != blank or custom_image != blank or custom_title != blank %}
+          <a 
+            href="{{ content_url | default: '#' }}"
+            class="ai-article-card-{{ ai_gen_id }}"
+            style="--ai-card-offset-{{ ai_gen_id }}: {{ offset_value }}px;"
+          >
+            <div class="ai-article-image-{{ ai_gen_id }}">
+              {% if content_image != blank %}
+                <img
+                  src="{{ content_image | image_url: width: 600 }}"
+                  alt="{{ content_image.alt | escape }}"
+                  loading="lazy"
+                  width="600"
+                  height="{{ block.settings.image_height }}"
+                >
+              {% else %}
+                <div class="ai-article-image-placeholder-{{ ai_gen_id }}">
+                  {{ 'image' | placeholder_svg_tag }}
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="ai-article-content-{{ ai_gen_id }}">
+              {% assign display_genre = custom_genre | default: selected_article.tags.first %}
+              {% if display_genre != blank %}
+                <div class="ai-article-genre-{{ ai_gen_id }}">{{ display_genre }}</div>
+              {% endif %}
+
+              {% if content_title != blank %}
+                <h3 class="ai-article-card-title-{{ ai_gen_id }}">{{ content_title }}</h3>
+              {% endif %}
+
+              <div class="ai-article-meta-{{ ai_gen_id }}">
+                {% if content_date != blank %}
+                  <span class="ai-article-date-{{ ai_gen_id }}">
+                    {% if custom_date != blank %}
+                      {{ custom_date }}
+                    {% elsif selected_article != blank %}
+                      {{ selected_article.published_at | date: '%d. %B %Y' }}
+                    {% else %}
+                      {{ content_date }}
+                    {% endif %}
+                  </span>
+                {% endif %}
+
+                {% assign display_reading_time = custom_reading_time %}
+                {% if display_reading_time != blank %}
+                  <div class="ai-article-reading-time-{{ ai_gen_id }}"><svg class="ai-article-reading-icon-{{ ai_gen_id }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12,6 12,12 16,14"></polyline>
+                    </svg><span>{{ display_reading_time }} MIN LÆSNING</span>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Artikel inspiration",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Sektion indstillinger"
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Sektion titel",
+      "default": "Opdag & Bliv Inspireret"
+    },
+    {
+      "type": "text",
+      "id": "section_subtitle",
+      "label": "Sektion undertitel",
+      "default": "Læs de seneste trends og tips fra vores eksperter"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Baggrunds farve",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Tekst farve",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Tekst størrelser"
+    },
+    {
+      "type": "range",
+      "id": "section_title_size",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Sektion titel størrelse",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "section_subtitle_size",
+      "min": 12,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Sektion undertitel størrelse",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "card_title_size",
+      "min": 16,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Kort titel størrelse",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "genre_size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Genre tekst størrelse",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "date_size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Dato tekst størrelse",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "reading_time_size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Læsetid tekst størrelse",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Typografi"
+    },
+    {
+      "type": "select",
+      "id": "title_font_weight",
+      "label": "Sektion titel skrift vægt",
+      "options": [
+        {"value": "100", "label": "Thin"},
+        {"value": "200", "label": "Extra Light"},
+        {"value": "300", "label": "Light"},
+        {"value": "400", "label": "Normal"},
+        {"value": "500", "label": "Medium"},
+        {"value": "600", "label": "Semi Bold"},
+        {"value": "700", "label": "Bold"},
+        {"value": "800", "label": "Extra Bold"},
+        {"value": "900", "label": "Black"}
+      ],
+      "default": "400"
+    },
+    {
+      "type": "select",
+      "id": "card_title_font_weight",
+      "label": "Kort titel skrift vægt",
+      "options": [
+        {"value": "100", "label": "Thin"},
+        {"value": "200", "label": "Extra Light"},
+        {"value": "300", "label": "Light"},
+        {"value": "400", "label": "Normal"},
+        {"value": "500", "label": "Medium"},
+        {"value": "600", "label": "Semi Bold"},
+        {"value": "700", "label": "Bold"},
+        {"value": "800", "label": "Extra Bold"},
+        {"value": "900", "label": "Black"}
+      ],
+      "default": "300"
+    },
+    {
+      "type": "select",
+      "id": "genre_font_weight",
+      "label": "Genre skrift vægt",
+      "options": [
+        {"value": "100", "label": "Thin"},
+        {"value": "200", "label": "Extra Light"},
+        {"value": "300", "label": "Light"},
+        {"value": "400", "label": "Normal"},
+        {"value": "500", "label": "Medium"},
+        {"value": "600", "label": "Semi Bold"},
+        {"value": "700", "label": "Bold"},
+        {"value": "800", "label": "Extra Bold"},
+        {"value": "900", "label": "Black"}
+      ],
+      "default": "400"
+    },
+    {
+      "type": "checkbox",
+      "id": "genre_italic",
+      "label": "Genre tekst kursiv",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "meta_font_weight",
+      "label": "Meta tekst skrift vægt",
+      "options": [
+        {"value": "100", "label": "Thin"},
+        {"value": "200", "label": "Extra Light"},
+        {"value": "300", "label": "Light"},
+        {"value": "400", "label": "Normal"},
+        {"value": "500", "label": "Medium"},
+        {"value": "600", "label": "Semi Bold"},
+        {"value": "700", "label": "Bold"},
+        {"value": "800", "label": "Extra Bold"},
+        {"value": "900", "label": "Black"}
+      ],
+      "default": "400"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "min": 200,
+      "max": 400,
+      "step": 20,
+      "unit": "px",
+      "label": "Billede højde desktop",
+      "default": 280
+    },
+    {
+      "type": "checkbox",
+      "id": "offset_heights",
+      "label": "Forskudt kort højder",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Indhold 1"
+    },
+    {
+      "type": "article",
+      "id": "article_1",
+      "label": "Vælg artikel"
+    },
+    {
+      "type": "page",
+      "id": "page_1",
+      "label": "Vælg side"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Tilpasset billede"
+    },
+    {
+      "type": "text",
+      "id": "genre_1",
+      "label": "Genre/kategori"
+    },
+    {
+      "type": "text",
+      "id": "title_1",
+      "label": "Tilpasset titel"
+    },
+    {
+      "type": "text",
+      "id": "date_1",
+      "label": "Tilpasset dato"
+    },
+    {
+      "type": "text",
+      "id": "reading_time_1",
+      "label": "Læsetid (minutter)",
+      "default": "5"
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Tilpasset link"
+    },
+    {
+      "type": "header",
+      "content": "Indhold 2"
+    },
+    {
+      "type": "article",
+      "id": "article_2",
+      "label": "Vælg artikel"
+    },
+    {
+      "type": "page",
+      "id": "page_2",
+      "label": "Vælg side"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Tilpasset billede"
+    },
+    {
+      "type": "text",
+      "id": "genre_2",
+      "label": "Genre/kategori"
+    },
+    {
+      "type": "text",
+      "id": "title_2",
+      "label": "Tilpasset titel"
+    },
+    {
+      "type": "text",
+      "id": "date_2",
+      "label": "Tilpasset dato"
+    },
+    {
+      "type": "text",
+      "id": "reading_time_2",
+      "label": "Læsetid (minutter)",
+      "default": "4"
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Tilpasset link"
+    },
+    {
+      "type": "header",
+      "content": "Indhold 3"
+    },
+    {
+      "type": "article",
+      "id": "article_3",
+      "label": "Vælg artikel"
+    },
+    {
+      "type": "page",
+      "id": "page_3",
+      "label": "Vælg side"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Tilpasset billede"
+    },
+    {
+      "type": "text",
+      "id": "genre_3",
+      "label": "Genre/kategori"
+    },
+    {
+      "type": "text",
+      "id": "title_3",
+      "label": "Tilpasset titel"
+    },
+    {
+      "type": "text",
+      "id": "date_3",
+      "label": "Tilpasset dato"
+    },
+    {
+      "type": "text",
+      "id": "reading_time_3",
+      "label": "Læsetid (minutter)",
+      "default": "6"
+    },
+    {
+      "type": "url",
+      "id": "link_3",
+      "label": "Tilpasset link"
+    },
+    {
+      "type": "header",
+      "content": "Indhold 4"
+    },
+    {
+      "type": "article",
+      "id": "article_4",
+      "label": "Vælg artikel"
+    },
+    {
+      "type": "page",
+      "id": "page_4",
+      "label": "Vælg side"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Tilpasset billede"
+    },
+    {
+      "type": "text",
+      "id": "genre_4",
+      "label": "Genre/kategori"
+    },
+    {
+      "type": "text",
+      "id": "title_4",
+      "label": "Tilpasset titel"
+    },
+    {
+      "type": "text",
+      "id": "date_4",
+      "label": "Tilpasset dato"
+    },
+    {
+      "type": "text",
+      "id": "reading_time_4",
+      "label": "Læsetid (minutter)",
+      "default": "3"
+    },
+    {
+      "type": "url",
+      "id": "link_4",
+      "label": "Tilpasset link"
+    },
+    {
+      "type": "header",
+      "content": "Indhold 5"
+    },
+    {
+      "type": "article",
+      "id": "article_5",
+      "label": "Vælg artikel"
+    },
+    {
+      "type": "page",
+      "id": "page_5",
+      "label": "Vælg side"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Tilpasset billede"
+    },
+    {
+      "type": "text",
+      "id": "genre_5",
+      "label": "Genre/kategori"
+    },
+    {
+      "type": "text",
+      "id": "title_5",
+      "label": "Tilpasset titel"
+    },
+    {
+      "type": "text",
+      "id": "date_5",
+      "label": "Tilpasset dato"
+    },
+    {
+      "type": "text",
+      "id": "reading_time_5",
+      "label": "Læsetid (minutter)",
+      "default": "7"
+    },
+    {
+      "type": "url",
+      "id": "link_5",
+      "label": "Tilpasset link"
+    },
+    {
+      "type": "header",
+      "content": "Indhold 6"
+    },
+    {
+      "type": "article",
+      "id": "article_6",
+      "label": "Vælg artikel"
+    },
+    {
+      "type": "page",
+      "id": "page_6",
+      "label": "Vælg side"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Tilpasset billede"
+    },
+    {
+      "type": "text",
+      "id": "genre_6",
+      "label": "Genre/kategori"
+    },
+    {
+      "type": "text",
+      "id": "title_6",
+      "label": "Tilpasset titel"
+    },
+    {
+      "type": "text",
+      "id": "date_6",
+      "label": "Tilpasset dato"
+    },
+    {
+      "type": "text",
+      "id": "reading_time_6",
+      "label": "Læsetid (minutter)",
+      "default": "5"
+    },
+    {
+      "type": "url",
+      "id": "link_6",
+      "label": "Tilpasset link"
+    },
+    {
+      "type": "header",
+      "content": "Indhold 7"
+    },
+    {
+      "type": "article",
+      "id": "article_7",
+      "label": "Vælg artikel"
+    },
+    {
+      "type": "page",
+      "id": "page_7",
+      "label": "Vælg side"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_7",
+      "label": "Tilpasset billede"
+    },
+    {
+      "type": "text",
+      "id": "genre_7",
+      "label": "Genre/kategori"
+    },
+    {
+      "type": "text",
+      "id": "title_7",
+      "label": "Tilpasset titel"
+    },
+    {
+      "type": "text",
+      "id": "date_7",
+      "label": "Tilpasset dato"
+    },
+    {
+      "type": "text",
+      "id": "reading_time_7",
+      "label": "Læsetid (minutter)",
+      "default": "4"
+    },
+    {
+      "type": "url",
+      "id": "link_7",
+      "label": "Tilpasset link"
+    },
+    {
+      "type": "header",
+      "content": "Indhold 8"
+    },
+    {
+      "type": "article",
+      "id": "article_8",
+      "label": "Vælg artikel"
+    },
+    {
+      "type": "page",
+      "id": "page_8",
+      "label": "Vælg side"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_8",
+      "label": "Tilpasset billede"
+    },
+    {
+      "type": "text",
+      "id": "genre_8",
+      "label": "Genre/kategori"
+    },
+    {
+      "type": "text",
+      "id": "title_8",
+      "label": "Tilpasset titel"
+    },
+    {
+      "type": "text",
+      "id": "date_8",
+      "label": "Tilpasset dato"
+    },
+    {
+      "type": "text",
+      "id": "reading_time_8",
+      "label": "Læsetid (minutter)",
+      "default": "6"
+    },
+    {
+      "type": "url",
+      "id": "link_8",
+      "label": "Tilpasset link"
+    },
+    {
+      "type": "header",
+      "content": "Indhold 9"
+    },
+    {
+      "type": "article",
+      "id": "article_9",
+      "label": "Vælg artikel"
+    },
+    {
+      "type": "page",
+      "id": "page_9",
+      "label": "Vælg side"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_9",
+      "label": "Tilpasset billede"
+    },
+    {
+      "type": "text",
+      "id": "genre_9",
+      "label": "Genre/kategori"
+    },
+    {
+      "type": "text",
+      "id": "title_9",
+      "label": "Tilpasset titel"
+    },
+    {
+      "type": "text",
+      "id": "date_9",
+      "label": "Tilpasset dato"
+    },
+    {
+      "type": "text",
+      "id": "reading_time_9",
+      "label": "Læsetid (minutter)",
+      "default": "5"
+    },
+    {
+      "type": "url",
+      "id": "link_9",
+      "label": "Tilpasset link"
+    },
+    {
+      "type": "header",
+      "content": "Indhold 10"
+    },
+    {
+      "type": "article",
+      "id": "article_10",
+      "label": "Vælg artikel"
+    },
+    {
+      "type": "page",
+      "id": "page_10",
+      "label": "Vælg side"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_10",
+      "label": "Tilpasset billede"
+    },
+    {
+      "type": "text",
+      "id": "genre_10",
+      "label": "Genre/kategori"
+    },
+    {
+      "type": "text",
+      "id": "title_10",
+      "label": "Tilpasset titel"
+    },
+    {
+      "type": "text",
+      "id": "date_10",
+      "label": "Tilpasset dato"
+    },
+    {
+      "type": "text",
+      "id": "reading_time_10",
+      "label": "Læsetid (minutter)",
+      "default": "8"
+    },
+    {
+      "type": "url",
+      "id": "link_10",
+      "label": "Tilpasset link"
+    },
+    {
+      "type": "header",
+      "content": "Indhold 11"
+    },
+    {
+      "type": "article",
+      "id": "article_11",
+      "label": "Vælg artikel"
+    },
+    {
+      "type": "page",
+      "id": "page_11",
+      "label": "Vælg side"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_11",
+      "label": "Tilpasset billede"
+    },
+    {
+      "type": "text",
+      "id": "genre_11",
+      "label": "Genre/kategori"
+    },
+    {
+      "type": "text",
+      "id": "title_11",
+      "label": "Tilpasset titel"
+    },
+    {
+      "type": "text",
+      "id": "date_11",
+      "label": "Tilpasset dato"
+    },
+    {
+      "type": "text",
+      "id": "reading_time_11",
+      "label": "Læsetid (minutter)",
+      "default": "4"
+    },
+    {
+      "type": "url",
+      "id": "link_11",
+      "label": "Tilpasset link"
+    },
+    {
+      "type": "header",
+      "content": "Indhold 12"
+    },
+    {
+      "type": "article",
+      "id": "article_12",
+      "label": "Vælg artikel"
+    },
+    {
+      "type": "page",
+      "id": "page_12",
+      "label": "Vælg side"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_12",
+      "label": "Tilpasset billede"
+    },
+    {
+      "type": "text",
+      "id": "genre_12",
+      "label": "Genre/kategori"
+    },
+    {
+      "type": "text",
+      "id": "title_12",
+      "label": "Tilpasset titel"
+    },
+    {
+      "type": "text",
+      "id": "date_12",
+      "label": "Tilpasset dato"
+    },
+    {
+      "type": "text",
+      "id": "reading_time_12",
+      "label": "Læsetid (minutter)",
+      "default": "6"
+    },
+    {
+      "type": "url",
+      "id": "link_12",
+      "label": "Tilpasset link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Artikel inspiration"
+    }
+  ],
+  "tag": null
+}
+{% endschema %}

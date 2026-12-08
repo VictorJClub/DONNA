@@ -1,0 +1,148 @@
+{%- liquid
+  assign setting_time = settings.timer_year | append: '-' | append: settings.timer_month | append: '-' | append: settings.timer_day
+-%}
+
+{{ 'flip.min.css' | asset_url | stylesheet_tag }}
+<style>
+  .countdown-timer-wrapper .tick-credits {
+    display: none;
+  }
+  .countdown-timer-wrapper .tick {
+    margin-bottom: -5px;
+  }
+  .countdown-timer-wrapper .countdown-timer {
+    max-width: 150px;
+  }
+  .countdown-timer-wrapper .countdown-timer-inner {
+    display: flex;
+    justify-content: center;
+    padding: 10px 0;
+    align-items: center;
+    gap: 15px;
+  }
+  .countdown-timer-wrapper .countdown-description,
+  .countdown-timer-wrapper .countdown-description p {
+    margin: 0;
+  }
+  .countdown-timer-wrapper .tick > div {
+    gap: 10px;
+  }
+  .countdown-timer-wrapper .tick-group {
+    text-align: center;
+  }
+  .countdown-timer-wrapper .tick-label {
+    font-size: 70%;
+    text-transform: uppercase;
+  }
+  {%- if settings.background != blank and settings.background != '' -%}
+    .countdown-timer-wrapper {
+      background: {{ settings.background }};
+    }
+  {%- endif -%}
+  {%- if settings.font_color != blank and settings.font_color != '' -%}
+    .countdown-timer-wrapper,
+    .countdown-timer-wrapper .countdown-description,
+    .countdown-timer-wrapper .countdown-description p,
+    .countdown-timer-wrapper .tick-label {
+      color: {{ settings.font_color }};
+    }
+  {%- endif -%}
+  {%- if settings.timer_panel_back != blank and settings.timer_panel_back != '' -%}
+    .countdown-timer-wrapper .tick-flip-panel {
+      background-color: {{ settings.timer_panel_back }};
+    }
+  {%- endif -%}
+  {%- if settings.timer_panel_color != blank and settings.timer_panel_color != '' -%}
+    .countdown-timer-wrapper .tick-flip-panel {
+      color: {{ settings.timer_panel_color }};
+    }
+  {%- endif -%}
+</style>
+<div class="countdown-timer-wrapper" data-current-time="{{ setting_time }}">
+  <div class="container">
+    <div class="countdown-timer-inner">
+      {% if settings.timer_description != blank and settings.timer_description != '' %}
+        <div class="countdown-description">{{ settings.timer_description }}</div>
+      {% endif %}
+      <div class="countdown-timer">
+        <div class="tick" data-did-init="handleTickInit">
+          <div
+            data-repeat="true"
+            data-layout="horizontal center fit"
+            data-transform="preset(d, h, m, s) -> delay"
+          >
+            <div class="tick-group">
+              <div
+                data-key="value"
+                data-repeat="true"
+                data-transform="pad(00) -> split -> delay"
+              >
+                <span data-view="flip"></span>
+              </div>
+
+              <span data-key="label" data-view="text" class="tick-label"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="{{ 'flip.min.js' | asset_url }}" defer></script>
+<script>
+  function handleTickInit(tick) {
+    var locale = {
+      {%- if settings.year_plural != blank and settings.year_plural != '' -%}
+        YEAR_PLURAL: '{{ settings.year_plural | strip_html | strip }}',
+      {%- endif -%}
+      {%- if settings.year_singular != blank and settings.year_singular != '' -%}
+        YEAR_SINGULAR: '{{ settings.year_singular | strip_html | strip }}',
+      {%- endif -%}
+      {%- if settings.month_plural != blank and settings.month_plural != '' -%}
+        MONTH_PLURAL: '{{ settings.month_plural | strip_html | strip }}',
+      {%- endif -%}
+      {%- if settings.month_singular != blank and settings.month_singular != '' -%}
+        MONTH_SINGULAR: '{{ settings.month_singular | strip_html | strip }}',
+      {%- endif -%}
+      {%- if settings.week_plural != blank and settings.week_plural != '' -%}
+        WEEK_PLURAL: '{{ settings.week_plural | strip_html | strip }}',
+      {%- endif -%}
+      {%- if settings.week_singular != blank and settings.week_singular != '' -%}
+        WEEK_SINGULAR: '{{ settings.week_singular | strip_html | strip }}',
+      {%- endif -%}
+      {%- if settings.day_plural != blank and settings.day_plural != '' -%}
+        DAY_PLURAL: '{{ settings.day_plural | strip_html | strip }}',
+      {%- endif -%}
+      {%- if settings.day_singular != blank and settings.day_singular != '' -%}
+        DAY_SINGULAR: '{{ settings.day_singular | strip_html | strip }}',
+      {%- endif -%}
+      {%- if settings.hour_plural != blank and settings.hour_plural != '' -%}
+        HOUR_PLURAL: '{{ settings.hour_plural | strip_html | strip }}',
+      {%- endif -%}
+      {%- if settings.hour_singular != blank and settings.hour_singular != '' -%}
+        HOUR_SINGULAR: '{{ settings.hour_singular | strip_html | strip }}',
+      {%- endif -%}
+      {%- if settings.minute_plural != blank and settings.minute_plural != '' -%}
+        MINUTE_PLURAL: '{{ settings.minute_plural | strip_html | strip }}',
+      {%- endif -%}
+      {%- if settings.minute_singular != blank and settings.minute_singular != '' -%}
+        MINUTE_SINGULAR: '{{ settings.minute_singular | strip_html | strip }}',
+      {%- endif -%}
+      {%- if settings.second_plural != blank and settings.second_plural != '' -%}
+        SECOND_PLURAL: '{{ settings.second_plural | strip_html | strip }}',
+      {%- endif -%}
+      {%- if settings.second_singular != blank and settings.second_singular != '' -%}
+        SECOND_SINGULAR: '{{ settings.second_singular | strip_html | strip }}',
+      {%- endif -%}
+    };
+
+    for (var key in locale) {
+      if (!locale.hasOwnProperty(key)) { continue; }
+      tick.setConstant(key, locale[key]);
+    }
+
+    Tick.count.down(Tick.helper.date('{{ setting_time }}T00:00:00.000+01:00')).onupdate = function (value) {
+      tick.value = value;
+    };
+  }
+</script>

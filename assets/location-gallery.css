@@ -1,0 +1,262 @@
+.location-gallery-main .top_content{
+  margin: 0 0 0rem 2rem;
+}
+.location-gallery-main .top_content ul{
+  padding: 0;
+  margin: 0 0 1rem 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.top_content .h1{
+  margin-bottom: 2rem;
+}
+.location-gallery-main .top_content ul li{
+  list-style: none;
+}
+.location-gallery-main .top_content ul li a{
+  text-decoration: none;
+  background-color:hsl(221, 50.60%, 15.90%);
+  min-width: 115px;
+  padding: 1.6rem 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+  text-transform: capitalize;
+  color: #fff;
+  font-family: "halyard-display", sans-serif !important;
+  font-weight: 400;
+  font-style: normal;
+  transition: all .4s ease-in-out;
+}
+.location-gallery-main .top_content ul li a:hover {
+  background: linear-gradient(0deg, hsl(222, 49.40%, 17.10%)), hsl(222, 49.40%, 17.10%), hsl(222, 49.40%, 17.10%);
+}
+.location-gallery-main .swiper-wrapper {
+  padding-bottom: 40px;
+  margin-bottom: 90px;
+}
+
+/* Kun på desktop */
+@media screen and (min-width: 1024px) {
+  .location-gallery-main .swiper-wrapper {
+    padding-left: 40px;
+  }
+}
+.location-gallery-main .slider_image{
+  position: relative;
+  padding-top: 135%;
+  transition: transform 0.5s ease-in-out;
+  overflow: hidden;
+}
+.location-gallery-main .slider_image img{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: .0rem;
+  transition: transform 0.5s ease-in-out;
+}
+.location-gallery-main .swiper-scrollbar{
+  opacity: none !important;
+}
+.location-gallery-main .swiper-button-next:after,
+.location-gallery-main .swiper-button-prev:after{
+  display: none;
+}
+.location-gallery-main .swiper-scrollbar-drag {
+  background-color: #14213D;
+}
+.location-gallery-main .arrow_grid{
+  position: relative;
+}
+.location-gallery-main .swiper-button-next,
+.location-gallery-main .swiper-button-prev{
+    display: none !important;
+  top: -50px;
+  border: 1px solid #14213D;
+  color: #14213D;
+  width: 44px;
+  height: 44px;
+  border-radius: .25rem;
+  transition-timing-function: cubic-bezier(.4,0,.2,1);
+  transition-duration: .3s;
+}
+.location-gallery-main .swiper-button-next svg,
+.location-gallery-main .swiper-button-prev svg{
+  width: 24px;
+  height: 24px;
+  transition-duration: .3s;
+}
+.location-gallery-main .swiper-button-next{
+  position: absolute;
+  left: 75px;
+}
+.location-gallery-main .swiper-button-prev{
+  position: absolute;
+  left: 20px;
+}
+.location-gallery-main .swiper-button-next:hover,
+.location-gallery-main .swiper-button-prev:hover{
+  background-color: #14213D;
+  transition-duration: .3s;
+}
+.location-gallery-main .swiper-button-next:hover svg path,
+.location-gallery-main .swiper-button-prev:hover svg path {
+  stroke: #fff;
+  transition-duration: .3s;
+}
+.location-gallery-main .swiper-button-next svg path,
+.location-gallery-main .swiper-button-prev svg path{
+  transition-duration: .3s;
+}
+.location-gallery-main .gallery_swiper{
+  padding-right: 30px;
+}
+@media (min-width:769px) and (max-width:1023px){
+  .location-gallery-main .gallery_swiper{
+    padding-right: 200px;
+  }
+  .location-gallery-main .top_content{
+    margin: 0 0 0rem 4rem;
+  }
+}
+@media (min-width:1024px){
+  .location-gallery-main .top_content{
+    margin: 0 0 0rem 4.8rem;
+  }
+  .location-gallery-main .swiper-wrapper{
+    padding-bottom: 0px;
+    margin-bottom: 0px;
+  }
+  .location-gallery-main .gallery_swiper{
+    padding-right: 45px;
+  }
+}
+.location-gallery-main .lg-intro {
+  margin: 0 0 0rem 0;  /* top 0, højre 0, bund 0rem, venstre 0 */
+  font-size: 16px;
+  color: #333;
+}
+/* Fjern scrollbar helt og al reserveret højde */
+.location-gallery-main .swiper-scrollbar {
+  display: none !important;
+  height: 0 !important;
+}
+
+/* Fjern bundafstande fra wrapper på alle breakpoints */
+.location-gallery-main .swiper-wrapper {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Vær ekstra sikker på, at selve swiper-containeren ikke har bundpadding */
+.location-gallery-main .gallery_swiper {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Hvis du alligevel skjuler pilene, kan du også skjule deres grid-container */
+.location-gallery-main .arrow_grid {
+  display: none !important;
+}
+@media (max-width: 767px) {
+  #section--template--26328233050447__location_gallery_PNVw9W .top_content {
+    margin-bottom: 1 !important;     /* fjern mellemrum under teksten/knapperne */
+  }
+  #section--template--26328233050447__location_gallery_PNVw9W .lg-intro {
+    margin-bottom: 1rem !important; /* lidt luft under intro-teksten (juster) */
+  }
+  #section--template--26328233050447__location_gallery_PNVw9W .top_content ul {
+    margin-bottom: 1 !important;     /* ingen ekstra luft fra UL på mobil */
+  }
+}
+
+/* Desktop (>=1024px) */
+@media (min-width: 1024px) {
+  #section--template--26328233050447__location_gallery_PNVw9W .top_content {
+    margin-bottom: 1.2rem !important; /* en anelse luft på desktop (juster) */
+  }
+  #section--template--26328233050447__location_gallery_PNVw9W .lg-intro {
+    margin-bottom: 1.2rem !important; /* lidt luft (juster) */
+  }
+  #section--template--26328233050447__location_gallery_PNVw9W .top_content ul {
+    margin-bottom: 1.2 !important;     /* ingen ekstra luft fra UL på desktop */
+  }
+}
+@media (max-width: 767px) {
+  #section--template--26328232395087__location_gallery_KQkPVq .top_content {
+    margin-bottom: 1 !important;     /* fjern mellemrum under teksten/knapperne */
+  }
+  #section--template--26328232395087__location_gallery_KQkPVq .lg-intro {
+    margin-bottom: 1rem !important; /* lidt luft under intro-teksten (juster) */
+  }
+  #section--template--26328232395087__location_gallery_KQkPVq .top_content ul {
+    margin-bottom: 1 !important;     /* ingen ekstra luft fra UL på mobil */
+  }
+}
+
+/* Desktop (>=1024px) */
+@media (min-width: 1024px) {
+  #section--template--26328232395087__location_gallery_KQkPVq .top_content {
+    margin-bottom: 1.2rem !important; /* en anelse luft på desktop (juster) */
+  }
+  #section--template--26328232395087__location_gallery_KQkPVq .lg-intro {
+    margin-bottom: 1.2rem !important; /* lidt luft (juster) */
+  }
+  #section--template--26328232395087__location_gallery_KQkPVq .top_content ul {
+    margin-bottom: 1.2 !important;     /* ingen ekstra luft fra UL på desktop */
+  }
+}
+@media (max-width: 767px) {
+  #section--template--26328233214287__location_gallery_tQXeR9 .top_content {
+    margin-bottom: 1 !important;     /* fjern mellemrum under teksten/knapperne */
+  }
+  #section--template--26328233214287__location_gallery_tQXeR9 .lg-intro {
+    margin-bottom: 1rem !important; /* lidt luft under intro-teksten (juster) */
+  }
+  #section--template--26328233214287__location_gallery_tQXeR9 .top_content ul {
+    margin-bottom: 1 !important;     /* ingen ekstra luft fra UL på mobil */
+  }
+}
+
+/* Desktop (>=1024px) */
+@media (min-width: 1024px) {
+  #section--template--26328233214287__location_gallery_tQXeR9 .top_content {
+    margin-bottom: 1.2rem !important; /* en anelse luft på desktop (juster) */
+  }
+  #section--template--26328233214287__location_gallery_tQXeR9 .lg-intro {
+    margin-bottom: 1.2rem !important; /* lidt luft (juster) */
+  }
+  #section--template--26328233214287__location_gallery_tQXeR9 .top_content ul {
+    margin-bottom: 1.2 !important;     /* ingen ekstra luft fra UL på desktop */
+  }
+}
+
+@media (max-width: 767px) {
+  #section--template--26328232362319__location_gallery_3qkAck .top_content {
+    margin-bottom: 1 !important;     /* fjern mellemrum under teksten/knapperne */
+  }
+  #section--template--26328232362319__location_gallery_3qkAck .lg-intro {
+    margin-bottom: 1rem !important; /* lidt luft under intro-teksten (juster) */
+  }
+  #section--template--26328232362319__location_gallery_3qkAck .top_content ul {
+    margin-bottom: 1 !important;     /* ingen ekstra luft fra UL på mobil */
+  }
+}
+
+/* Desktop (>=1024px) */
+@media (min-width: 1024px) {
+  #section--template--26328232362319__location_gallery_3qkAck .top_content {
+    margin-bottom: 1.2rem !important; /* en anelse luft på desktop (juster) */
+  }
+  #section--template--26328232362319__location_gallery_3qkAck .lg-intro {
+    margin-bottom: 1.2rem !important; /* lidt luft (juster) */
+  }
+  #section--template--26328232362319__location_gallery_3qkAck .top_content ul {
+    margin-bottom: 1.2 !important;     /* ingen ekstra luft fra UL på desktop */
+  }
+}

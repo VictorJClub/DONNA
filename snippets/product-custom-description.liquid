@@ -1,0 +1,198 @@
+<div class="tab__component">
+  <ul class="tab__custom">
+    <li data-tab-target="#included" class="active tab__item">{{ 'general.theme.included' | t }}</li>
+    <li data-tab-target="#details" class="tab__item">{{ 'general.theme.details' | t }}</li>
+  </ul>
+  {%- liquid
+    assign customBlock = block.settings
+     
+    assign block_1_title = customBlock.block_1_title
+
+    assign block_2_title = customBlock.block_2_title
+
+    assign block_3_title = customBlock.block_3_title
+
+    assign block_4_title = customBlock.block_4_title
+
+    assign des_1_title = customBlock.des_1_title     
+    assign des_2_title = customBlock.des_2_title
+    assign des_3_title = customBlock.des_3_title
+    assign des_4_title = customBlock.des_4_title
+  -%}
+  <div class="tab__content--custom">
+    <div id="included" data-tab-content class="active">
+      <div class="included__info">
+        <ul>
+          {% if block_1_title != blank %}
+          <li>
+            <div class="block-included product-drawer-tabs-trigger-block" {{ block.shopify_attributes }}>
+              <sidebar-button>
+                <button
+                  data-sidebar-button
+                  class="product-drawer-tabs-trigger-link unstyled-button"
+                  data-sidebar-id="product-information-sidebar-included-drawer-1-{{ product.id }}-{{ sectionId }}"
+                  aria-label="{{ block_1_title }}"
+                >
+                  <div class="icon__tick"><svg class="icon icon--micro" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.864 4.136a.75.75 0 0 1 0 1.061l-6.667 6.667a.75.75 0 0 1-1.06 0L2.802 8.53a.75.75 0 1 1 1.06-1.06l2.804 2.803 6.136-6.137a.75.75 0 0 1 1.06 0Z"></path></svg></div>
+                  <span>{{ block_1_title }}</span>
+                  <div class="icon__arrow"><svg class="icon icon--micro" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.75 8a.75.75 0 0 0-.75-.75H2a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 .75-.75Z"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M9.403 3.47a.75.75 0 0 0 0 1.06L12.873 8l-3.47 3.47a.75.75 0 1 0 1.06 1.06l4-4a.75.75 0 0 0 0-1.06l-4-4a.75.75 0 0 0-1.06 0Z"></path></svg></div>
+                </button>
+              </sidebar-button>
+            </div>
+          </li>
+          {% endif %}
+          {% if block_2_title != blank %}
+          <li>
+            <div class="block-included product-drawer-tabs-trigger-block" {{ block.shopify_attributes }}>
+              <sidebar-button>
+                <button
+                  data-sidebar-button
+                  class="product-drawer-tabs-trigger-link unstyled-button"
+                  data-sidebar-id="product-information-sidebar-included-drawer-2-{{ product.id }}-{{ sectionId }}"
+                  aria-label="{{ block_2_title }}"
+                >
+                  <div class="icon__tick"><svg class="icon icon--micro" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.864 4.136a.75.75 0 0 1 0 1.061l-6.667 6.667a.75.75 0 0 1-1.06 0L2.802 8.53a.75.75 0 1 1 1.06-1.06l2.804 2.803 6.136-6.137a.75.75 0 0 1 1.06 0Z"></path></svg></div>
+                  <span>{{ block_2_title }}</span>
+                  <div class="icon__arrow"><svg class="icon icon--micro" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.75 8a.75.75 0 0 0-.75-.75H2a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 .75-.75Z"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M9.403 3.47a.75.75 0 0 0 0 1.06L12.873 8l-3.47 3.47a.75.75 0 1 0 1.06 1.06l4-4a.75.75 0 0 0 0-1.06l-4-4a.75.75 0 0 0-1.06 0Z"></path></svg></div>
+                </button>
+              </sidebar-button>
+            </div>
+          </li>
+          {% endif %}
+          {% if block_3_title != blank %}
+          <li>
+            <div class="block-included product-drawer-tabs-trigger-block" {{ block.shopify_attributes }}>
+              <sidebar-button>
+                <button
+                  data-sidebar-button
+                  class="product-drawer-tabs-trigger-link unstyled-button"
+                  data-sidebar-id="product-information-sidebar-included-drawer-3-{{ product.id }}-{{ sectionId }}"
+                  aria-label="{{ block_3_title }}"
+                >
+                  <div class="icon__tick"><svg class="icon icon--micro" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.864 4.136a.75.75 0 0 1 0 1.061l-6.667 6.667a.75.75 0 0 1-1.06 0L2.802 8.53a.75.75 0 1 1 1.06-1.06l2.804 2.803 6.136-6.137a.75.75 0 0 1 1.06 0Z"></path></svg></div>
+                  <span>{{ block_3_title }}</span>
+                  <div class="icon__arrow"><svg class="icon icon--micro" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.75 8a.75.75 0 0 0-.75-.75H2a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 .75-.75Z"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M9.403 3.47a.75.75 0 0 0 0 1.06L12.873 8l-3.47 3.47a.75.75 0 1 0 1.06 1.06l4-4a.75.75 0 0 0 0-1.06l-4-4a.75.75 0 0 0-1.06 0Z"></path></svg></div>
+                </button>
+              </sidebar-button>
+            </div>
+          </li>
+          {% endif %}
+          {% if block_4_title != blank %}
+          <li>
+            <div class="block-included product-drawer-tabs-trigger-block" {{ block.shopify_attributes }}>
+              <sidebar-button>
+                <button
+                  data-sidebar-button
+                  class="product-drawer-tabs-trigger-link unstyled-button"
+                  data-sidebar-id="product-information-sidebar-included-drawer-4-{{ product.id }}-{{ sectionId }}"
+                  aria-label="{{ block_4_title }}"
+                >
+                  <div class="icon__tick"><svg class="icon icon--micro" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.864 4.136a.75.75 0 0 1 0 1.061l-6.667 6.667a.75.75 0 0 1-1.06 0L2.802 8.53a.75.75 0 1 1 1.06-1.06l2.804 2.803 6.136-6.137a.75.75 0 0 1 1.06 0Z"></path></svg></div>
+                  <span>{{ block_4_title }} <img alt="" src="https://cdn.shopify.com/s/files/1/0510/9111/2089/files/Skaermbillede_2023-12-05_kl._10.25.42_480x480.png?v=1702646216" width="230" height="34" data-mce-fragment="1" data-mce-src="https://cdn.shopify.com/s/files/1/0510/9111/2089/files/Skaermbillede_2023-12-05_kl._10.25.42_480x480.png?v=1702646216"></span>
+                  <div class="icon__arrow"><svg class="icon icon--micro" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.75 8a.75.75 0 0 0-.75-.75H2a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 .75-.75Z"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M9.403 3.47a.75.75 0 0 0 0 1.06L12.873 8l-3.47 3.47a.75.75 0 1 0 1.06 1.06l4-4a.75.75 0 0 0 0-1.06l-4-4a.75.75 0 0 0-1.06 0Z"></path></svg></div>
+                </button>
+              </sidebar-button>
+            </div>
+          </li>
+          {% endif %}
+        </ul>
+      </div><!-- /.included__info -->
+    </div><!-- /data-tab-content -->
+    <div id="details" data-tab-content>
+      <div class="included__info">
+        <ul>
+          {% if des_1_title != blank %}
+          <li>
+            <div class="block-description product-drawer-tabs-trigger-block" {{ block.shopify_attributes }}>
+              <sidebar-button>
+                <button
+                  data-sidebar-button
+                  class="product-drawer-tabs-trigger-link unstyled-button"
+                  data-sidebar-id="product-information-sidebar-description-drawer-1-{{ product.id }}-{{ sectionId }}"
+                  aria-label="{{ des_1_title }}"
+                >
+                  <div class="icon__tick"><svg class="icon icon--micro" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.864 4.136a.75.75 0 0 1 0 1.061l-6.667 6.667a.75.75 0 0 1-1.06 0L2.802 8.53a.75.75 0 1 1 1.06-1.06l2.804 2.803 6.136-6.137a.75.75 0 0 1 1.06 0Z"></path></svg></div>
+                  <span>{{ des_1_title }}</span>
+                  <div class="icon__arrow"><svg class="icon icon--micro" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.75 8a.75.75 0 0 0-.75-.75H2a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 .75-.75Z"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M9.403 3.47a.75.75 0 0 0 0 1.06L12.873 8l-3.47 3.47a.75.75 0 1 0 1.06 1.06l4-4a.75.75 0 0 0 0-1.06l-4-4a.75.75 0 0 0-1.06 0Z"></path></svg></div>
+                </button>
+              </sidebar-button>
+            </div>
+          </li>
+          {% endif %}
+          {% if des_2_title != blank %}
+          <li>
+            <div class="block-description product-drawer-tabs-trigger-block" {{ block.shopify_attributes }}>
+              <sidebar-button>
+                <button
+                  data-sidebar-button
+                  class="product-drawer-tabs-trigger-link unstyled-button"
+                  data-sidebar-id="product-information-sidebar-description-drawer-2-{{ product.id }}-{{ sectionId }}"
+                  aria-label="{{ des_2_title }}"
+                >
+                  <div class="icon__tick"><svg class="icon icon--micro" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.864 4.136a.75.75 0 0 1 0 1.061l-6.667 6.667a.75.75 0 0 1-1.06 0L2.802 8.53a.75.75 0 1 1 1.06-1.06l2.804 2.803 6.136-6.137a.75.75 0 0 1 1.06 0Z"></path></svg></div>
+                  <span>{{ des_2_title }}</span>
+                  <div class="icon__arrow"><svg class="icon icon--micro" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.75 8a.75.75 0 0 0-.75-.75H2a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 .75-.75Z"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M9.403 3.47a.75.75 0 0 0 0 1.06L12.873 8l-3.47 3.47a.75.75 0 1 0 1.06 1.06l4-4a.75.75 0 0 0 0-1.06l-4-4a.75.75 0 0 0-1.06 0Z"></path></svg></div>
+                </button>
+              </sidebar-button>
+            </div>
+          </li>
+          {% endif %}
+          {% if des_3_title != blank %}
+          <li>
+            <div class="block-description product-drawer-tabs-trigger-block" {{ block.shopify_attributes }}>
+              <sidebar-button>
+                <button
+                  data-sidebar-button
+                  class="product-drawer-tabs-trigger-link unstyled-button"
+                  data-sidebar-id="product-information-sidebar-description-drawer-3-{{ product.id }}-{{ sectionId }}"
+                  aria-label="{{ des_3_title }}"
+                >
+                  <div class="icon__tick"><svg class="icon icon--micro" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.864 4.136a.75.75 0 0 1 0 1.061l-6.667 6.667a.75.75 0 0 1-1.06 0L2.802 8.53a.75.75 0 1 1 1.06-1.06l2.804 2.803 6.136-6.137a.75.75 0 0 1 1.06 0Z"></path></svg></div>
+                  <span>{{ des_3_title }}</span>
+                  <div class="icon__arrow"><svg class="icon icon--micro" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.75 8a.75.75 0 0 0-.75-.75H2a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 .75-.75Z"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M9.403 3.47a.75.75 0 0 0 0 1.06L12.873 8l-3.47 3.47a.75.75 0 1 0 1.06 1.06l4-4a.75.75 0 0 0 0-1.06l-4-4a.75.75 0 0 0-1.06 0Z"></path></svg></div>
+                </button>
+              </sidebar-button>
+            </div>
+          </li>
+          {% endif %}
+          {% if des_4_title != blank %}
+          <li>
+            <div class="block-description product-drawer-tabs-trigger-block" {{ block.shopify_attributes }}>
+              <sidebar-button>
+                <button
+                  data-sidebar-button
+                  class="product-drawer-tabs-trigger-link unstyled-button"
+                  data-sidebar-id="product-information-sidebar-description-drawer-4-{{ product.id }}-{{ sectionId }}"
+                  aria-label="{{ des_4_title }}"
+                >
+                  <div class="icon__tick"><svg class="icon icon--micro" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.864 4.136a.75.75 0 0 1 0 1.061l-6.667 6.667a.75.75 0 0 1-1.06 0L2.802 8.53a.75.75 0 1 1 1.06-1.06l2.804 2.803 6.136-6.137a.75.75 0 0 1 1.06 0Z"></path></svg></div>
+                  <span>{{ des_4_title }}</span>
+                  <div class="icon__arrow"><svg class="icon icon--micro" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.75 8a.75.75 0 0 0-.75-.75H2a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 .75-.75Z"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M9.403 3.47a.75.75 0 0 0 0 1.06L12.873 8l-3.47 3.47a.75.75 0 1 0 1.06 1.06l4-4a.75.75 0 0 0 0-1.06l-4-4a.75.75 0 0 0-1.06 0Z"></path></svg></div>
+                </button>
+              </sidebar-button>
+            </div>
+          </li>
+          {% endif %}
+        </ul>
+      </div><!-- /.included__info -->
+    </div><!-- /data-tab-content -->
+  </div><!-- /.tab__content--custom -->
+</div><!-- /.tab__component -->
+<script>
+  const tabs = document.querySelectorAll('[data-tab-target]')
+  const tabContents = document.querySelectorAll('[data-tab-content]')
+  
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = document.querySelector(tab.dataset.tabTarget)
+      tabContents.forEach(tabContent => {
+        tabContent.classList.remove('active')
+      })
+      tabs.forEach(tab => {
+        tab.classList.remove('active')
+      })
+      tab.classList.add('active')
+      target.classList.add('active')
+    })
+  })
+</script>

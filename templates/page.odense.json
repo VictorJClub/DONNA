@@ -1,0 +1,764 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_banner_with_blocks_r8g4ei": {
+      "type": "hero-banner-with-blocks",
+      "blocks": {
+        "block_ctCiPt": {
+          "type": "block",
+          "settings": {
+            "block_bg_color": "#ffffff",
+            "block_opacity": 0.9,
+            "background-text-color": "#000000",
+            "text-color": "#ffffff",
+            "sub_heading": "Ready-To-Wear",
+            "sub_text": "<h3>Ready-To-Wear jakkesæt</h3><p>Oplev personlig service og et bredt udvalg af Ready-To-Wear jakkesæt. Få <strong>gratis tilpasning i november </strong>og tag dit sæt med hjem samme dag.<br/><br/>Ready-To-Wear jakkesæt starter fra 2498,-</p>",
+            "sub_text-color": "#000000",
+            "button_text": "Book gratis & uforpligtende besøg",
+            "button_link": "",
+            "button_book": true,
+            "block_1_text": "",
+            "block_1_page": "test",
+            "button_bg_color": "#000000",
+            "button_text-color": "#ffffff",
+            "see-more-link": "shopify://collections/suits",
+            "see-more-text": "Udforsk  jakkesæt"
+          }
+        },
+        "block_3bVra4": {
+          "type": "block",
+          "settings": {
+            "block_bg_color": "#414b63",
+            "block_opacity": 0.9,
+            "background-text-color": "",
+            "text-color": "#ffffff",
+            "sub_heading": "CUSTOM",
+            "sub_text": "<h3>CUSTOM jakkesæt</h3><p>Design dit eget unikke jakkesæt skræddersyet efter dine mål - produceret & leveret på 4-6 uger. <br/>Inkl. <strong>gratis skræddersyet skjorte</strong> i november.*<br/><br/>CUSTOM jakkesæt starter fra 6499,- </p>",
+            "sub_text-color": "#ffffff",
+            "button_text": "Book gratis design & opmåling",
+            "button_link": "",
+            "button_book": true,
+            "block_1_text": "",
+            "block_1_page": "book-tid-mtm",
+            "button_bg_color": "#ffffff",
+            "button_text-color": "#000000",
+            "see-more-link": "shopify://pages/skraeddersyet-jakkesaet",
+            "see-more-text": "Læs mere om CUSTOM mulighederne"
+          }
+        }
+      },
+      "block_order": [
+        "block_ctCiPt",
+        "block_3bVra4"
+      ],
+      "custom_css": [
+        ".hero-banner-with-blocks-main .banner-content h1 {font-weight: 500;}"
+      ],
+      "name": "Hero Banner With Blocks",
+      "settings": {
+        "background_media": "image",
+        "background_image": "shopify://shop_images/Odense_billede2.jpg",
+        "background_height": "600px",
+        "m_background_height": "300px",
+        "bg_opacity_color": "#000000",
+        "opacity": 0.4,
+        "rating_text": "",
+        "rating": "shopify://shop_images/rating-img.png",
+        "rating_width": 250,
+        "heading": "Besøg os i Odense",
+        "text": "<p><strong>Oplev et stilfuldt univers af jakkesæt og tilbehør</strong></p><p>Tidsbooking er gratis og uforpligtende </p>"
+      }
+    },
+    "e618c399-20b2-44a9-a311-950fd0b109ee": {
+      "type": "image-banner",
+      "disabled": true,
+      "custom_css": [
+        ".btn--solid {color: var(--gsc-button-text-color-100); font-weight: 400;}",
+        ".btn {font-family: \"halyard-display\", sans-serif !important; font-weight: 400; font-style: normal;}"
+      ],
+      "settings": {
+        "color_scheme": "white",
+        "color_scheme_drawer": "primary",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "desktop_height": 880,
+        "mobile_height": 580,
+        "desktop_img": "shopify://shop_images/DSC01768_3c78481b-efa9-49eb-a472-682cd3f5aa8f.jpg",
+        "desktop_overlay_opacity": 25,
+        "mobile_overlay_opacity": 25,
+        "caption": "",
+        "title": "Butik i Odense",
+        "text": "<p>Besøg os på <strong>Kongensgade 2A, 5000 Odense </strong>til Odenses bedste service.</p>",
+        "heading_size": "h2",
+        "body_size": "body2",
+        "desktop_content_position": "align-items:flex-end;justify-content:flex-start;",
+        "desktop_content_align": "left",
+        "content_max_width": 608,
+        "content_spacing": 128,
+        "mobile_content_position": "align-items:flex-end;justify-content:center;",
+        "mobile_content_align": "center",
+        "desktop_content_background": "none",
+        "mobile_content_background": "none",
+        "btn_text": "Book tid",
+        "btn_url": "#online",
+        "btn_booking": false,
+        "block_1_title": "Book tid til besøg i København",
+        "block_1_text": "",
+        "block_1_page": "",
+        "btn_style": "solid",
+        "extra_btn_text": "Se jakkesæt udvalg",
+        "extra_btn_url": "#udvalg",
+        "extra_btn_booking": false,
+        "block_2_title": "Book tid til besøg i København",
+        "block_2_text": "",
+        "block_2_page": "",
+        "extra_btn_style": "outline"
+      }
+    },
+    "spacer_FD6GxA": {
+      "type": "spacer",
+      "disabled": true,
+      "name": "t:sections.spacer.name",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "desktop_height": 40,
+        "mobile_height": 30,
+        "show_separator": false
+      }
+    },
+    "location_gallery_tQXeR9": {
+      "type": "location-gallery",
+      "blocks": {
+        "image_agG9FP": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image_link": "#",
+            "image": "shopify://shop_images/Vincent-1116.jpg"
+          }
+        },
+        "image_RGReV8": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image_link": "#",
+            "image": "shopify://shop_images/Kobenhavn_butik.webp"
+          }
+        },
+        "image_apxXJz": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image_link": "#",
+            "image": "shopify://shop_images/DSC01721_02cac359-2dae-4c23-be97-b1af21bfd34e.jpg"
+          }
+        },
+        "image_LCpgfn": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image_link": "#",
+            "image": "shopify://shop_images/billeder_nyt-432.jpg"
+          }
+        },
+        "image_nhVyAV": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image_link": "#",
+            "image": "shopify://shop_images/IMG_7783_1.webp"
+          }
+        },
+        "image_X7Qzx7": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image_link": "#",
+            "image": "shopify://shop_images/Vincent-1114.jpg"
+          }
+        },
+        "image_fenbn4": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image_link": "#",
+            "image": "shopify://shop_images/IMG_7779.webp"
+          }
+        },
+        "image_LLNrC7": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image_link": "#",
+            "image": "shopify://shop_images/billeder_nyt-435.jpg"
+          }
+        },
+        "image_XmhwYY": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image_link": "#",
+            "image": "shopify://shop_images/DSC01710_1c5d9bb0-989f-4e62-af11-1f0879943a4a.jpg"
+          }
+        },
+        "image_3KABED": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image_link": "#",
+            "image": "shopify://shop_images/DSC01735_32415a5b-72fd-440c-9dcb-ba8e09381652.jpg"
+          }
+        },
+        "image_GGe7wY": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image_link": "#",
+            "image": "shopify://shop_images/IMG_7780_1.webp"
+          }
+        }
+      },
+      "block_order": [
+        "image_agG9FP",
+        "image_RGReV8",
+        "image_apxXJz",
+        "image_LCpgfn",
+        "image_nhVyAV",
+        "image_X7Qzx7",
+        "image_fenbn4",
+        "image_LLNrC7",
+        "image_XmhwYY",
+        "image_3KABED",
+        "image_GGe7wY"
+      ],
+      "disabled": true,
+      "name": "Location Gallery",
+      "settings": {
+        "heading": "Besøg os i Odense",
+        "link_text_1": "",
+        "link_1": "#kobenhavn",
+        "width_1": 190,
+        "width_1_m": 140,
+        "bg_color_1": "#14213d",
+        "text_color_1": "#ffffff",
+        "link_text_2": "",
+        "link_2": "#aarhus",
+        "width_2": 190,
+        "width_2_m": 140,
+        "bg_color_2": "#14213d",
+        "text_color_2": "#ffffff",
+        "link_text_3": "",
+        "link_3": "#odense",
+        "width_3": 190,
+        "width_3_m": 140,
+        "bg_color_3": "#14213d",
+        "text_color_3": "#ffffff",
+        "link_text_4": "",
+        "link_4": "#aalborg",
+        "width_4": 190,
+        "width_4_m": 140,
+        "bg_color_4": "#14213d",
+        "text_color_4": "#ffffff"
+      }
+    },
+    "our_location_CXKneq": {
+      "type": "our-location",
+      "blocks": {
+        "image_yRbjH4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/DSC01721_eb877541-0a47-4e7b-a9d7-4eac727cc7e0.jpg"
+          }
+        },
+        "image_bFtKJq": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/DSC01783.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_yRbjH4",
+        "image_bFtKJq"
+      ],
+      "custom_css": [
+        "@media (max-width: 749px) {{padding-bottom: 20px !important; }}"
+      ],
+      "name": "Our Location",
+      "settings": {
+        "heading": "",
+        "sub_heading": "Odense",
+        "discription": "<p><strong>Telefon: </strong><a href=\"tel:30204831\" title=\"tel:30204831\"><strong>30 20 48 31</strong></a><strong><br/><br/>Adresse: <br/></strong><a href=\"https://maps.app.goo.gl/ZHP1L3RVmHzdGAXW7\" title=\"https://maps.app.goo.gl/ZHP1L3RVmHzdGAXW7\">Kongensgade 2A, 5000 Odense</a></p>",
+        "text": "<p>Mandag - Fredag: <strong>11:00 - 19:00<br/></strong>Lørdag: <strong>10:00 - 18:00<br/></strong>Søndag<strong>: 10:00 - 16:00 </strong>(lukket 7/12)<br/>Nytårsaftensdag:<strong> 10:00 - 15:00<br/><br/>Tidsbooking er gratis og uforpligtende</strong></p>",
+        "text-2": "",
+        "mob_button_position": "below",
+        "button_text_1": "Book tid til Ready-To-Wear",
+        "width_1": 245,
+        "width_1_m": 245,
+        "bg_1_color": "#14213d",
+        "text_1_color": "#ffffff",
+        "block_1_title": "Book tid til besøg i Odense",
+        "block_1_text": "",
+        "block_1_page": "test",
+        "button_text_2": "Book tid til CUSTOM",
+        "width_2": 245,
+        "width_2_m": 245,
+        "bg_2_color": "#14213d",
+        "text_2_color": "#ffffff",
+        "block_2_title": "Book tid til skræddersyet produkter",
+        "block_2_text": "",
+        "block_2_page": "book-tid-mtm"
+      }
+    },
+    "ss_testimonials_37_wxDT79": {
+      "type": "ss-testimonials-37",
+      "blocks": {
+        "review_RyWBej": {
+          "type": "review",
+          "settings": {
+            "review_mt": 0,
+            "review_mt_mobile": 0,
+            "stars_count": 5,
+            "stars_size": 18,
+            "stars_size_mobile": 18,
+            "review": "<p>Elsket af kunderne: 4,8/5 stjerner</p>",
+            "review_custom": false,
+            "review_font": "josefin_sans_n4",
+            "review_size": 14,
+            "review_size_mobile": 14,
+            "review_height": 130,
+            "stars_color": "#157c15",
+            "review_color": "#121212"
+          }
+        },
+        "heading_BxGENG": {
+          "type": "heading",
+          "settings": {
+            "heading": "<h2>Det  siger Danmarks bedst klædte mænd...</h2>",
+            "heading_custom": true,
+            "heading_font": "josefin_sans_n4",
+            "heading_size": 40,
+            "heading_size_mobile": 32,
+            "heading_height": 130,
+            "heading_mt": 16,
+            "heading_mt_mobile": 16,
+            "heading_color": "#121212"
+          }
+        },
+        "card_PCPg3X": {
+          "type": "card",
+          "settings": {
+            "stars_count": 5,
+            "text": "<p>Super betjening. Man bliver taget hånd om med det samme. God lidt stemning og dejlig produkter samt nem og hurtig bestilling af rettelse til jakkesættet</p>",
+            "author": "Asger Edlund"
+          }
+        },
+        "card_krBJfz": {
+          "type": "card",
+          "settings": {
+            "stars_count": 5,
+            "text": "<p>Ord kan ikke beskrive den geniale service jeg fik. Flink, rar, empatisk, forstående, osv. Mega fedt suit størrelse ramte i first try. Kun ros herfra.</p>",
+            "author": "Magnus Petersen"
+          }
+        },
+        "card_xQQqRi": {
+          "type": "card",
+          "settings": {
+            "stars_count": 5,
+            "text": "<p>God service. Rådgivning i topklasse. Helt sikkert et sted jeg kommer igen og skal købe jakkesæt.</p>",
+            "author": "Thomas Grøn"
+          }
+        },
+        "card_9FkGPk": {
+          "type": "card",
+          "settings": {
+            "stars_count": 5,
+            "text": "<p>Besøgte Suitclub i Aarhus i dag i forbindelse med køb af jakkesæt. Jeg havde booket tid på forhånd og må bare sige at alt spillede. Jeg blev taget godt imod og betjent af Emil, skud ud til ham</p>",
+            "author": "Lasse Knudsen"
+          }
+        },
+        "card_6eF878": {
+          "type": "card",
+          "settings": {
+            "stars_count": 4,
+            "text": "<p>Utrolig behagelig oplevelse, god services og dygtigt salgsarbejde uden at være oversælgende. Kommer helt sikker igen</p>",
+            "author": "Michael Ohm"
+          }
+        },
+        "card_BEPrNc": {
+          "type": "card",
+          "settings": {
+            "stars_count": 5,
+            "text": "<p>Lækre jakkesæt! Fantastisk service, hvor man bliver mødt med ekspertise, tålmodighed og åbne arme. Kan klart anbefales!</p>",
+            "author": "Nicolai Jemon"
+          }
+        }
+      },
+      "block_order": [
+        "review_RyWBej",
+        "heading_BxGENG",
+        "card_PCPg3X",
+        "card_krBJfz",
+        "card_xQQqRi",
+        "card_9FkGPk",
+        "card_6eF878",
+        "card_BEPrNc"
+      ],
+      "name": "SS - Testimonials #37",
+      "settings": {
+        "content_align": "left",
+        "content_align_mobile": "left",
+        "scrolling_velocity": 100,
+        "scrolling_velocity_mobile": 100,
+        "reverse_direction": true,
+        "pause_hover": false,
+        "card_width": 370,
+        "card_width_mobile": 300,
+        "card_padding_horizontal": 20,
+        "card_padding_horizontal_mobile": 20,
+        "card_padding_vertical": 20,
+        "card_padding_vertical_mobile": 20,
+        "card_border_thickness": 1,
+        "card_content_align": "left",
+        "card_content_align_mobile": "left",
+        "stars_size": 16,
+        "stars_size_mobile": 16,
+        "text_custom": false,
+        "text_font": "josefin_sans_n4",
+        "text_size": 15,
+        "text_size_mobile": 15,
+        "text_height": 150,
+        "text_mt": 18,
+        "text_mt_mobile": 16,
+        "author_custom": true,
+        "author_font": "josefin_sans_n4",
+        "author_size": 14,
+        "author_size_mobile": 14,
+        "author_height": 130,
+        "author_mt": 10,
+        "author_mt_mobile": 10,
+        "card_border_color": "#e1e1e1",
+        "stars_color": "#157c15",
+        "text_color": "#121212",
+        "author_color": "#000000",
+        "background_color": "#ffffff",
+        "border_color": "#121212",
+        "margin_top": 28,
+        "margin_bottom": 28,
+        "margin_horizontal": 0,
+        "margin_horizontal_mobile": 0,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "padding_horizontal": 5,
+        "padding_horizontal_mobile": 1,
+        "full_width": true,
+        "content_width": 1200,
+        "border_thickness": 0,
+        "section_radius": 0,
+        "lazy": true
+      }
+    },
+    "collection_text_AzHn4g": {
+      "type": "collection-text",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "content_position": "left",
+        "collection": "suits",
+        "icon": "none",
+        "caption": "",
+        "title": "Oplev et bredt udvalg af jakkesæt",
+        "text": "<p>Hos SUIT CLUB tilbyder vi et bredt udvalg af særprægede jakkesæt til mænd – alt fra klassiske designs til elegante nålestriber og moderne tern.</p>",
+        "heading_size": "h5",
+        "body_size": "body3",
+        "link_text": "Udforsk alle jakkesæt",
+        "link_url": "shopify://collections/suits",
+        "img_ratio": "portrait-xl",
+        "product_card_align": "left",
+        "cards_to_show": 6,
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 4,
+        "mobile_space_between_cards": 4,
+        "enable_autoplay": false,
+        "autoplay_interval": 3,
+        "show_navigation_on_hover": false
+      }
+    },
+    "rich_text_cNA4YM": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_zRQD8A": {
+          "type": "heading",
+          "settings": {
+            "title": "Prøv vores jakkesæt på egen krop",
+            "heading_size": "h2"
+          }
+        },
+        "text_dazyxY": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Om du søger et <a href=\"https://suitclub.dk/collections/suits\" title=\"https://suitclub.dk/collections/suits\">jakkesæt</a> til en særlig begivenhed, eller blot til hverdagsbrug, så har SUIT CLUB et af Danmarks bredeste udvalg af jakkesæt. I vores butik i Odense kan du opleve vores mange særprægede jakkesæt og komplementerende produkter, finde inspiration og prøve dem på egen krop. </p><p>Vores venlige og kompetente personale står klar til at hjælpe med at finde det rigtige jakkesæt og vejlede dig til den bedste størrelse og pasform. Vi forstår vigtigheden af at stå skarpt og vil sørge for, at du kan føle dig tryg og selvsikker.</p>",
+            "text_2": "<p>Du har mulighed for at booke en tid til et besøg i vores butikker, når det passer dig bedst. Vi har et nemt bookingsystem, så du kan besøge os uforstyrret, uden at skulle bekymre dig om køer eller lange ventetider.</p><p>Når du besøger vores butikker, kan du nyde godt af at vi sørger for lidt koldt til ganen til dig og resten af dit selskab, så i kan nyde besøget i afslappede og trygge rammer.</p><p>Book en tid allerede i dag og besøg SUIT CLUB i Odense. Vi glæder os til at byde dig velkommen.</p>",
+            "text_3": "",
+            "body_size": "body3"
+          }
+        }
+      },
+      "block_order": [
+        "heading_zRQD8A",
+        "text_dazyxY"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "large",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "content_align": "left"
+      }
+    },
+    "video_banner_nxWAFz": {
+      "type": "video-banner",
+      "settings": {
+        "color_scheme": "white",
+        "enable_background_around_container": false,
+        "container_size": "page-width",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "desktop_height": 740,
+        "mobile_height": 600,
+        "youtube_or_vimeo_video": "https://youtu.be/tjiIv7lcW9o?si=VbkXgvgmPberaAGw",
+        "video_alt_text": "SUIT CLUB book tid video - Youtube",
+        "enable_autoplay": false,
+        "enable_controls": true,
+        "enable_looping": false,
+        "mute_video": false,
+        "cover_image": "shopify://shop_images/DSC08847.jpg",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "subheading": "",
+        "heading": "Book tid til dit næste jakkesæt",
+        "text": "<p>Når du booker en tid i en af vores butikker, vil du blive mødt af en af vores style specialister, som byder dig på noget koldt eller varmt at drikke og guider dig til det helt rette sæt for dig.</p>",
+        "heading_size": "h2",
+        "body_size": "body3",
+        "desktop_content_position": "center",
+        "desktop_content_align": "center",
+        "content_width": 576,
+        "content_spacing": 80,
+        "mobile_content_position": "center",
+        "mobile_content_align": "center"
+      }
+    },
+    "faq_FdAJYP": {
+      "type": "faq",
+      "blocks": {
+        "question_wagXEM": {
+          "type": "question",
+          "settings": {
+            "title": "Hvad er adressen?",
+            "icon": "none",
+            "text": "<p><strong>Odense:</strong><br/>Kongensgade 2A, 5000 Odense.<br/><a href=\"https://www.google.com/maps/place/SUIT+CLUB+Odense/@55.3948702,10.3805079,17z/data=!3m1!4b1!4m6!3m5!1s0x464cdfa183a7d695:0x8d827c43ac0eec43!8m2!3d55.3948702!4d10.3830828!16s%2Fg%2F11wg25rr2j?entry=ttu&g_ep=EgoyMDI1MDIyMy4xIKXMDSoASAFQAw%3D%3D\" title=\"https://www.google.com/maps/place/SUIT+CLUB+Odense/@55.3948702,10.3805079,17z/data=!3m1!4b1!4m6!3m5!1s0x464cdfa183a7d695:0x8d827c43ac0eec43!8m2!3d55.3948702!4d10.3830828!16s%2Fg%2F11wg25rr2j?entry=ttu&g_ep=EgoyMDI1MDIyMy4xIKXMDSoASAFQAw%3D%3D\">Find vej her</a></p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_DDYjGe": {
+          "type": "question",
+          "settings": {
+            "title": "Hvad er åbningstiderne?",
+            "icon": "none",
+            "text": "<p><strong>Åbningstider Odense</strong></p><ul><li>Man-Fre: <strong>10:00-18:00</strong></li><li>Lørdage: <strong>10:00-16.00</strong></li></ul>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_NLWpDq": {
+          "type": "question",
+          "settings": {
+            "title": "Må jeg medbringe venner/familie?",
+            "icon": "none",
+            "text": "<p>Du er meget velkommen til at tage din familie eller nogle venner med når du skal besøge os. Vi sørger for god plads og lidt til ganen til jer alle sammen. </p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_AqAfEh": {
+          "type": "question",
+          "settings": {
+            "title": "Er der mulighed for parkering?",
+            "icon": "none",
+            "text": "<p><strong>Odense:<br/></strong>Det er muligt at parkere ved Q-Park Vestergade eller Sankt Anne Plads Parking, som begge ligger i kort gåafstand fra butikken.</p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_8w7cPe": {
+          "type": "question",
+          "settings": {
+            "title": "Skal jeg selv tage en skjorte med?",
+            "icon": "none",
+            "text": "<p>Du er selvfølgelig meget velkommen til at tage din egen skjorte med til at prøve jakkesæt, men vi har også prøveskjorter i flere forskellige størrelser du kan låne. Det er naturligvis ikke nødvendigt at have skjorte på, men som regel giver det, det mest retvisende indtryk af hvordan jakkesættet kommer til at se ud på dig.  </p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_QgQtLf": {
+          "type": "question",
+          "settings": {
+            "title": "Kan jeg få mit nye jakkesæt med hjem med det samme?",
+            "icon": "none",
+            "text": "<p>Ja! Givet at du er glad og tilfreds med dit nye jakkesæt kan du få det med dig hjem, med det samme. Det samme gælder naturligvis også alle vores andre produkter som f.eks. sko, skjorter og meget mere. </p>",
+            "page": "",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "question_wagXEM",
+        "question_DDYjGe",
+        "question_NLWpDq",
+        "question_AqAfEh",
+        "question_8w7cPe",
+        "question_QgQtLf"
+      ],
+      "custom_css": [
+        ".faq__category {font-weight: 500; background-color: white; border-radius: var(--gsc-faq-category-border-radius, 0); align-items: center; column-gap: 1.2rem; padding: 1.6rem 2rem; display: flex;}",
+        ".faq__accordeon-plus-btn {font-weight: 300; column-gap: 1.2rem; padding: 1.6rem 1.6rem 1.6rem 2rem;}"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "section_spacing_top": 78,
+        "section_spacing_bottom": 96,
+        "section_layout": "right-tabs",
+        "title": "Ofte stillede spørgsmål",
+        "text": "",
+        "heading_size": "h5",
+        "body_size": "body3",
+        "btn_text": "Book tid",
+        "btn_url": "#section3",
+        "btn_style": "solid"
+      }
+    },
+    "split_image_banner_zhBnxe": {
+      "type": "split-image-banner",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "section_spacing_top": 4,
+        "section_spacing_bottom": 48,
+        "desktop_height": 900,
+        "image_proportion": 50,
+        "content_wrapper_width": 30,
+        "desktop_left_img": "shopify://shop_images/DSC01768_3c78481b-efa9-49eb-a472-682cd3f5aa8f.jpg",
+        "caption": "",
+        "title": "Besøg butikken i Odense",
+        "text": "<p>I vores butik i Odense, kan du opleve vores mange særprægede jakkesæt, finde inspiration og prøve dem på egen krop. Besøget er naturligvis gratis og uforpligtende.<br/><br/><strong>Book tid herunder, og vi sætter tiden af til at rådgive dig/jer. Tidsbooking er påkrævet.</strong></p>",
+        "heading_size": "h2",
+        "body_size": "body3",
+        "content_max_width": 424,
+        "desktop_content_align": "center",
+        "mobile_content_align": "center",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_style": "solid"
+      }
+    },
+    "custom_liquid_HKFmyR": {
+      "type": "custom-liquid",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "custom_liquid": "<div id=\"udvalg\"></div>"
+      }
+    },
+    "f8fb7171-4480-46f1-a767-871f3d4c82d8": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "custom_liquid": "<!-- TrustBox widget - Carousel -->\n<div class=\"trustpilot-widget\" data-locale=\"da-DK\" data-template-id=\"53aa8912dec7e10d38f59f36\" data-businessunit-id=\"5fb6e4ef38ca240001ad2a8c\" data-style-height=\"140px\" data-style-width=\"100%\" data-theme=\"light\" data-stars=\"4,5\" data-review-languages=\"da\">\n  <a href=\"https://dk.trustpilot.com/review/suitclub.dk\" target=\"_blank\" rel=\"noopener\">Trustpilot</a>\n</div>\n<!-- End TrustBox widget -->"
+      }
+    },
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96,
+        "show_heading": true
+      }
+    },
+    "rich_text_8j4AFC": {
+      "type": "rich-text",
+      "blocks": {
+        "text_HQwyTm": {
+          "type": "text",
+          "settings": {
+            "text": "<h1><strong>Skræddersyede jakkesæt i Odense</strong></h1><p>Oplev de perfekte pasformer, tidløse designs og unikke detaljer med vores <a href=\"https://suitclub.dk/pages/skraeddersyet-jakkesaet\"><span style=\"text-decoration:underline\">skræddersyede jakkesæt</span></a> i Odense. Brug vores størrelsesguide, og nyd godt af gratis dag-til-dag levering samt 100 dages risikofri retur eller ombytning. Bestil online, eller book en tid hos SUIT CLUB for den ultimative oplevelse.</p><p>Hos SUIT CLUB i Odense får du mere end bare et jakkesæt - du får en skræddersyet oplevelse med fokus på håndværk, kvalitet og din personlige stil. Vælg et jakkesæt, der sidder perfekt og fremhæver din professionalisme. </p>",
+            "text_2": "",
+            "text_3": "",
+            "body_size": "body3"
+          }
+        }
+      },
+      "block_order": [
+        "text_HQwyTm"
+      ],
+      "custom_css": [
+        "h1 {font-weight: 300;}"
+      ],
+      "name": "t:sections.rich_text.name",
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "large",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 20,
+        "content_align": "left"
+      }
+    }
+  },
+  "order": [
+    "hero_banner_with_blocks_r8g4ei",
+    "e618c399-20b2-44a9-a311-950fd0b109ee",
+    "spacer_FD6GxA",
+    "location_gallery_tQXeR9",
+    "our_location_CXKneq",
+    "ss_testimonials_37_wxDT79",
+    "collection_text_AzHn4g",
+    "rich_text_cNA4YM",
+    "video_banner_nxWAFz",
+    "faq_FdAJYP",
+    "split_image_banner_zhBnxe",
+    "custom_liquid_HKFmyR",
+    "f8fb7171-4480-46f1-a767-871f3d4c82d8",
+    "page",
+    "rich_text_8j4AFC"
+  ]
+}

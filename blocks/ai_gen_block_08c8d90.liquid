@@ -1,0 +1,1116 @@
+{% doc %}
+  @prompt
+    Create a swipeable stories/articles section with image cards that include customizable text underneath, reading time display, and clickable links to pages or blog posts. The section should have customizable typography settings for the entire section, support for multiple story cards that can be swiped through horizontally, and each card should display an image, title text, reading time, and be clickable to navigate to a specific page or blog post. Include settings for font family, font size, and text styling that apply to the whole section., teksten skal bare være halyard display, section title bold virker ikke, knapperne til at blader igennem vil jeg gerne have er en lysegrå ,ed em sprt pil og jeg vil gerne have dem og ligge over billederne så de er på billederne i højre og venstre side. som sådan et overlay.
+    kan du ikke bare lave sådan en hvor jeg kan ændre alt ved de forskellige texter, pilene vil jeg gerne have jeg kan justere størrelsen på og så skal de være i midten af billedet ikke i midten af selve "story 1"
+    kun midten af billedet, okay alt teksten skal bare være halyard display
+
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-stories-section-{{ ai_gen_id }} {
+    padding: {{ block.settings.section_padding }}px 0;
+    font-family: "Halyard Display", sans-serif;
+  }
+
+  .ai-stories-container-{{ ai_gen_id }} {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .ai-stories-header-{{ ai_gen_id }} {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .ai-stories-title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.title_font_size }}px;
+    color: {{ block.settings.title_color }};
+    margin: 0 0 10px;
+    font-weight: {{ block.settings.title_font_weight }};
+    {% if block.settings.title_uppercase %}text-transform: uppercase;{% endif %}
+    {% if block.settings.title_italic %}font-style: italic;{% endif %}
+    letter-spacing: {{ block.settings.title_letter_spacing }}px;
+  }
+
+  .ai-stories-subtitle-{{ ai_gen_id }} {
+    font-size: {{ block.settings.subtitle_font_size }}px;
+    color: {{ block.settings.subtitle_color }};
+    margin: 0;
+    font-weight: {{ block.settings.subtitle_font_weight }};
+    {% if block.settings.subtitle_uppercase %}text-transform: uppercase;{% endif %}
+    {% if block.settings.subtitle_italic %}font-style: italic;{% endif %}
+    letter-spacing: {{ block.settings.subtitle_letter_spacing }}px;
+  }
+
+  .ai-stories-swiper-container-{{ ai_gen_id }} {
+    position: relative;
+    overflow: hidden;
+    margin: 0 -10px;
+  }
+
+  .ai-stories-swiper-{{ ai_gen_id }} {
+    display: flex;
+    gap: 20px;
+    padding: 0 10px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .ai-stories-swiper-{{ ai_gen_id }}::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ai-story-card-{{ ai_gen_id }} {
+    flex: 0 0 {{ block.settings.card_width }}px;
+    background-color: {{ block.settings.card_background_color }};
+    border-radius: {{ block.settings.card_border_radius }}px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .ai-story-card-{{ ai_gen_id }}:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  }
+
+  .ai-story-image-wrapper-{{ ai_gen_id }} {
+    width: 100%;
+    height: {{ block.settings.image_height }}px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ai-story-image-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .ai-story-card-{{ ai_gen_id }}:hover .ai-story-image-{{ ai_gen_id }} {
+    transform: scale(1.05);
+  }
+
+  .ai-story-image-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    background-color: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-story-image-placeholder-{{ ai_gen_id }} svg {
+    width: 60px;
+    height: 60px;
+    opacity: 0.5;
+  }
+
+  .ai-story-content-{{ ai_gen_id }} {
+    padding: {{ block.settings.card_padding }}px;}
+
+  .ai-story-title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.card_title_font_size }}px;
+    color: {{ block.settings.card_title_color }};
+    margin: 0 0 8px;
+    line-height: 1.3;
+    font-weight: {{ block.settings.card_title_font_weight }};
+    {% if block.settings.card_title_uppercase %}text-transform: uppercase;{% endif %}
+    {% if block.settings.card_title_italic %}font-style: italic;{% endif %}
+    letter-spacing: {{ block.settings.card_title_letter_spacing }}px;
+  }
+
+  .ai-story-excerpt-{{ ai_gen_id }} {
+    font-size: {{ block.settings.card_text_font_size }}px;
+    color: {{ block.settings.card_text_color }};
+    margin: 0 0 12px;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-weight: {{ block.settings.card_text_font_weight }};
+    {% if block.settings.card_text_uppercase %}text-transform: uppercase;{% endif %}
+    {% if block.settings.card_text_italic %}font-style: italic;{% endif %}
+    letter-spacing: {{ block.settings.card_text_letter_spacing }}px;
+  }
+
+  .ai-story-meta-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: {{ block.settings.meta_font_size }}px;
+    color: {{ block.settings.meta_color }};
+  }
+
+  .ai-story-reading-time-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: {{ block.settings.meta_font_weight }};
+    {% if block.settings.meta_uppercase %}text-transform: uppercase;{% endif %}
+    {% if block.settings.meta_italic %}font-style: italic;{% endif %}
+    letter-spacing: {{ block.settings.meta_letter_spacing }}px;
+  }
+
+  .ai-story-date-{{ ai_gen_id }} {
+    font-size: {{ block.settings.meta_font_size }}px;
+    font-weight: {{ block.settings.meta_font_weight }};
+    {% if block.settings.meta_uppercase %}text-transform: uppercase;{% endif %}
+    {% if block.settings.meta_italic %}font-style: italic;{% endif %}
+    letter-spacing: {{ block.settings.meta_letter_spacing }}px;
+  }
+
+  .ai-stories-nav-button-{{ ai_gen_id }} {
+    position: absolute;
+    top: calc({{ block.settings.image_height | divided_by: 2 }}px + 40px);
+    transform: translateY(-50%);
+    width: {{ block.settings.nav_button_size }}px;
+    height: {{ block.settings.nav_button_size }}px;
+    border-radius: 50%;
+    background-color: {{ block.settings.nav_button_color }};
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  .ai-stories-nav-button-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.nav_button_hover_color }};
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  .ai-stories-nav-button-{{ ai_gen_id }}:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: translateY(-50%) scale(1);
+  }
+
+  .ai-stories-nav-button-{{ ai_gen_id }}--prev {
+    left: 20px;
+  }
+
+  .ai-stories-nav-button-{{ ai_gen_id }}--next {
+    right: 20px;
+  }
+
+  .ai-stories-nav-button-{{ ai_gen_id }} svg {
+    color: {{ block.settings.nav_button_text_color }};
+    width: calc({{ block.settings.nav_button_size }}px * 0.5);
+    height: calc({{ block.settings.nav_button_size }}px * 0.5);
+  }
+
+  @media screen and (max-width: 768px) {
+    .ai-story-card-{{ ai_gen_id }} {
+      flex: 0 0 280px;
+    }
+
+    .ai-stories-container-{{ ai_gen_id }} {
+      padding: 0 15px;
+    }
+
+    .ai-stories-swiper-container-{{ ai_gen_id }} {
+      margin: 0 -5px;
+    }
+
+    .ai-stories-swiper-{{ ai_gen_id }} {
+      padding: 0 5px;
+      gap: 15px;
+    }
+
+    .ai-stories-nav-button-{{ ai_gen_id }}--prev {
+      left: 10px;
+    }
+
+    .ai-stories-nav-button-{{ ai_gen_id }}--next {
+      right: 10px;
+    }
+
+    .ai-stories-nav-button-{{ ai_gen_id }} {
+      width: calc({{ block.settings.nav_button_size }}px * 0.8);
+      height: calc({{ block.settings.nav_button_size }}px * 0.8);
+      top: calc({{ block.settings.image_height | divided_by: 2 }}px + 40px);
+    }
+
+    .ai-stories-nav-button-{{ ai_gen_id }} svg {
+      width: calc({{ block.settings.nav_button_size }}px * 0.4);
+      height: calc({{ block.settings.nav_button_size }}px * 0.4);
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    .ai-story-card-{{ ai_gen_id }} {
+      flex: 0 0 250px;
+    }
+  }
+
+  /* --- Navigation visibility rules --- */
+
+/* Default: gem knapperne */
+.ai-stories-nav-button-{{ ai_gen_id }} { display: none; }
+
+/* Mobil (≤768px): altid vis knapperne */
+@media screen and (max-width: 768px) {
+  .ai-stories-nav-button-{{ ai_gen_id }} { display: flex; }
+}
+
+/* Desktop (≥769px): vis KUN hvis vi har mange stories */
+@media screen and (min-width: 769px) {
+  .ai-stories-swiper-container-{{ ai_gen_id }}.desktop-nav-enabled
+  .ai-stories-nav-button-{{ ai_gen_id }} { display: flex; }
+}
+{% endstyle %}
+
+<stories-swiper-{{ ai_gen_id }}
+  class="ai-stories-section-{{ ai_gen_id }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="ai-stories-container-{{ ai_gen_id }}">
+    {% if block.settings.section_title != blank or block.settings.section_subtitle != blank %}
+      <div class="ai-stories-header-{{ ai_gen_id }}">
+        {% if block.settings.section_title != blank %}
+          <h2 class="ai-stories-title-{{ ai_gen_id }}">{{ block.settings.section_title }}</h2>
+        {% endif %}
+        {% if block.settings.section_subtitle != blank %}
+          <p class="ai-stories-subtitle-{{ ai_gen_id }}">{{ block.settings.section_subtitle }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% assign stories_enabled_count = 0 %}
+{% for i in (1..6) %}
+  {% assign en_key = 'story_' | append: i | append: '_enabled' %}
+  {% if block.settings[en_key] %}
+    {% assign stories_enabled_count = stories_enabled_count | plus: 1 %}
+  {% endif %}
+{% endfor %}
+
+  <div class="ai-stories-swiper-container-{{ ai_gen_id }} {% if stories_enabled_count >= 6 %}desktop-nav-enabled{% endif %}">
+      <div class="ai-stories-swiper-{{ ai_gen_id }}" data-swiper>
+        {% for i in (1..6) %}
+          {% liquid
+            assign story_enabled_key = 'story_' | append: i | append: '_enabled'
+            assign story_image_key = 'story_' | append: i | append: '_image'
+            assign story_title_key = 'story_' | append: i | append: '_title'
+            assign story_excerpt_key = 'story_' | append: i | append: '_excerpt'
+            assign story_reading_time_key = 'story_' | append: i | append: '_reading_time'
+            assign story_link_key = 'story_' | append: i | append: '_link'
+            assign story_date_key = 'story_' | append: i | append: '_date'
+
+            assign story_enabled = block.settings[story_enabled_key]
+            assign story_image = block.settings[story_image_key]
+            assign story_title = block.settings[story_title_key]
+            assign story_excerpt = block.settings[story_excerpt_key]
+            assign story_reading_time = block.settings[story_reading_time_key]
+            assign story_link = block.settings[story_link_key]
+            assign story_date = block.settings[story_date_key]
+          %}
+
+          {% if story_enabled and story_title != blank %}
+            <a
+              href="{{ story_link }}"
+              class="ai-story-card-{{ ai_gen_id }}"
+              data-story-card>
+              <div class="ai-story-image-wrapper-{{ ai_gen_id }}">
+                {% if story_image %}
+                  <img
+                    src="{{ story_image | image_url: width: 400 }}"
+                    alt="{{ story_image.alt | escape }}"
+                    class="ai-story-image-{{ ai_gen_id }}"
+                    loading="lazy"
+                    width="400"
+                    height="{{ block.settings.image_height }}"
+                  >
+                {% else %}
+                  <div class="ai-story-image-placeholder-{{ ai_gen_id }}">
+                    {{ 'image' | placeholder_svg_tag }}
+                  </div>
+                {% endif %}
+              </div>
+
+              <div class="ai-story-content-{{ ai_gen_id }}">
+                <h3 class="ai-story-title-{{ ai_gen_id }}">{{ story_title }}</h3>
+                {% if story_excerpt != blank %}
+                  <p class="ai-story-excerpt-{{ ai_gen_id }}">{{ story_excerpt }}</p>
+                {% endif %}
+
+                <div class="ai-story-meta-{{ ai_gen_id }}">
+                  {% if story_date != blank %}
+                    <span class="ai-story-date-{{ ai_gen_id }}">{{ story_date }}</span>
+                  {% endif %}
+                  
+                  {% if story_reading_time != blank %}
+                    <div class="ai-story-reading-time-{{ ai_gen_id }}">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12,6 12,12 16,14"></polyline>
+                      </svg>
+                      {{ story_reading_time }}
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
+            </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      {% if block.settings.show_navigation %}
+        <button
+          class="ai-stories-nav-button-{{ ai_gen_id }} ai-stories-nav-button-{{ ai_gen_id }}--prev"
+          data-nav-prev
+          aria-label="Previous stories"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15,18 9,12 15,6"></polyline>
+          </svg>
+        </button>
+        <button
+          class="ai-stories-nav-button-{{ ai_gen_id }} ai-stories-nav-button-{{ ai_gen_id }}--next"
+          data-nav-next
+          aria-label="Next stories"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9,18 15,12 9,6"></polyline>
+          </svg>
+        </button>
+      {% endif %}
+    </div>
+  </div>
+</stories-swiper-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class StoriesSwiper{{ai_gen_id}} extends HTMLElement {
+      constructor() {
+        super();
+        this.swiper = null;
+        this.prevButton = null;
+        this.nextButton = null;
+        this.scrollAmount = 320;
+      }
+
+      connectedCallback() {
+        this.swiper = this.querySelector('[data-swiper]');
+        this.prevButton = this.querySelector('[data-nav-prev]');
+        this.nextButton = this.querySelector('[data-nav-next]');
+
+        if (this.prevButton && this.nextButton) {
+          this.setupNavigation();
+          this.updateNavigationState();
+        }
+
+        this.swiper.addEventListener('scroll', () => {
+          this.updateNavigationState();
+        });
+
+        window.addEventListener('resize', () => {
+          this.updateNavigationState();
+        });
+      }
+
+      setupNavigation() {
+        this.prevButton.addEventListener('click', () => {
+          this.scrollPrev();
+        });
+
+        this.nextButton.addEventListener('click', () => {
+          this.scrollNext();
+        });
+      }
+
+      scrollPrev() {
+        this.swiper.scrollBy({
+          left: -this.scrollAmount,
+          behavior: 'smooth'
+        });
+      }
+
+      scrollNext() {
+        this.swiper.scrollBy({
+          left: this.scrollAmount,
+          behavior: 'smooth'
+        });
+      }
+
+      updateNavigationState() {
+        if (!this.prevButton || !this.nextButton) return;
+
+        const isAtStart = this.swiper.scrollLeft <= 0;
+        const isAtEnd = this.swiper.scrollLeft >= this.swiper.scrollWidth - this.swiper.clientWidth - 1;
+
+        this.prevButton.disabled = isAtStart;
+        this.nextButton.disabled = isAtEnd;
+      }
+    }
+
+    customElements.define('stories-swiper-{{ ai_gen_id }}', StoriesSwiper{{ai_gen_id}});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Stories Section",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section"
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section title",
+      "default": "Latest Stories"
+    },
+    {
+      "type": "text",
+      "id": "section_subtitle",
+      "label": "Section subtitle",
+      "default": "Discover our latest articles and insights"
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "min": 20,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "label": "Section padding",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Section title style"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Font size",
+      "default": 32
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Color",
+      "default": "#000000"
+    },
+    {
+      "type": "select",
+      "id": "title_font_weight",
+      "label": "Font weight",
+      "options": [
+        {"value": "300", "label": "Light"},
+        {"value": "400", "label": "Normal"},
+        {"value": "500", "label": "Medium"},
+        {"value": "600", "label": "Semi Bold"},
+        {"value": "700", "label": "Bold"},
+        {"value": "800", "label": "Extra Bold"}
+      ],
+      "default": "700"
+    },
+    {
+      "type": "checkbox",
+      "id": "title_uppercase",
+      "label": "Uppercase",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "title_italic",
+      "label": "Italic",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "title_letter_spacing",
+      "min": -2,
+      "max": 5,
+      "step": 0.1,
+      "unit": "px",
+      "label": "Letter spacing",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Section subtitle style"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_font_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Color",
+      "default": "#666666"
+    },
+    {
+      "type": "select",
+      "id": "subtitle_font_weight",
+      "label": "Font weight",
+      "options": [
+        {"value": "300", "label": "Light"},
+        {"value": "400", "label": "Normal"},
+        {"value": "500", "label": "Medium"},
+        {"value": "600", "label": "Semi Bold"},
+        {"value": "700", "label": "Bold"}
+      ],
+      "default": "400"
+    },
+    {
+      "type": "checkbox",
+      "id": "subtitle_uppercase",
+      "label": "Uppercase",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "subtitle_italic",
+      "label": "Italic",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "subtitle_letter_spacing",
+      "min": -2,
+      "max": 5,
+      "step": 0.1,
+      "unit": "px",
+      "label": "Letter spacing",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Card title style"
+    },
+    {
+      "type": "range",
+      "id": "card_title_font_size",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "card_title_color",
+      "label": "Color",
+      "default": "#000000"
+    },
+    {
+      "type": "select",
+      "id": "card_title_font_weight",
+      "label": "Font weight",
+      "options": [
+        {"value": "300", "label": "Light"},
+        {"value": "400", "label": "Normal"},
+        {"value": "500", "label": "Medium"},
+        {"value": "600", "label": "Semi Bold"},
+        {"value": "700", "label": "Bold"}
+      ],
+      "default": "600"
+    },
+    {
+      "type": "checkbox",
+      "id": "card_title_uppercase",
+      "label": "Uppercase",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "card_title_italic",
+      "label": "Italic",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "card_title_letter_spacing",
+      "min": -2,
+      "max": 5,
+      "step": 0.1,
+      "unit": "px",
+      "label": "Letter spacing",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Card text style"
+    },
+    {
+      "type": "range",
+      "id": "card_text_font_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Color",
+      "default": "#666666"
+    },
+    {
+      "type": "select",
+      "id": "card_text_font_weight",
+      "label": "Font weight",
+      "options": [
+        {"value": "300", "label": "Light"},
+        {"value": "400", "label": "Normal"},
+        {"value": "500", "label": "Medium"},
+        {"value": "600", "label": "Semi Bold"},
+        {"value": "700", "label": "Bold"}
+      ],
+      "default": "400"
+    },
+    {
+      "type": "checkbox",
+      "id": "card_text_uppercase",
+      "label": "Uppercase",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "card_text_italic",
+      "label": "Italic",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "card_text_letter_spacing",
+      "min": -2,
+      "max": 5,
+      "step": 0.1,
+      "unit": "px",
+      "label": "Letter spacing",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Meta text style"
+    },
+    {
+      "type": "range",
+      "id": "meta_font_size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "meta_color",
+      "label": "Color",
+      "default": "#999999"
+    },
+    {
+      "type": "select",
+      "id": "meta_font_weight",
+      "label": "Font weight",
+      "options": [
+        {"value": "300", "label": "Light"},
+        {"value": "400", "label": "Normal"},
+        {"value": "500", "label": "Medium"},
+        {"value": "600", "label": "Semi Bold"},
+        {"value": "700", "label": "Bold"}
+      ],
+      "default": "400"
+    },
+    {
+      "type": "checkbox",
+      "id": "meta_uppercase",
+      "label": "Uppercase",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "meta_italic",
+      "label": "Italic",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "meta_letter_spacing",
+      "min": -2,
+      "max": 5,
+      "step": 0.1,
+      "unit": "px",
+      "label": "Letter spacing",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Card style"
+    },
+    {
+      "type": "color",
+      "id": "card_background_color",
+      "label": "Card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "card_width",
+      "min": 250,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "label": "Card width",
+      "default": 320
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "min": 150,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "label": "Image height",
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "card_padding",
+      "min": 15,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "label": "Card padding",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Card border radius",
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_navigation",
+      "label": "Show navigation buttons",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "nav_button_size",
+      "min": 30,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "label": "Button size",
+      "default": 50
+    },
+    {
+      "type": "color",
+      "id": "nav_button_color",
+      "label": "Button background",
+      "default": "#e5e5e5"
+    },
+    {
+      "type": "color",
+      "id": "nav_button_text_color",
+      "label": "Button icon color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "nav_button_hover_color",
+      "label": "Button hover background",
+      "default": "#d0d0d0"
+    },
+    {
+      "type": "header",
+      "content": "Story 1"
+    },
+    {
+      "type": "checkbox",
+      "id": "story_1_enabled",
+      "label": "Enable story 1",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "story_1_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "story_1_title",
+      "label": "Title",
+      "default": "Story Title"
+    },
+    {
+      "type": "textarea",
+      "id": "story_1_excerpt",
+      "label": "Excerpt",
+      "default": "A brief description of this story that will entice readers to click and read more."
+    },
+    {
+      "type": "text",
+      "id": "story_1_reading_time",
+      "label": "Reading time",
+      "default": "5 min read"
+    },
+    {
+      "type": "text",
+      "id": "story_1_date",
+      "label": "Date",
+      "default": "Jan 15, 2024"
+    },
+    {
+      "type": "url",
+      "id": "story_1_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Story 2"
+    },
+    {
+      "type": "checkbox",
+      "id": "story_2_enabled",
+      "label": "Enable story 2",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "story_2_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "story_2_title",
+      "label": "Title",
+      "default": "Another Story"
+    },
+    {
+      "type": "textarea",
+      "id": "story_2_excerpt",
+      "label": "Excerpt",
+      "default": "Another engaging story excerpt that provides a preview of the content."
+    },
+    {
+      "type": "text",
+      "id": "story_2_reading_time",
+      "label": "Reading time",
+      "default": "3 min read"
+    },
+    {
+      "type": "text",
+      "id": "story_2_date",
+      "label": "Date",
+      "default": "Jan 12, 2024"
+    },
+    {
+      "type": "url",
+      "id": "story_2_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Story 3"
+    },
+    {
+      "type": "checkbox",
+      "id": "story_3_enabled",
+      "label": "Enable story 3",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "story_3_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "story_3_title",
+      "label": "Title",
+      "default": "Third Story"
+    },
+    {
+      "type": "textarea",
+      "id": "story_3_excerpt",
+      "label": "Excerpt",
+      "default": "A third compelling story that will capture your audience's attention."
+    },
+    {
+      "type": "text",
+      "id": "story_3_reading_time",
+      "label": "Reading time",
+      "default": "7 min read"
+    },
+    {
+      "type": "text",
+      "id": "story_3_date",
+      "label": "Date",
+      "default": "Jan 10, 2024"
+    },
+    {
+      "type": "url",
+      "id": "story_3_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Story 4"
+    },
+    {
+      "type": "checkbox",
+      "id": "story_4_enabled",
+      "label": "Enable story 4",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "story_4_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "story_4_title",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "story_4_excerpt",
+      "label": "Excerpt"
+    },
+    {
+      "type": "text",
+      "id": "story_4_reading_time",
+      "label": "Reading time"
+    },
+    {
+      "type": "text",
+      "id": "story_4_date",
+      "label": "Date"
+    },
+    {
+      "type": "url",
+      "id": "story_4_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Story 5"
+    },
+    {
+      "type": "checkbox",
+      "id": "story_5_enabled",
+      "label": "Enable story 5",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "story_5_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "story_5_title",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "story_5_excerpt",
+      "label": "Excerpt"
+    },
+    {
+      "type": "text",
+      "id": "story_5_reading_time",
+      "label": "Reading time"
+    },
+    {
+      "type": "text",
+      "id": "story_5_date",
+      "label": "Date"
+    },
+    {
+      "type": "url",
+      "id": "story_5_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Story 6"
+    },
+    {
+      "type": "checkbox",
+      "id": "story_6_enabled",
+      "label": "Enable story 6",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "story_6_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "story_6_title",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "story_6_excerpt",
+      "label": "Excerpt"
+    },
+    {
+      "type": "text",
+      "id": "story_6_reading_time",
+      "label": "Reading time"
+    },
+    {
+      "type": "text",
+      "id": "story_6_date",
+      "label": "Date"
+    },
+    {
+      "type": "url",
+      "id": "story_6_link",
+      "label": "Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Stories Section"
+    }
+  ]
+}
+{% endschema %}

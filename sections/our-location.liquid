@@ -1,0 +1,513 @@
+{{ 'our-location.css' | asset_url | stylesheet_tag }}
+{% style %}
+  #section--{{ section.id }} .button_1 button{
+    background-color:{{ section.settings.bg_1_color }};
+    color:{{ section.settings.text_1_color }};
+    min-width: {{ section.settings.width_1 }}px;
+  }
+  #section--{{ section.id }} .button_2 button{
+    background-color:{{ section.settings.bg_2_color }};
+    color:{{ section.settings.text_2_color }};
+    min-width: {{ section.settings.width_2 }}px;
+  }
+  @media (max-width:767px){
+    #section--{{ section.id }} .button_1 button{
+      min-width: {{ section.settings.width_1_m }}px;
+    }
+    #section--{{ section.id }} .button_2 button{
+      min-width: {{ section.settings.width_2_m }}px;
+    }
+  }
+  #section--{{ section.id }} .inner_video video {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+{% endstyle %}
+<div class="button--{{ section.settings.mob_button_position }}" id="section--{{ section.id }}">
+<div class="our-location-main" id="{{ section.settings.sub_heading | handleize }}">
+  {% if section.settings.heading != blank %}
+  <div class="heading">    
+    <h2 class="h1">{{ section.settings.heading }}</h2>    
+  </div>
+  {% endif %}
+  <div class="content_grid">
+    <div class="button_grid mobile_only">
+      {% if section.settings.button_text_1 != blank %}
+        <div class="button_1">
+          <sidebar-button>
+            <button data-sidebar-button="" class="product-drawer-tabs-trigger-link unstyled-button" data-sidebar-id="product-information-sidebar-included-1-{{ section.id }}" aria-label="{{ section.settings.button_text_1 }}" data-aria-expanded="false">
+              <span>{{ section.settings.button_text_1 }}</span>
+            </button>
+          </sidebar-button>
+        </div>
+      {% endif %}
+      {% if section.settings.button_text_2 != blank %}
+        <div class="button_1 button_2">
+          <sidebar-button>
+            <button data-sidebar-button="" class="product-drawer-tabs-trigger-link unstyled-button" data-sidebar-id="product-information-sidebar-included-2-{{ section.id }}" aria-label="{{ section.settings.button_text_2 }}" data-aria-expanded="false">
+              <span>{{ section.settings.button_text_2 }}</span>
+            </button>
+          </sidebar-button>
+        </div>
+      {% endif %}
+    </div>
+    <div class="image_col">
+    <div class="swiper location_slider">
+    <div class="swiper-wrapper">
+      {% for block in section.blocks %}
+        {% if block.type == 'image' and block.settings.image %}
+        <div class="swiper-slide" {{ block.shopify_attributes }}>          
+          <div class="inner_image">
+            <img src="{{ block.settings.image | img_url:'1000x' }}" alt="{{ block.settings.image.alt | default:section.settings.heading }}">
+          </div>          
+        </div>
+        {% elsif block.type == 'video' and block.settings.video_url != blank %}
+        <div class="swiper-slide" {{ block.shopify_attributes }}>
+          <div class="inner_video">
+            <video 
+              src="{{ block.settings.video_url }}" 
+              {% if block.settings.autoplay %}autoplay muted playsinline{% endif %} 
+              {% if block.settings.loop %}loop{% endif %} 
+              {% if block.settings.controls %}controls{% endif %}>
+            </video>
+          </div>
+        </div>
+        {% elsif block.type == 'shopify_video' and block.settings.shopify_video != blank %}
+        <div class="swiper-slide" {{ block.shopify_attributes }}>
+          <div class="inner_video">
+            {{ block.settings.shopify_video | video_tag: autoplay: block.settings.autoplay, loop: block.settings.loop, muted: block.settings.autoplay, controls: block.settings.controls, playsinline: true }}
+          </div>
+        </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% if section.blocks.size > 1 %}
+      <div class="swiper-button-next"> 
+        <svg class="carousel-btn__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 7L14.5 12L9.5 17" stroke="currentColor" stroke-width="2"></path></svg>
+      </div>
+      <div class="swiper-button-prev">      
+        <svg class="carousel-btn__icon x-flip" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 7L14.5 12L9.5 17" stroke="currentColor" stroke-width="2"></path></svg>
+      </div>
+    {% endif %}
+  </div>
+    </div>
+    <div class="detail_col">
+      {% if section.settings.sub_heading != blank %}
+        <h3 class="h1">{{ section.settings.sub_heading }}</h3>
+      {% endif %}
+      {% if section.settings.discription != blank %}
+        <div class="discription">
+          {{ section.settings.discription }}
+        </div>
+      {% endif %}
+      {% if section.settings.text != blank %}
+        <div class="rte">
+          {{ section.settings.text }}
+        </div>
+      {% endif %}
+      {% if section.settings.text-2 != blank %}
+        <div class="rte-2">
+          {{ section.settings.text-2 }}
+        </div>
+      {% endif %}
+      <div class="button_grid desktop_only">
+        {% if section.settings.button_text_1 != blank %}
+          <div class="button_1">
+            <sidebar-button>
+              <button data-sidebar-button="" class="product-drawer-tabs-trigger-link unstyled-button" data-sidebar-id="product-information-sidebar-included-1-{{ section.id }}" aria-label="{{ section.settings.button_text_1 }}" data-aria-expanded="false">
+                <span>{{ section.settings.button_text_1 }}</span>
+              </button>
+            </sidebar-button>
+          </div>
+        {% endif %}
+        {% if section.settings.button_text_2 != blank %}
+          <div class="button_1 button_2">
+            <sidebar-button>
+              <button data-sidebar-button="" class="product-drawer-tabs-trigger-link unstyled-button" data-sidebar-id="product-information-sidebar-included-2-{{ section.id }}" aria-label="{{ section.settings.button_text_2 }}" data-aria-expanded="false">
+                <span>{{ section.settings.button_text_2 }}</span>
+              </button>
+            </sidebar-button>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{%- liquid
+  assign block_1_title = section.settings.block_1_title
+  assign block_1_text = section.settings.block_1_text
+  assign block_1_page = section.settings.block_1_page
+
+  assign block_2_title = section.settings.block_2_title
+  assign block_2_text = section.settings.block_2_text
+  assign block_2_page = section.settings.block_2_page
+-%}
+{% if section.settings.button_text_1 != blank %}
+<product-information-drawer
+  id="product-information-sidebar-included-1-{{ section.id }}"
+  class="product-information-drawer block-included-drawer custom__content--drawer"
+  data-with-overlay
+  data-with-close-on-outside
+  data-with-close-on-escape
+  data-overlay-important
+  data-aria-expanded="false"
+  data-open-direction="right"
+  tabindex="-1"
+>
+  <template>
+    <div class="product-information-drawer__body" data-sidebar-body>
+      <div class="product-information-drawer__header">
+        <div class="product-information-drawer__header-title">{{ block_1_title }}</div>
+        <sidebar-button>
+          <button
+            data-sidebar-button
+            class="unstyled-button product-information-drawer__header-close-button-wrapper close-button-with-scale-hover-wrapper variant"
+            data-sidebar-id="product-information-sidebar-included-1-{{ section.id }}"
+            type="button"
+          >
+            <span
+              class="close-button-with-scale-hover product-information-drawer__close-button-with-scale-hover"
+            ></span>
+          </button>
+        </sidebar-button>
+      </div>
+
+      <div class="product-information-drawer__viewport" data-product-information-drawer-viewport>
+        <div class="product-information-drawer__content product-information-drawer__content--restrict-top-space">
+          {% if block_1_text != blank %}
+            <div class="rte">
+              {{ block_1_text }}
+            </div>
+          {% endif %}
+          {% if block_1_page != blank %}
+            <div class="rte rte--page">
+              {{ block_1_page.content }}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </template>
+</product-information-drawer>
+{% endif %}
+{% if section.settings.button_text_2 != blank %}
+<product-information-drawer
+  id="product-information-sidebar-included-2-{{ section.id }}"
+  class="product-information-drawer block-included-drawer custom__content--drawer"
+  data-with-overlay
+  data-with-close-on-outside
+  data-with-close-on-escape
+  data-overlay-important
+  data-aria-expanded="false"
+  data-open-direction="right"
+  tabindex="-1"
+>
+  <template>
+    <div class="product-information-drawer__body" data-sidebar-body>
+      <div class="product-information-drawer__header">
+        <div class="product-information-drawer__header-title">{{ block_2_title }}</div>
+        <sidebar-button>
+          <button
+            data-sidebar-button
+            class="unstyled-button product-information-drawer__header-close-button-wrapper close-button-with-scale-hover-wrapper variant"
+            data-sidebar-id="product-information-sidebar-included-2-{{ section.id }}"
+            type="button"
+          >
+            <span
+              class="close-button-with-scale-hover product-information-drawer__close-button-with-scale-hover"
+            ></span>
+          </button>
+        </sidebar-button>
+      </div>
+
+      <div class="product-information-drawer__viewport" data-product-information-drawer-viewport>
+        <div class="product-information-drawer__content product-information-drawer__content--restrict-top-space">
+          {% if block_2_text != blank %}
+            <div class="rte">
+              {{ block_2_text }}
+            </div>
+          {% endif %}
+          {% if block_2_page != blank %}
+            <div class="rte rte--page">
+              {{ block_2_page.content }}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </template>
+</product-information-drawer>
+{% endif %}
+</div>
+<script>
+    var swiper = new Swiper(".location_slider", {
+      loop: {% if section.blocks.size > 1 %}true{% else %}false{% endif %},
+      slidesPerView: 1,
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+      on: {
+        slideChange: function () {
+          var videos = document.querySelectorAll('#section--{{ section.id }} video');
+          videos.forEach(function(video) {
+            video.pause();
+          });
+          var activeSlide = this.slides[this.activeIndex];
+          var activeVideo = activeSlide ? activeSlide.querySelector('video') : null;
+          if (activeVideo && activeVideo.hasAttribute('autoplay')) {
+            activeVideo.play();
+          }
+        }
+      }
+    });
+  </script>
+{% schema %}
+  {
+    "name": "Our Location",
+    "settings": [
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading"
+      },
+      {
+        "type": "text",
+        "id": "sub_heading",
+        "label": "Sub Heading"
+      },
+      {
+        "type": "richtext",
+        "id": "discription",
+        "label": "Description"
+      },
+      {
+        "type": "richtext",
+        "id": "text",
+        "label": "Text"
+      },
+      {
+        "type": "richtext",
+        "id": "text-2",
+        "label": "Text"
+      },            
+      {
+        "type": "select",
+        "id": "mob_button_position",
+        "options": [
+          {
+            "value": "above",
+            "label": "Above"
+          },
+          {
+            "value": "below",
+            "label": "Below"
+          }
+        ],
+        "default": "below",
+        "label": "Mobile Button Position"
+      },
+      {
+        "type": "header",
+        "content": "Button #1"
+      },
+      {
+        "type": "text",
+        "id": "button_text_1",
+        "label": "Button Text"
+      },
+      {
+        "type": "range",
+        "id": "width_1",
+        "min": 80,
+        "max": 300,
+        "step": 5,
+        "default": 190,
+        "unit": "px",
+        "label": "Button Width Desktop"
+      },      
+      {
+        "type": "range",
+        "id": "width_1_m",
+        "min": 80,
+        "max": 300,
+        "step": 5,
+        "default": 190,
+        "unit": "px",
+        "label": "Button Width Mobile"
+      },
+      {
+        "type": "header",
+        "content": "Button Color #1"
+      },
+      {
+        "type": "color",
+        "id": "bg_1_color",
+        "label": "Background Color",
+        "default":"#14213d"
+      },
+      {
+        "type": "color",
+        "id": "text_1_color",
+        "label": "Text Color",
+        "default":"#fff"
+      },
+      {
+        "type": "text",
+        "id": "block_1_title",
+        "label": "Title",
+        "default": "Prøv i butik"
+      },
+      {
+        "type": "richtext",
+        "id": "block_1_text",
+        "label": "Text"
+      },
+      {
+        "id": "block_1_page",
+        "type": "page",
+        "label": "Page"
+      },
+      {
+        "type": "header",
+        "content": "Button #2"
+      },
+      {
+        "type": "text",
+        "id": "button_text_2",
+        "label": "Button Text"
+      },      
+      {
+        "type": "range",
+        "id": "width_2",
+        "min": 80,
+        "max": 300,
+        "step": 5,
+        "default": 190,
+        "unit": "px",
+        "label": "Button Width Desktop"
+      },      
+      {
+        "type": "range",
+        "id": "width_2_m",
+        "min": 80,
+        "max": 300,
+        "step": 5,
+        "default": 190,
+        "unit": "px",
+        "label": "Button Width Mobile"
+      },
+      {
+        "type": "header",
+        "content": "Button Color #2"
+      },
+      {
+        "type": "color",
+        "id": "bg_2_color",
+        "label": "Background Color",
+        "default":"#14213d"
+      },
+      {
+        "type": "color",
+        "id": "text_2_color",
+        "label": "Text Color",
+        "default":"#fff"
+      },
+      {
+        "type": "text",
+        "id": "block_2_title",
+        "label": "Title",
+        "default": "Prøv i butik"
+      },
+      {
+        "type": "richtext",
+        "id": "block_2_text",
+        "label": "Text"
+      },
+      {
+        "id": "block_2_page",
+        "type": "page",
+        "label": "Page"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "image",
+        "name":"Image",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image"
+          }
+        ]
+      },
+      {
+        "type": "shopify_video",
+        "name": "Shopify Video",
+        "settings": [
+          {
+            "type": "video",
+            "id": "shopify_video",
+            "label": "Video"
+          },
+          {
+            "type": "checkbox",
+            "id": "autoplay",
+            "label": "Autoplay",
+            "default": true
+          },
+          {
+            "type": "checkbox",
+            "id": "loop",
+            "label": "Loop",
+            "default": true
+          },
+          {
+            "type": "checkbox",
+            "id": "controls",
+            "label": "Show controls",
+            "default": false
+          }
+        ]
+      },
+      {
+        "type": "video",
+        "name": "Video URL",
+        "settings": [
+          {
+            "type": "text",
+            "id": "video_url",
+            "label": "Video URL (.mp4)",
+            "info": "Indsæt direkte link til MP4-video"
+          },
+          {
+            "type": "checkbox",
+            "id": "autoplay",
+            "label": "Autoplay",
+            "default": true
+          },
+          {
+            "type": "checkbox",
+            "id": "loop",
+            "label": "Loop",
+            "default": true
+          },
+          {
+            "type": "checkbox",
+            "id": "controls",
+            "label": "Show controls",
+            "default": false
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Our Location"
+      }
+    ]
+  }
+{% endschema %}

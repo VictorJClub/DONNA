@@ -1,0 +1,132 @@
+{{ 'feature-slider.css' | asset_url | stylesheet_tag }}
+<div class="section__wrapper">
+  <div class="container">
+    <div class="grid-content__header">
+      <div class="heading__section">
+        <h2>{{ section.settings.title }}</h2>
+      </div>
+      <div class="grid-content__slider-nav">
+        <div class="featured-button--slider featured-button-prev">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g stroke-width="0"></g><g stroke-linecap="round" stroke-linejoin="round"></g><g> <path d="M15 7L10 12L15 17" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g>
+          </svg>
+        </div>
+        <div class="featured-button--slider featured-button-next">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M10 7L15 12L10 17" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="feature__wrapper">
+      <div class="feature__controller">
+        <div class="feature__controller-wrapper">
+          <div class="featured-pagination"></div>
+        </div>
+        <!-- /.feature__controller-wrapper -->
+      </div>
+      <!-- /.feature__controller -->
+      <div class="feature__slider">
+        <div class="swiper-main">
+          <div class="swiper main__slider">
+            <div class="swiper-wrapper">
+              {% for block in section.blocks %}
+                <div class="swiper-slide">
+                  <img
+                    src="{{ block.settings.image | img_url: '1200x' }}"
+                    alt="{{ block.settings.image.alt | default: block.settings.title }}"
+                  >
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+        <!-- /.swiper-main -->
+      </div>
+      <!-- /.feature__slider -->
+    </div>
+    <!-- /.feature__wrapper -->
+  </div>
+  <!-- /.container -->
+</div>
+<!-- /.section__wrapper -->
+<!-- Initialize Swiper -->
+<script>
+  var menu =
+    [
+      {% for block in section.blocks %}
+      '<span class="icon">{% if block.settings.icon %}<img src="{{ block.settings.icon | img_url: '100x' }}">{% endif %}</span><div><h3>{{block.settings.title}}</h3>{{block.settings.text}}</div>',
+      {% endfor %}
+    ]
+  var swiper = new Swiper(".main__slider", {
+    loop: false,
+    speed: 800,
+    spaceBetween: 42,
+    slidesPerView: "auto",
+    watchSlidesProgress: true,
+
+    // Navigation arrows
+    navigation: {
+      nextEl: '.featured-button-next',
+      prevEl: '.featured-button-prev',
+    },
+
+    // If we need pagination
+    pagination: {
+      el: '.featured-pagination',
+      clickable: true,
+      renderBullet: function (index, className) {
+        return '<div class="' + className + '">' + (menu[index]) + '</div>';
+      },
+    },
+  });
+</script>
+{% schema %}
+{
+  "name": "Feature Slider",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Why you'll love it"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Feel your skin"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Our organic skincare product is made with delicious and natural ingredients, including real white peach and pomelo to give you a healthy and soft body. The best part is that it’s vegan-friendly so anyone can use it! So smooth, so delightful; that’s what this simply amazing body lotion will do for you.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Feature Slider"
+    }
+  ]
+}
+{% endschema %}

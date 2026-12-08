@@ -1,0 +1,31 @@
+  <div class="banner-content">
+    <div class="text-with-rating-grid">
+      {% if section.settings.rating_text != blank %}
+        <h6>{{ section.settings.rating_text }}</h6>
+      {% elsif section.settings.rating %}
+      <div class="rating_star">
+        <img src="{{ section.settings.rating | img_url: '400x' }}" alt="{{ section.settings.rating.alt }}">
+      </div>
+      {% endif %}
+    </div>
+    {% if section.settings.heading != blank %}
+      <h1>{{ section.settings.heading }}</h1>
+    {% endif %}
+    {% if section.settings.text != blank %}
+      <div class="rte">
+        {{ section.settings.text }}
+      </div>
+    {% endif %}
+  </div>
+
+<div class="media-section">
+  {% if section.settings.background_media == 'image' %}
+    <div class="banner__image">
+    <img src="{{ section.settings.background_image | img_url: 'master' }}" alt="{{ section.settings.background_image.alt | escape }}" class="media-image">
+    </div>
+  {% elsif section.settings.background_media == 'video'%}
+    <div class="banner__video">
+    {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, class: 'media-video' }}
+    </div>
+  {% endif %}
+</div>

@@ -1,0 +1,247 @@
+<div class="cm-instagram-section" id="cm-section-{{ section.id }}">
+  <div class="cm-instagram-header">
+    {% if section.settings.title != blank %}
+      <h2 class="cm-instagram-title">{{ section.settings.title }}</h2>
+    {% endif %}
+  </div>
+
+  <div class="cm-instagram-container">
+    <div class="cm-slider-controls">
+      <button class="cm-slider-arrow cm-prev" aria-label="Forrige" style="display: none;">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14.5 7L9.5 12L14.5 17"></path>
+        </svg>
+      </button>
+      <button class="cm-slider-arrow cm-next carousel-btn card-carousel__carousel-btn card-carousel__carousel-btn--next" aria-label="Næste">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9.5 7L14.5 12L9.5 17"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="cm-instagram-slider">
+      {% for block in section.blocks %}
+        <div class="cm-instagram-item" {{ block.shopify_attributes }}>
+          
+          <a href="{{ block.settings.link }}">
+          <div class="cm-image-wrapper">
+            {% if block.settings.image != blank %}
+              <img src="{{ block.settings.image | img_url: '1000x' }}" alt="{{ block.settings.username }}" loading="lazy">
+            {% else %}
+              {{ 'image' | placeholder_svg_tag: 'cm-placeholder' }}
+            {% endif %}
+          </div>
+        </a>
+        <span class="ig-navn">{{ block.settings.instagram_navn }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Sektions Layout */
+  .cm-instagram-section {
+    padding: 40px 0;
+    overflow: hidden;
+    position: relative;
+    background: transparent;
+  }
+
+  .cm-instagram-container {
+    position: relative;
+    padding: 20px;
+    padding-top: 0px;
+    padding-right: 0px;
+  }
+
+  .cm-instagram-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0 0 20px 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #000;
+  }
+  
+.cm-slider-controls {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 40px; /* ÆNDRET: Fra 0 10px til 0 40px */
+  z-index: 25;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+  @media (min-width: 769px) {
+    .cm-instagram-container:hover .cm-slider-controls {
+      opacity: 1;
+    }
+  }
+
+  .cm-slider-arrow {
+    background: var(--gsc-white-color-50, rgba(255,255,255,0.5));
+    backdrop-filter: blur(4px);
+    border-radius: 50%;
+    border: none;
+    width: 5.6rem; 
+    height: 5.6rem; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 .4rem 1.6rem #00000014; 
+    transition: all 0.25s ease;
+    pointer-events: auto;
+    color: #000;
+  }
+
+  .cm-slider-arrow:hover {
+    background: white;
+  }
+
+  .cm-slider-arrow svg { 
+    width: 26px;
+    height: 26px;
+  }
+
+  .cm-instagram-slider {
+    display: flex;
+    gap: 4px; 
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .cm-instagram-slider::-webkit-scrollbar { display: none; }
+
+  .cm-instagram-item {
+    flex: 0 0 calc(20% - 10px);
+    min-width: 260px;
+    scroll-snap-align: start;
+  }
+  
+  .cm-item-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    margin-bottom: 10px;
+    color: #000;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .cm-image-wrapper {
+    aspect-ratio: 4 / 5;
+    background: #f4f4f4;
+    border-radius: 0.8rem;
+    overflow: hidden;
+    display: block;
+    width: 100%;
+  }
+
+  .cm-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  /* Mobil Tilpasning */
+  @media (max-width: 768px) {
+    .cm-slider-controls { display: none; }
+    .cm-instagram-item { flex: 0 0 75%; min-width: auto; }
+    .cm-instagram-container { padding: 0 15px; }
+    .cm-instagram-title { font-size: 1.6rem; margin-left: 15px; }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const section = document.querySelector('#cm-section-{{ section.id }}');
+    const container = section.querySelector('.cm-instagram-slider');
+    const nextBtn = section.querySelector('.cm-next');
+    const prevBtn = section.querySelector('.cm-prev');
+
+    if(nextBtn && prevBtn && container) {
+      const getScrollStep = () => container.querySelector('.cm-instagram-item').offsetWidth + 12;
+
+      // Funktion til at tjekke scroll-position og skjule/vise knapper
+      const toggleArrows = () => {
+        const scrollLeft = container.scrollLeft;
+        const maxScroll = container.scrollWidth - container.clientWidth;
+        
+        // Vis/skjul tilbage-knap (vises hvis vi er scrollet mere end 5px)
+        prevBtn.style.display = scrollLeft > 5 ? 'flex' : 'none';
+        
+        // Vis/skjul frem-knap (skjules hvis vi er ved vejs ende)
+        nextBtn.style.display = scrollLeft < maxScroll - 5 ? 'flex' : 'none';
+      };
+
+      nextBtn.addEventListener('click', () => {
+        container.scrollBy({ left: getScrollStep(), behavior: 'smooth' });
+      });
+
+      prevBtn.addEventListener('click', () => {
+        container.scrollBy({ left: -getScrollStep(), behavior: 'smooth' });
+      });
+
+      // Lyt efter scroll for at opdatere knappernes synlighed
+      container.addEventListener('scroll', toggleArrows);
+      
+      // Tjek også ved load (hvis der er få billeder)
+      window.addEventListener('resize', toggleArrows);
+      toggleArrows();
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "CM Instagram Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Overskrift",
+      "default": "@"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Billede",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Billede" },
+        { "type": "url", "id": "link", "label": "Link" }  ,
+            {
+      "type": "text",
+      "id": "instagram_navn",
+      "label": "Tag",
+      "default": "@"
+    }     
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "CM Instagram Slider",
+      "blocks": [
+        { "type": "image" },
+        { "type": "image" },
+        { "type": "image" },
+        { "type": "image" }
+      ]
+    }
+  ]
+}
+{% endschema %}

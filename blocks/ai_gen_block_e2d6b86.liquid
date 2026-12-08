@@ -1,0 +1,388 @@
+{% doc %}
+  @prompt
+    Create a responsive text section with heading and body text using Halyard Display font. The layout should display content side by side on desktop and stacked on mobile devices. Include customizable heading and body text fields that can be easily edited in the theme customizer., jeg skal have mulighed for at tilføje 3 tekster
+    så 3 overskrifter og 3 brødtekster og så skal jeg have at overskriften teksten er øverst og brød teksten lige under, så skal de 2 andre tekster komme ved siden af, Det er vigtigt at de er på en lige linje
+
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-text-section-{{ ai_gen_id }} {
+    padding: {{ block.settings.section_padding }}px 0;
+    background-color: {{ block.settings.background_color }};
+  }
+
+  .ai-text-section-container-{{ ai_gen_id }} {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .ai-text-section-content-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: {{ block.settings.content_gap }}px;
+    align-items: {{ block.settings.vertical_alignment }};
+    align-content: start;
+  }
+
+  .ai-text-section-column-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: {{ block.settings.text_gap }}px;
+    height: 100%;
+  }
+
+  .ai-text-section-heading-{{ ai_gen_id }} {
+    font-family: 'Halyard Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: {{ block.settings.heading_size }}px;
+    font-weight: {{ block.settings.heading_weight }};
+    color: {{ block.settings.heading_color }};
+    line-height: 1.2;
+    margin: 0;
+    min-height: {{ block.settings.heading_size | times: 1.2 }}px;
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .ai-text-section-body-{{ ai_gen_id }} {
+    font-family: 'Halyard Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: {{ block.settings.body_size }}px;
+    font-weight: {{ block.settings.body_weight }};
+    color: {{ block.settings.body_color }};
+    line-height: 1.6;
+    margin: 0;
+    flex-grow: 1;
+  }
+
+  .ai-text-section-body-{{ ai_gen_id }} p {
+    margin: 0 0 1em;
+  }
+
+  .ai-text-section-body-{{ ai_gen_id }} p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media screen and (max-width: 768px) {
+    .ai-text-section-content-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+      gap: {{ block.settings.mobile_gap }}px;
+    }
+
+    .ai-text-section-heading-{{ ai_gen_id }} {
+      font-size: {{ block.settings.heading_size | times: 0.8 }}px;
+      min-height: {{ block.settings.heading_size | times: 0.8 | times: 1.2 }}px;
+    }
+
+    .ai-text-section-body-{{ ai_gen_id }} {
+      font-size: {{ block.settings.body_size | times: 0.9 }}px;
+    }
+
+    .ai-text-section-column-{{ ai_gen_id }} {
+      height: auto;
+    }
+  }
+
+  @media screen and (max-width: 1024px) and (min-width: 769px) {
+    .ai-text-section-content-{{ ai_gen_id }} {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ai-text-section-column-{{ ai_gen_id }}:nth-child(3) {
+      grid-column: 1 / -1;
+      max-width: 50%;
+      margin: 0 auto;
+    }
+  }
+
+  .ai-text-section-content-{{ ai_gen_id }}[data-equal-height="true"] {
+    align-items: stretch;
+  }
+
+  .ai-text-section-content-{{ ai_gen_id }}[data-equal-height="true"] .ai-text-section-column-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ai-text-section-content-{{ ai_gen_id }}[data-equal-height="true"] .ai-text-section-body-{{ ai_gen_id }} {
+    flex-grow: 1;
+  }
+{% endstyle %}
+
+<div class="ai-text-section-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-text-section-container-{{ ai_gen_id }}">
+    <div 
+      class="ai-text-section-content-{{ ai_gen_id }}"
+      data-equal-height="{{ block.settings.equal_height }}"
+    >
+      
+      <div class="ai-text-section-column-{{ ai_gen_id }}">
+        {% if block.settings.heading_1 != blank %}
+          <h2 class="ai-text-section-heading-{{ ai_gen_id }}">
+            {{ block.settings.heading_1 }}
+          </h2>
+        {% endif %}
+        {% if block.settings.body_text_1 != blank %}
+          <div class="ai-text-section-body-{{ ai_gen_id }}">
+            {{ block.settings.body_text_1 }}
+          </div>
+        {% endif %}
+      </div><div class="ai-text-section-column-{{ ai_gen_id }}">
+        {% if block.settings.heading_2 != blank %}
+          <h2 class="ai-text-section-heading-{{ ai_gen_id }}">
+            {{ block.settings.heading_2 }}
+          </h2>
+        {% endif %}
+        {% if block.settings.body_text_2 != blank %}
+          <div class="ai-text-section-body-{{ ai_gen_id }}">
+            {{ block.settings.body_text_2 }}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="ai-text-section-column-{{ ai_gen_id }}">
+        {% if block.settings.heading_3 != blank %}
+          <h2 class="ai-text-section-heading-{{ ai_gen_id }}">
+            {{ block.settings.heading_3 }}
+          </h2>
+        {% endif %}
+        {% if block.settings.body_text_3 != blank %}
+          <div class="ai-text-section-body-{{ ai_gen_id }}">
+            {{ block.settings.body_text_3 }}
+          </div>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Tre-kolonne tekst sektion",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Første kolonne"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading_1",
+      "label": "Overskrift 1",
+      "default": "Din første overskrift"
+    },
+    {
+      "type": "richtext",
+      "id": "body_text_1",
+      "label": "Brødtekst 1",
+      "default": "<p>Tilføj din første brødtekst her. Denne sektion understøtter rig tekstformatering.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Anden kolonne"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading_2",
+      "label": "Overskrift 2",
+      "default": "Din anden overskrift"
+    },
+    {
+      "type": "richtext",
+      "id": "body_text_2",
+      "label": "Brødtekst 2",
+      "default": "<p>Tilføj din anden brødtekst her. Denne sektion understøtter rig tekstformatering.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Tredje kolonne"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading_3",
+      "label": "Overskrift 3",
+      "default": "Din tredje overskrift"
+    },
+    {
+      "type": "richtext",
+      "id": "body_text_3",
+      "label": "Brødtekst 3",
+      "default": "<p>Tilføj din tredje brødtekst her. Denne sektion understøtter rig tekstformatering.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "equal_height",
+      "label": "Lige højde på kolonner",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "vertical_alignment",
+      "label": "Vertikal justering",
+      "options": [
+        {
+          "value": "start",
+          "label": "Top"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "Bund"
+        }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "range",
+      "id": "content_gap",
+      "min": 20,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "label": "Afstand mellem kolonner",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "text_gap",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "label": "Afstand mellem overskrift og tekst",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "mobile_gap",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Afstand på mobil",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "px",
+      "label": "Sektion padding",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Overskrift stil"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Overskrift størrelse",
+      "default": 32
+    },
+    {
+      "type": "select",
+      "id": "heading_weight",
+      "label": "Overskrift vægt",
+      "options": [
+        {
+          "value": "300",
+          "label": "Let"
+        },
+        {
+          "value": "400",
+          "label": "Normal"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi-fed"
+        },
+        {
+          "value": "700",
+          "label": "Fed"
+        }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Overskrift farve",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Brødtekst stil"
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Brødtekst størrelse",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "body_weight",
+      "label": "Brødtekst vægt",
+      "options": [
+        {
+          "value": "300",
+          "label": "Let"
+        },
+        {
+          "value": "400",
+          "label": "Normal"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "color",
+      "id": "body_color",
+      "label": "Brødtekst farve",
+      "default": "#666666"
+    },
+    {
+      "type": "header",
+      "content": "Farver"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Baggrund farve",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tre-kolonne tekst sektion"
+    }
+  ],
+  "tag": null
+}
+{% endschema %}

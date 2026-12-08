@@ -1,0 +1,426 @@
+{% doc %}
+  @prompt
+    Create a breadcrumb navigation block that starts with "Hjem" (Home) linking to the homepage, then "Journal" linking to a custom journal page, and finally shows the current blog post title or page title. The breadcrumb should work for both blog articles and custom pages. Include customizable settings for the Journal page URL and styling options for the breadcrumb appearance.
+    
+    jeg skal have sådan at den altid starter på Hjem som linker ind til vores homepage, suitclub.dk
+    de næste steps skal jeg selv kunne skrive hvad den skal hede og hvad den skal linke til.
+    
+    yderligere jeg have muligehden for på hver step at toggle hvor toggel knappen skal gøre sådan at den bare tager navnet på fx den blog man er på eller den page man er på, den skal være centreret
+
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-breadcrumb-{{ ai_gen_id }} {
+    padding: {{ block.settings.padding_vertical }}px {{ block.settings.padding_horizontal }}px;
+    background-color: {{ block.settings.background_color }};
+    border-radius: {{ block.settings.border_radius }}px;
+    text-align: center;
+  }
+
+  .ai-breadcrumb-nav-{{ ai_gen_id }} {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: {{ block.settings.item_spacing }}px;
+    font-size: {{ block.settings.font_size }}px;
+    line-height: 1.4;
+    justify-content: center;
+  }
+
+  .ai-breadcrumb-item-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    gap: {{ block.settings.item_spacing }}px;
+  }
+
+  .ai-breadcrumb-link-{{ ai_gen_id }} {
+    color: {{ block.settings.link_color }};
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .ai-breadcrumb-link-{{ ai_gen_id }}:hover {
+    color: {{ block.settings.link_hover_color }};
+    text-decoration: underline;
+  }
+
+  .ai-breadcrumb-separator-{{ ai_gen_id }} {
+    color: {{ block.settings.separator_color }};
+    font-size: {{ block.settings.separator_size }}px;
+    user-select: none;
+  }
+
+  .ai-breadcrumb-current-{{ ai_gen_id }} {
+    color: {{ block.settings.current_color }};
+    font-weight: {{ block.settings.current_font_weight }};
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-breadcrumb-{{ ai_gen_id }} {
+      padding: {{ block.settings.padding_vertical | times: 0.8 }}px {{ block.settings.padding_horizontal | times: 0.8 }}px;
+    }
+
+    .ai-breadcrumb-nav-{{ ai_gen_id }} {
+      font-size: {{ block.settings.font_size | times: 0.9 }}px;
+    }
+  }
+{% endstyle %}
+
+<div class="ai-breadcrumb-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <nav class="ai-breadcrumb-nav-{{ ai_gen_id }}" aria-label="Breadcrumb">
+    <div class="ai-breadcrumb-item-{{ ai_gen_id }}">
+      <a href="{{ block.settings.home_url }}" class="ai-breadcrumb-link-{{ ai_gen_id }}">
+        {{ block.settings.home_text }}
+      </a>
+    </div>
+
+    {% if block.settings.step_2_enabled %}
+      <span class="ai-breadcrumb-separator-{{ ai_gen_id }}">{{ block.settings.separator_symbol }}</span>
+      <div class="ai-breadcrumb-item-{{ ai_gen_id }}">
+        {% if block.settings.step_2_auto_title %}
+          {% if blog %}<a href="{{ block.settings.step_2_url }}" class="ai-breadcrumb-link-{{ ai_gen_id }}">
+              {{ blog.title }}
+            </a>
+          {% elsif page %}
+            <a href="{{ block.settings.step_2_url }}" class="ai-breadcrumb-link-{{ ai_gen_id }}">
+              {{ page.title }}
+            </a>
+          {% else %}<a href="{{ block.settings.step_2_url }}" class="ai-breadcrumb-link-{{ ai_gen_id }}">
+              {{ block.settings.step_2_text }}
+            </a>
+          {% endif %}
+        {% else %}
+          <a href="{{ block.settings.step_2_url }}" class="ai-breadcrumb-link-{{ ai_gen_id }}">
+            {{ block.settings.step_2_text }}
+          </a>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if block.settings.step_3_enabled %}
+      <span class="ai-breadcrumb-separator-{{ ai_gen_id }}">{{ block.settings.separator_symbol }}</span>
+      <div class="ai-breadcrumb-item-{{ ai_gen_id }}">
+        {% if block.settings.step_3_auto_title %}
+          {% if article %}
+            <a href="{{ block.settings.step_3_url }}" class="ai-breadcrumb-link-{{ ai_gen_id }}">
+              {{ article.title }}
+            </a>
+          {% elsif page %}
+            <a href="{{ block.settings.step_3_url }}" class="ai-breadcrumb-link-{{ ai_gen_id }}">
+              {{ page.title }}
+            </a>
+          {% elsif collection %}
+            <a href="{{ block.settings.step_3_url }}" class="ai-breadcrumb-link-{{ ai_gen_id }}">
+              {{ collection.title }}
+            </a>
+          {% else %}
+            <a href="{{ block.settings.step_3_url }}" class="ai-breadcrumb-link-{{ ai_gen_id }}">
+              {{ block.settings.step_3_text }}
+            </a>
+          {% endif %}
+        {% else %}
+          <a href="{{ block.settings.step_3_url }}" class="ai-breadcrumb-link-{{ ai_gen_id }}">
+            {{ block.settings.step_3_text }}
+          </a>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if block.settings.step_4_enabled %}
+      <span class="ai-breadcrumb-separator-{{ ai_gen_id }}">{{ block.settings.separator_symbol }}</span>
+      <div class="ai-breadcrumb-item-{{ ai_gen_id }}">
+        {% if block.settings.step_4_auto_title %}
+          {% if article %}
+            <a href="{{ block.settings.step_4_url }}" class="ai-breadcrumb-link-{{ ai_gen_id }}">
+              {{ article.title }}
+            </a>
+          {% elsif page %}
+            <a href="{{ block.settings.step_4_url }}" class="ai-breadcrumb-link-{{ ai_gen_id }}">
+              {{ page.title }}
+            </a>
+          {% elsif collection %}
+            <a href="{{ block.settings.step_4_url }}" class="ai-breadcrumb-link-{{ ai_gen_id }}">
+              {{ collection.title }}
+            </a>
+          {% else %}
+            <a href="{{ block.settings.step_4_url }}" class="ai-breadcrumb-link-{{ ai_gen_id }}">
+              {{ block.settings.step_4_text }}
+            </a>
+          {% endif %}
+        {% else %}
+          <a href="{{ block.settings.step_4_url }}" class="ai-breadcrumb-link-{{ ai_gen_id }}">
+            {{ block.settings.step_4_text }}
+          </a>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if block.settings.show_current %}
+      <span class="ai-breadcrumb-separator-{{ ai_gen_id }}">{{ block.settings.separator_symbol }}</span>
+      <div class="ai-breadcrumb-item-{{ ai_gen_id }}">
+        <span class="ai-breadcrumb-current-{{ ai_gen_id }}">
+          {% if article %}
+            {{ article.title }}
+          {% elsif page %}
+            {{ page.title }}
+          {% elsif collection %}
+            {{ collection.title }}
+          {% elsif product %}
+            {{ product.title }}
+          {% elsif blog %}
+            {{ blog.title }}
+          {% else %}
+            {{ block.settings.fallback_current_text }}
+          {% endif %}
+        </span>
+      </div>
+    {% endif %}
+  </nav>
+</div>
+
+{% schema %}
+{
+  "name": "Breadcrumb navigation",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Home step"
+    },
+    {
+      "type": "text",
+      "id": "home_text",
+      "label": "Home text",
+      "default": "Hjem"
+    },
+    {
+      "type": "url",
+      "id": "home_url",
+      "label": "Home URL"
+    },
+    {
+      "type": "header",
+      "content": "Step 2"
+    },
+    {
+      "type": "checkbox",
+      "id": "step_2_enabled",
+      "label": "Enable step 2",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "step_2_auto_title",
+      "label": "Use automatic title",
+      "info": "Uses the current page or blog title instead of custom text"
+    },
+    {
+      "type": "text",
+      "id": "step_2_text",
+      "label": "Step 2 text",
+      "default": "Journal"
+    },
+    {
+      "type": "url",
+      "id": "step_2_url",
+      "label": "Step 2 URL"
+    },
+    {
+      "type": "header",
+      "content": "Step 3"
+    },
+    {
+      "type": "checkbox",
+      "id": "step_3_enabled",
+      "label": "Enable step 3"
+    },
+    {
+      "type": "checkbox",
+      "id": "step_3_auto_title",
+      "label": "Use automatic title",
+      "info": "Uses the current page, article, or collection title instead of custom text"
+    },
+    {
+      "type": "text",
+      "id": "step_3_text",
+      "label": "Step 3 text"
+    },
+    {
+      "type": "url",
+      "id": "step_3_url",
+      "label": "Step 3 URL"
+    },
+    {
+      "type": "header",
+      "content": "Step 4"
+    },
+    {
+      "type": "checkbox",
+      "id": "step_4_enabled",
+      "label": "Enable step 4"
+    },
+    {
+      "type": "checkbox",
+      "id": "step_4_auto_title",
+      "label": "Use automatic title",
+      "info": "Uses the current page, article, or collection title instead of custom text"
+    },
+    {
+      "type": "text",
+      "id": "step_4_text",
+      "label": "Step 4 text"
+    },
+    {
+      "type": "url",
+      "id": "step_4_url",
+      "label": "Step 4 URL"
+    },
+    {
+      "type": "header",
+      "content": "Current page"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_current",
+      "label": "Show current page",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "fallback_current_text",
+      "label": "Fallback current text",
+      "default": "Current page"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#f8f8f8"
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "Link color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "link_hover_color",
+      "label": "Link hover color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "current_color",
+      "label": "Current page color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "separator_color",
+      "label": "Separator color",
+      "default": "#999999"
+    },
+    {
+      "type": "select",
+      "id": "current_font_weight",
+      "label": "Current page font weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Normal"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "text",
+      "id": "separator_symbol",
+      "label": "Separator symbol",
+      "default": "/"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "separator_size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Separator size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "item_spacing",
+      "min": 4,
+      "max": 16,
+      "step": 2,
+      "unit": "px",
+      "label": "Item spacing",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "padding_vertical",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Vertical padding",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Horizontal padding",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius",
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Breadcrumb navigation"
+    }
+  ],
+  "tag": null
+}
+{% endschema %}

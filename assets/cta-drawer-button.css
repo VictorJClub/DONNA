@@ -1,0 +1,38 @@
+/* --- SUIT CLUB CTA BUTTON – FINAL VERSION --- */
+
+#section--cta .cta-button,
+.cta-button {
+  text-decoration: none;
+  background-color: var(--cta-bg);
+  min-width: var(--cta-width);
+  padding: var(--cta-padding);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none !important;
+  border-radius: 0 !important;
+
+  color: var(--cta-text);
+  transition: all 0.25s ease-in-out;
+
+  font-family: "halyard-display", sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 300 !important;
+  line-height: 1 !important;
+  white-space: nowrap;
+
+  cursor: pointer;
+}
+
+/* Hover-effekt i SUIT CLUB stil */
+.cta-button:hover {
+  opacity: 0.85;
+}
+
+/* Mobil */
+@media (max-width: 767px) {
+  .cta-button {
+    min-width: var(--cta-width-mobile);
+  }
+}

@@ -1,0 +1,1321 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_banner_with_blocks_p3YBrk": {
+      "type": "hero-banner-with-blocks",
+      "blocks": {
+        "block_ABzNq8": {
+          "type": "block",
+          "settings": {
+            "block_bg_color": "#ffffff",
+            "block_opacity": 0.9,
+            "background-text-color": "#000000",
+            "text-color": "#ffffff",
+            "sub_heading": "Ready-To-Wear",
+            "sub_text": "<h3>Ready-To-Wear jakkesæt</h3><p>Oplev personlig service og et bredt udvalg af Ready-To-Wear jakkesæt. Få <strong>gratis tilpasning i november </strong>og tag dit sæt med hjem samme dag.<br/><br/>Ready-To-Wear jakkesæt starter fra 2498,-<br/></p>",
+            "sub_text-color": "#000000",
+            "button_text": "Book gratis & uforpligtende besøg",
+            "button_link": "",
+            "button_book": true,
+            "block_1_text": "",
+            "block_1_page": "test",
+            "button_bg_color": "#000000",
+            "button_text-color": "#ffffff",
+            "see-more-link": "#betingelser",
+            "see-more-text": "Læs betingelserne"
+          }
+        },
+        "block_6XLphF": {
+          "type": "block",
+          "settings": {
+            "block_bg_color": "#ffffff",
+            "block_opacity": 0.9,
+            "background-text-color": "#14213e",
+            "text-color": "#ffffff",
+            "sub_heading": "CUSTOM",
+            "sub_text": "<h3>CUSTOM jakkesæt </h3><p>Design dit eget unikke jakkesæt skræddersyet efter dine mål - produceret & leveret på 4-6 uger. <br/>Inkl. <strong>gratis skræddersyet skjorte i november</strong>.*<br/><br/>CUSTOM jakkesæt starter fra 6499,- </p>",
+            "sub_text-color": "#000000",
+            "button_text": "Book gratis design & opmåling",
+            "button_link": "",
+            "button_book": true,
+            "block_1_text": "",
+            "block_1_page": "book-tid-mtm",
+            "button_bg_color": "#14213e",
+            "button_text-color": "#ffffff",
+            "see-more-link": "#betingelser",
+            "see-more-text": "Læs betingelserne"
+          }
+        }
+      },
+      "block_order": [
+        "block_ABzNq8",
+        "block_6XLphF"
+      ],
+      "custom_css": [
+        ".hero-banner-with-blocks-main .banner-content h1 {font-weight: 500;}"
+      ],
+      "name": "Hero Banner With Blocks",
+      "settings": {
+        "background_media": "video",
+        "background_image": "shopify://shop_images/Untitled_Session72008_1.jpg",
+        "background_height": "600px",
+        "m_background_height": "300px",
+        "bg_opacity_color": "#000000",
+        "opacity": 0.3,
+        "rating_text": "",
+        "rating": "shopify://shop_images/rating-img.png",
+        "rating_width": 250,
+        "heading": "Et univers af unikke jakkesæt",
+        "text": "<p>Shop online med dag-til-dag levering eller besøg os i <strong>København, Aarhus, Odense og Aalborg.<br/></strong></p>"
+      }
+    },
+    "featured_collection_h7jtTa": {
+      "type": "featured-collection",
+      "custom_css": [
+        ".product-card__title {font-family: \"halyard-display\", sans-serif !important; font-weight: 400; font-size: 14px;}",
+        ".product-card-badge {border-radius: var(--gsc-product-card-badge-border-radius, 0); font-weight: 300; padding: 0.4rem 0.8rem;}",
+        ".product-card__price-item {color: var(--gsc-text-color-100); font-weight: 400; font-size: 12px; line-height: var(--gsc-product-card-price-line-height);}",
+        ".progress-bar--with-background {display: none;}"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 20,
+        "section_spacing_bottom": 40,
+        "section_layout": "carousel-overflow",
+        "title": "Ready-To-Wear jakkesæt",
+        "heading_size": "h5",
+        "alignment": "left",
+        "collection": "suits",
+        "featured_products": [],
+        "img_ratio": "default",
+        "product_card_align": "left",
+        "cards_to_show": 16,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 4,
+        "mobile_space_between_cards": 4,
+        "enable_carousel_on_mobile": false,
+        "enable_autoplay": false,
+        "autoplay_interval": 3,
+        "show_navigation_on_hover": false
+      }
+    },
+    "featured_collection_z6TQWN": {
+      "type": "featured-collection",
+      "disabled": true,
+      "custom_css": [
+        ".product-card__title {font-family: \"halyard-display\", sans-serif !important; font-weight: 400; font-size: 14px;}",
+        ".product-card-badge {border-radius: var(--gsc-product-card-badge-border-radius, 0); font-weight: 300; padding: 0.4rem 0.8rem;}",
+        ".product-card__price-item {color: var(--gsc-text-color-100); font-weight: 400; font-size: 12px; line-height: var(--gsc-product-card-price-line-height);}",
+        ".progress-bar--with-background {display: none;}"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 20,
+        "section_spacing_bottom": 40,
+        "section_layout": "carousel-overflow",
+        "title": "Skjorter",
+        "heading_size": "h5",
+        "alignment": "left",
+        "collection": "skjorter",
+        "featured_products": [],
+        "img_ratio": "default",
+        "product_card_align": "left",
+        "cards_to_show": 16,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 4,
+        "mobile_space_between_cards": 4,
+        "enable_carousel_on_mobile": false,
+        "enable_autoplay": false,
+        "autoplay_interval": 3,
+        "show_navigation_on_hover": false
+      }
+    },
+    "9b530564-abda-4046-a063-19e14830edf5": {
+      "type": "custom-liquid",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "custom_liquid": "<div id=\"section3\"></div>"
+      }
+    },
+    "hero_banner_with_blocks_KDgjAe": {
+      "type": "hero-banner-with-blocks",
+      "blocks": {
+        "block_xMUVkf": {
+          "type": "block",
+          "settings": {
+            "block_bg_color": "#ffffff",
+            "block_opacity": 0.9,
+            "background-text-color": "#000000",
+            "text-color": "#ffffff",
+            "sub_heading": "Ready-To-Wear",
+            "sub_text": "<h3>Ready-To-Wear jakkesæt</h3><p>Oplev personlig service og et bredt udvalg af Ready-To-Wear jakkesæt. Få <strong>gratis tilpasning i november </strong>og tag dit sæt med hjem samme dag.<br/><br/>Ready-To-Wear jakkesæt starter fra 2498,-</p>",
+            "sub_text-color": "#000000",
+            "button_text": "Book gratis & uforpligtende besøg",
+            "button_link": "",
+            "button_book": true,
+            "block_1_text": "",
+            "block_1_page": "test",
+            "button_bg_color": "#000000",
+            "button_text-color": "#ffffff",
+            "see-more-link": "shopify://collections/suits",
+            "see-more-text": "Udforsk alle jakkesæt"
+          }
+        },
+        "block_6kJBnr": {
+          "type": "block",
+          "settings": {
+            "block_bg_color": "#414b63",
+            "block_opacity": 0.9,
+            "background-text-color": "",
+            "text-color": "#ffffff",
+            "sub_heading": "CUSTOM",
+            "sub_text": "<h3>CUSTOM jakkesæt</h3><p>Design dit eget unikke jakkesæt skræddersyet efter dine mål - produceret & leveret på 4-6 uger. <br/>Inkl. <strong>gratis skræddersyet skjorte i november</strong>.*<br/><br/>CUSTOM jakkesæt starter fra 6499,- </p>",
+            "sub_text-color": "#ffffff",
+            "button_text": "Book gratis design & opmåling",
+            "button_link": "",
+            "button_book": true,
+            "block_1_text": "",
+            "block_1_page": "book-tid-mtm",
+            "button_bg_color": "#ffffff",
+            "button_text-color": "#000000",
+            "see-more-link": "shopify://pages/skraeddersyet-jakkesaet",
+            "see-more-text": "Læs mere om CUSTOM mulighederne"
+          }
+        }
+      },
+      "block_order": [
+        "block_xMUVkf",
+        "block_6kJBnr"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".hero-banner-with-blocks-main .banner-content h1 {font-weight: 500;}"
+      ],
+      "name": "Hero Banner With Blocks",
+      "settings": {
+        "background_media": "video",
+        "background_image": "shopify://shop_images/Untitled_Session72008_1.jpg",
+        "background_height": "600px",
+        "m_background_height": "300px",
+        "bg_opacity_color": "#000000",
+        "opacity": 0.2,
+        "rating_text": "",
+        "rating": "shopify://shop_images/rating-img.png",
+        "rating_width": 250,
+        "heading": "Book personlig rådgivning",
+        "text": "<p><strong>København, Aarhus, Odense og Aalborg <br/></strong>Oplevelsen er gratis og uforpligtende </p>"
+      }
+    },
+    "featured_collection_qqmib8": {
+      "type": "featured-collection",
+      "custom_css": [
+        ".product-card__title {font-family: \"halyard-display\", sans-serif !important; font-weight: 400; font-size: 14px;}",
+        ".product-card-badge {border-radius: var(--gsc-product-card-badge-border-radius, 0); font-weight: 300; padding: 0.4rem 0.8rem;}",
+        ".product-card__price-item {color: var(--gsc-text-color-100); font-weight: 400; font-size: 12px; line-height: var(--gsc-product-card-price-line-height);}",
+        ".progress-bar--with-background {display: none;}"
+      ],
+      "name": "t:sections.featured_collection.name",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "section_layout": "carousel",
+        "title": "Inspiration til CUSTOM jakkesæt",
+        "heading_size": "h5",
+        "alignment": "left",
+        "collection": "mtm-inspo",
+        "featured_products": [],
+        "img_ratio": "default",
+        "product_card_align": "left",
+        "cards_to_show": 16,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 4,
+        "mobile_space_between_cards": 4,
+        "enable_carousel_on_mobile": false,
+        "enable_autoplay": false,
+        "autoplay_interval": 3,
+        "show_navigation_on_hover": false
+      }
+    },
+    "multicolumn_XCeiF3": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_with_icon_itkwWq": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "color-swatch",
+            "custom_icon_image": "shopify://shop_images/Tegnebraet_1_11cd84fa-7212-47c5-8f27-59b129a6108c.png",
+            "icon_size": 70,
+            "title": "Vælg den perfekte metervare",
+            "text": "<p>Det hele starter med metervaren, håndplukket fra de mest anerkendte væverier i verden.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "column_with_icon_nkXhxR": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "color-swatch",
+            "custom_icon_image": "shopify://shop_images/Tegnebraet_1_kopier_96654143-7bc2-4979-bcd5-3f39b559cad7.png",
+            "icon_size": 70,
+            "title": "Tilpas detaljerne",
+            "text": "<p>Dernæst følger et væld af stylingmuligheder, hvor du skaber lige præcis det look, du har drømt om.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "column_with_icon_tepngn": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "color-swatch",
+            "custom_icon_image": "shopify://shop_images/grtgrteg.png",
+            "icon_size": 70,
+            "title": "Bliv målt af eksperter",
+            "text": "<p>Vi sørger for, at din beklædning sidder perfekt, ned til mindste detalje.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        },
+        "column_with_icon_m7fg34": {
+          "type": "column_with_icon",
+          "settings": {
+            "icon": "color-swatch",
+            "custom_icon_image": "shopify://shop_images/Tegnebraet_1_kopier_3_37d5fd17-f6f1-4269-9987-619392c02bb9.png",
+            "icon_size": 70,
+            "title": "Afhent efter 4–6 uger.",
+            "text": "<p>Banebrydende teknologi møder skrædderhåndværk for at skabe dit tøj - hurtigt.</p>",
+            "link_text": "",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_with_icon_itkwWq",
+        "column_with_icon_nkXhxR",
+        "column_with_icon_tepngn",
+        "column_with_icon_m7fg34"
+      ],
+      "custom_css": [
+        ".h7 {font-size: var(--gsc-heading-7-desktop-font-size); line-height: var(--gsc-heading-7-desktop-line-height); font-family: \"halyard-display\", sans-serif !important; font-weight: 400; font-style: normal;}"
+      ],
+      "name": "t:sections.multicolumn.name",
+      "settings": {
+        "color_scheme": "custom-3",
+        "container_size": "full-screen",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "desktop_layout": "grid",
+        "mobile_layout": "one-column-grid",
+        "title": "",
+        "text": "",
+        "heading_size": "h7",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "column_heading_size": "h7",
+        "column_body_size": "body4",
+        "column_alignment": "center",
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 24,
+        "desktop_content_spacing": 0,
+        "mobile_space_between_cards": 0,
+        "mobile_content_spacing": 0,
+        "show_column_background": false,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline",
+        "enable_autoplay": false,
+        "autoplay_interval": 3,
+        "show_navigation_on_hover": true
+      }
+    },
+    "ss_feature_22_GH3UPU": {
+      "type": "ss-feature-22",
+      "blocks": {
+        "item_pG7e8F": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Reda_Flexo_98_uld_2_elestan.png",
+            "percent": 100,
+            "percent_text": "<p>Italiensk Uld</p>",
+            "title": "<h3>Reda Flexo</h3>",
+            "text": "<p>Fra 6.499 DKK</p>"
+          }
+        },
+        "item_enbeak": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Moon._100_uld.png",
+            "percent": 100,
+            "percent_text": "<p>Italiensk Uld</p>",
+            "title": "<h3>Moon</h3>",
+            "text": "<p>Fra 8.499 DKK</p>"
+          }
+        },
+        "item_tewtRh": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/30234_HD.png",
+            "percent": 100,
+            "percent_text": "<p>Italiensk Hør & Uld</p>",
+            "title": "<h3>E. Thomas</h3>",
+            "text": "<p>Fra 7.999 DKK</p>"
+          }
+        },
+        "item_J9RKjr": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/30139_HD.png",
+            "percent": 100,
+            "percent_text": "<p>Italiensk Silke & Uld</p>",
+            "title": "<h3>Loro Piana</h3>",
+            "text": "<p>Fra 12.499 DKK</p>"
+          }
+        },
+        "item_RzdU6X": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/VBC_-_100_uld.png",
+            "percent": 100,
+            "percent_text": "<p>Italiensk Uld</p>",
+            "title": "<h3>Vitale Barberis </h3>",
+            "text": "<p>Fra 6.499 DKK</p>"
+          }
+        },
+        "item_W7YJig": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/27293_HD.png",
+            "percent": 100,
+            "percent_text": "<p>Italiensk Uld</p>",
+            "title": "<h3>Reda</h3>",
+            "text": "<p>Fra 6.499 DKK</p>"
+          }
+        },
+        "item_T9BDxU": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/27182_HD.png",
+            "percent": 100,
+            "percent_text": "<p>Italiensk Silk Linen</p>",
+            "title": "<h3>E. Thomas</h3>",
+            "text": "<p>Fra 6.499 DKK</p>"
+          }
+        },
+        "item_AyCpwL": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/27166_HD.png",
+            "percent": 100,
+            "percent_text": "<p>Italiensk Uld</p>",
+            "title": "<h3>Carlo Barbera</h3>",
+            "text": "<p>Fra 7.499 DKK</p>"
+          }
+        },
+        "item_CxFdnW": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/30150_HD.png",
+            "percent": 100,
+            "percent_text": "<p>Italiensk Bomuld</p>",
+            "title": "<h3>Marlane</h3>",
+            "text": "<p>Fra 6.499 DKK</p>"
+          }
+        },
+        "item_DYaQFW": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/30244_HD.png",
+            "percent": 100,
+            "percent_text": "<p>Italiensk Hør</p>",
+            "title": "<h3>Drago</h3>",
+            "text": "<p>Fra 6.499 DKK</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_pG7e8F",
+        "item_enbeak",
+        "item_tewtRh",
+        "item_J9RKjr",
+        "item_RzdU6X",
+        "item_W7YJig",
+        "item_T9BDxU",
+        "item_AyCpwL",
+        "item_CxFdnW",
+        "item_DYaQFW"
+      ],
+      "name": "SS - Feature #22",
+      "settings": {
+        "heading": "",
+        "heading_custom": false,
+        "heading_font": "josefin_sans_n4",
+        "heading_size": 36,
+        "heading_size_mobile": 24,
+        "heading_height": 150,
+        "heading_align": "left",
+        "heading_align_mobile": "left",
+        "slider_view": 4,
+        "slider_view_mobile": 1.3,
+        "slider_gap": 4,
+        "slider_gap_mobile": 4,
+        "slider_mt": 36,
+        "slider_mt_mobile": 28,
+        "slide_radius": 0,
+        "image_ratio": "square",
+        "image_ratio_mobile": "square",
+        "image_overlay": 0,
+        "percent_custom": false,
+        "percent_font": "josefin_sans_n4",
+        "percent_size": 18,
+        "percent_size_mobile": 18,
+        "percent_height": 100,
+        "circle_size": 80,
+        "circle_size_mobile": 80,
+        "circle_horizontal_align": "center",
+        "circle_horizontal_align_mobile": "center",
+        "percent_text_custom": false,
+        "percent_text_font": "josefin_sans_n4",
+        "percent_text_size": 16,
+        "percent_text_size_mobile": 16,
+        "percent_text_height": 150,
+        "percent_text_mt": 10,
+        "percent_text_mt_mobile": 10,
+        "percent_text_align": "center",
+        "percent_text_align_mobile": "center",
+        "content_padding_vertical": 20,
+        "content_padding_vertical_mobile": 20,
+        "content_padding_horizontal": 20,
+        "content_padding_horizontal_mobile": 20,
+        "title_custom": false,
+        "title_font": "josefin_sans_n4",
+        "title_size": 16,
+        "title_size_mobile": 16,
+        "title_height": 130,
+        "title_align": "center",
+        "title_align_mobile": "center",
+        "text_custom": false,
+        "text_font": "josefin_sans_n4",
+        "text_size": 14,
+        "text_size_mobile": 14,
+        "text_height": 150,
+        "text_mt": 12,
+        "text_mt_mobile": 12,
+        "text_align": "center",
+        "text_align_mobile": "center",
+        "navigation_show_desktop": true,
+        "navigation_show_mobile": true,
+        "navigation_padding_vertical": 6,
+        "navigation_padding_vertical_mobile": 6,
+        "navigation_padding_horizontal": 16,
+        "navigation_padding_horizontal_mobile": 16,
+        "navigation_gap": 6,
+        "navigation_gap_mobile": 6,
+        "navigation_radius": 100,
+        "navigation_mt": 24,
+        "navigation_mt_mobile": 24,
+        "arrow_size": 48,
+        "arrow_size_mobile": 56,
+        "pagination_custom": false,
+        "pagination_font": "josefin_sans_n4",
+        "pagination_size": 12,
+        "pagination_size_mobile": 12,
+        "pagination_height": 150,
+        "button": "",
+        "button_url": "",
+        "button_custom": false,
+        "button_font": "josefin_sans_n4",
+        "button_size": 14,
+        "button_size_mobile": 14,
+        "button_height": 50,
+        "button_padding_vertical": 16,
+        "button_padding_vertical_mobile": 16,
+        "button_padding_horizontal": 32,
+        "button_padding_horizontal_mobile": 24,
+        "button_radius": 100,
+        "button_border_thickness": 1,
+        "button_mt": 24,
+        "button_mt_mobile": 16,
+        "button_style": "outline",
+        "button_horizontal_align": "center",
+        "button_horizontal_align_mobile": "center",
+        "circle_progress": "#ffffff",
+        "percent_color": "#ffffff",
+        "percent_text_color": "#ffffff",
+        "title_color": "#000000",
+        "text_color": "#000000",
+        "slide_bg_color": "#f9f9f9",
+        "image_overlay_color": "#000000",
+        "pagination_color": "#000000",
+        "arrow_color": "#000000",
+        "arrow_hover_color": "#ababab",
+        "navigation_bg_color": "#f9f9f9",
+        "button_color": "#000000",
+        "button_hover_color": "#ffffff",
+        "button_bg_color": "#ffffff",
+        "button_bg_hover_color": "#000000",
+        "button_border_color": "#000000",
+        "button_border_hover_color": "#000000",
+        "heading_color": "#000000",
+        "background_color": "#ffffff",
+        "background_gradient": "",
+        "border_color": "#000000",
+        "margin_top": 0,
+        "margin_bottom": 20,
+        "margin_horizontal": 0,
+        "margin_horizontal_mobile": 0,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_horizontal": 5,
+        "padding_horizontal_mobile": 0.5,
+        "full_width": true,
+        "content_width": 1200,
+        "border_thickness": 0,
+        "section_radius": 0,
+        "lazy": true
+      }
+    },
+    "rich_text_7dVNUw": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_c9iqXU": {
+          "type": "heading",
+          "settings": {
+            "title": "Vælg mellem over 500 eksklusive metervarer fra SUIT CLUB CUSTOM",
+            "heading_size": "h5"
+          }
+        },
+        "text_DUGy8C": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Alle CUSTOM-jakkesæt laves i metervarer af højeste kvalitet fra anerkendte italienske og europæiske væverier. Vælg mellem over 500 sæsonaktuelle metervare – fra klassisk uld, hør og bomuld til eksklusive kvaliteter som kashmir, alpaka og silke – nøje udvalgt for et skræddersyet udtryk i særklasse.</p>",
+            "text_2": "",
+            "text_3": "",
+            "body_size": "body1"
+          }
+        },
+        "buttons_mPT7ir": {
+          "type": "buttons",
+          "settings": {
+            "color_scheme_drawer": "primary",
+            "btn_text": "Book en opmåling",
+            "btn_url": "",
+            "btn_booking": true,
+            "block_1_title": "Book tid til besøg i København",
+            "block_1_text": "",
+            "block_1_page": "book-tid-mtm",
+            "btn_style": "solid",
+            "extra_btn_text": "",
+            "extra_btn_url": "",
+            "extra_btn_booking": false,
+            "block_2_title": "Book tid til besøg i København",
+            "block_2_text": "",
+            "block_2_page": "",
+            "extra_btn_style": "solid"
+          }
+        }
+      },
+      "block_order": [
+        "heading_c9iqXU",
+        "text_DUGy8C",
+        "buttons_mPT7ir"
+      ],
+      "custom_css": [
+        ".btn {font-family: \"halyard-display\", sans-serif !important; font-weight: 300; font-style: normal; background-color: #14213d;}"
+      ],
+      "name": "t:sections.rich_text.name",
+      "settings": {
+        "color_scheme": "custom-3",
+        "enable_background_around_container": true,
+        "container_size": "small",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "content_align": "left"
+      }
+    },
+    "in_store_tailoring_v2_iqALYQ": {
+      "type": "In-store-tailoring-v2",
+      "blocks": {
+        "tailoring_GyDRgb": {
+          "type": "tailoring",
+          "settings": {
+            "thumb_image": "shopify://shop_images/Blazer_billede.jpg",
+            "title": "Blazer",
+            "image_1": "shopify://shop_images/Suitclub_240603_JS5377_449dbadd-c4d8-48d9-8754-ed50650fe64a.jpg",
+            "text_1": "Tag sidesømme ind og/ud",
+            "days_1": "",
+            "price_1": "349",
+            "horizontal_position_1": 35,
+            "vertical_position_1": 54,
+            "text_2": "Blazer længde",
+            "days_2": "",
+            "price_2": "499",
+            "horizontal_position_2": 58,
+            "vertical_position_2": 73,
+            "text_3": "Skulderbredde mindskes",
+            "days_3": "",
+            "price_3": "599",
+            "horizontal_position_3": 73,
+            "vertical_position_3": 31,
+            "image_2": "shopify://shop_images/Suitclub_240603_JS5294_cc0b7ffb-3708-488f-9edb-c915f3e78d6f.jpg",
+            "text_4": "Forkort/forlæng ærmer",
+            "days_4": "",
+            "price_4": "349",
+            "horizontal_position_4": 24,
+            "vertical_position_4": 47,
+            "text_5": "",
+            "days_5": "",
+            "price_5": "",
+            "horizontal_position_5": 46,
+            "vertical_position_5": 45,
+            "text_6": "",
+            "days_6": "",
+            "price_6": "",
+            "horizontal_position_6": 44,
+            "vertical_position_6": 51,
+            "image_3": "shopify://shop_images/Suitclub_240603_JS5297_f048f997-c640-4b10-9346-6a33e0bbd822.jpg",
+            "text_7": "Nakkefold",
+            "days_7": "",
+            "price_7": "249",
+            "horizontal_position_7": 49,
+            "vertical_position_7": 20,
+            "text_8": "",
+            "days_8": "",
+            "price_8": "",
+            "horizontal_position_8": 15,
+            "vertical_position_8": 15,
+            "text_9": "",
+            "days_9": "",
+            "price_9": "",
+            "horizontal_position_9": 67,
+            "vertical_position_9": 15
+          }
+        },
+        "tailoring_G3qXHP": {
+          "type": "tailoring",
+          "settings": {
+            "thumb_image": "shopify://shop_images/vest_billede_15e5a0f9-9a68-4f13-8c69-3e6bdd2a1ea9.jpg",
+            "title": "Vest",
+            "image_1": "shopify://shop_images/Suitclub_240603_JS5305_72b8b1d2-530b-47c6-b006-094f51227815.jpg",
+            "text_1": "Tag sidesømme ind/ud",
+            "days_1": "",
+            "price_1": "299",
+            "horizontal_position_1": 64,
+            "vertical_position_1": 50,
+            "text_2": "",
+            "days_2": "",
+            "price_2": "",
+            "horizontal_position_2": 42,
+            "vertical_position_2": 58,
+            "text_3": "Shorten/lengthen trousers",
+            "days_3": "30 minutes",
+            "price_3": "100",
+            "horizontal_position_3": 57,
+            "vertical_position_3": 83,
+            "image_2": "shopify://shop_images/Suitclub_240603_JS5264_e4f4c0ff-2711-417d-816a-c74a1437fad9.jpg",
+            "text_4": "",
+            "days_4": "",
+            "price_4": "",
+            "horizontal_position_4": 15,
+            "vertical_position_4": 15,
+            "text_5": "",
+            "days_5": "",
+            "price_5": "",
+            "horizontal_position_5": 15,
+            "vertical_position_5": 15,
+            "text_6": "",
+            "days_6": "",
+            "price_6": "",
+            "horizontal_position_6": 15,
+            "vertical_position_6": 15,
+            "image_3": "shopify://shop_images/Suitclub_240603_JS5253_3766cdff-0c33-4919-8936-43a5ade71345.jpg",
+            "text_7": "",
+            "days_7": "",
+            "price_7": "",
+            "horizontal_position_7": 18,
+            "vertical_position_7": 36,
+            "text_8": "",
+            "days_8": "",
+            "price_8": "",
+            "horizontal_position_8": 15,
+            "vertical_position_8": 15,
+            "text_9": "",
+            "days_9": "",
+            "price_9": "",
+            "horizontal_position_9": 15,
+            "vertical_position_9": 15
+          }
+        },
+        "tailoring_TG34Hc": {
+          "type": "tailoring",
+          "settings": {
+            "thumb_image": "shopify://shop_images/Habitbukser.jpg",
+            "title": "Habitbukser",
+            "image_1": "shopify://shop_images/Suitclub_240603_JS5326_8f70909a-669c-4d8c-a6f4-6e9f5174f71c.jpg",
+            "text_1": "indtag/udtag talje",
+            "days_1": "",
+            "price_1": "299",
+            "horizontal_position_1": 21,
+            "vertical_position_1": 5,
+            "text_2": "Sidesøm 1/1",
+            "days_2": "",
+            "price_2": "399",
+            "horizontal_position_2": 69,
+            "vertical_position_2": 75,
+            "text_3": "",
+            "days_3": "",
+            "price_3": "",
+            "horizontal_position_3": 15,
+            "vertical_position_3": 15,
+            "image_2": "shopify://shop_images/Suitclub_240603_JS5342_461a7e0a-d21a-41f7-99b6-dfb3f0bef1cc.jpg",
+            "text_4": "Side 1/2",
+            "days_4": "",
+            "price_4": "299",
+            "horizontal_position_4": 21,
+            "vertical_position_4": 61,
+            "text_5": "",
+            "days_5": "",
+            "price_5": "",
+            "horizontal_position_5": 15,
+            "vertical_position_5": 15,
+            "text_6": "",
+            "days_6": "",
+            "price_6": "",
+            "horizontal_position_6": 15,
+            "vertical_position_6": 15,
+            "image_3": "shopify://shop_images/Suitclub_240603_JS5349_2ed778a2-72d7-453b-83d1-efa142a2265c.jpg",
+            "text_7": "Bukselængde",
+            "days_7": "",
+            "price_7": "179",
+            "horizontal_position_7": 65,
+            "vertical_position_7": 77,
+            "text_8": "",
+            "days_8": "",
+            "price_8": "",
+            "horizontal_position_8": 15,
+            "vertical_position_8": 15,
+            "text_9": "",
+            "days_9": "",
+            "price_9": "",
+            "horizontal_position_9": 15,
+            "vertical_position_9": 15
+          }
+        },
+        "tailoring_wwraQg": {
+          "type": "tailoring",
+          "settings": {
+            "thumb_image": "shopify://shop_images/Skjorte.jpg",
+            "title": "Skjorte",
+            "image_1": "shopify://shop_images/EXCLUSIVE_twill_i_hvid.jpg",
+            "text_1": "Ærmevidde",
+            "days_1": "",
+            "price_1": "299",
+            "horizontal_position_1": 27,
+            "vertical_position_1": 52,
+            "text_2": "Skjortelængde",
+            "days_2": "",
+            "price_2": "299",
+            "horizontal_position_2": 56,
+            "vertical_position_2": 64,
+            "text_3": "",
+            "days_3": "",
+            "price_3": "",
+            "horizontal_position_3": 15,
+            "vertical_position_3": 15,
+            "image_2": "shopify://shop_images/EXCLUSIVE_twill_i_hvid2.jpg",
+            "text_4": "Forkort ærmer",
+            "days_4": "",
+            "price_4": "349",
+            "horizontal_position_4": 39,
+            "vertical_position_4": 52,
+            "text_5": "",
+            "days_5": "",
+            "price_5": "",
+            "horizontal_position_5": 15,
+            "vertical_position_5": 15,
+            "text_6": "",
+            "days_6": "",
+            "price_6": "",
+            "horizontal_position_6": 15,
+            "vertical_position_6": 15,
+            "image_3": "shopify://shop_images/EXCLUSIVE_twill_i_hvid1.jpg",
+            "text_7": "Læg ind",
+            "days_7": "",
+            "price_7": "299",
+            "horizontal_position_7": 53,
+            "vertical_position_7": 54,
+            "text_8": "",
+            "days_8": "",
+            "price_8": "",
+            "horizontal_position_8": 15,
+            "vertical_position_8": 15,
+            "text_9": "",
+            "days_9": "",
+            "price_9": "",
+            "horizontal_position_9": 15,
+            "vertical_position_9": 15
+          }
+        }
+      },
+      "block_order": [
+        "tailoring_GyDRgb",
+        "tailoring_G3qXHP",
+        "tailoring_TG34Hc",
+        "tailoring_wwraQg"
+      ],
+      "custom_css": [
+        "p {text-align: center;}",
+        "h1 + p {padding-top: 15px;}"
+      ],
+      "name": "In Store Tailoring V2",
+      "settings": {
+        "screen_width": 1000,
+        "spot_width": 120,
+        "spot_font": 14,
+        "m_spot_width": 120,
+        "m_spot_font": 10
+      }
+    },
+    "faq_DernJB": {
+      "type": "faq",
+      "blocks": {
+        "question_yJRaPA": {
+          "type": "question",
+          "settings": {
+            "title": "Hvilke tilbud gælder i november?",
+            "icon": "none",
+            "text": "<ul><li><strong>Gratis tilpasning (op til 500 kr.)</strong> ved køb af et 2-delt jakkesæt.</li><li><strong>Gratis skræddersyet skjorte</strong> ved køb af et 2-delt jakkesæt fra vores <strong>CUSTOM</strong>-kollektion.</li></ul>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "category_AygnLq": {
+          "type": "category",
+          "settings": {
+            "title": "Gratis tilpasning",
+            "icon": "none"
+          }
+        },
+        "question_dCprqa": {
+          "type": "question",
+          "settings": {
+            "title": "Hvad betyder “gratis tilpasning op til 500 kr.”?",
+            "icon": "none",
+            "text": "<p>Det betyder, at vi dækker omkostningerne til tilretning af dit jakkesæt – f.eks. ærmelængde, bukselængde, taljejustering – op til en værdi af 500 kr.</p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_feq6QA": {
+          "type": "question",
+          "settings": {
+            "title": "Hvad hvis min tilpasning koster mere end 500 kr.?",
+            "icon": "none",
+            "text": "<p>Hvis tilpasningen overstiger 500 kr., betaler du kun differencen. Vi informerer dig altid om prisen, inden arbejdet sættes i gang.</p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_LG6gMH": {
+          "type": "question",
+          "settings": {
+            "title": "Hvilke varer gælder tilbuddet for?",
+            "icon": "none",
+            "text": "<p>Tilbuddet gælder ved køb af et <strong>minimum 2-delt jakkesæt</strong> (blazer + habitbukser). Køber du også en skjorte med jakkesættet, kan du få lavet tilretninger på skjorten også.</p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_6GG4rj": {
+          "type": "question",
+          "settings": {
+            "title": "Hvornår skal jeg købe mit jakkesæt for at få gratis tilpasning?",
+            "icon": "none",
+            "text": "<p>Købet skal foretages <strong>i løbet af november 2025</strong>.</p><p></p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_n4Fgyg": {
+          "type": "question",
+          "settings": {
+            "title": "Kan jeg vælge en ekstern skrædder?",
+            "icon": "none",
+            "text": "<p>Nej, tilpasningen skal udføres i <strong>SUIT CLUB’s egne butikker</strong> for at være gratis.</p><p></p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_iyBJLN": {
+          "type": "question",
+          "settings": {
+            "title": "Kan jeg kombinere tilbuddet med andre rabatter eller kampagner?",
+            "icon": "none",
+            "text": "<p>Nej, tilbuddet kan ikke kombineres med andre rabatter, udsalg eller kampagner.</p><p></p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_3tpq7K": {
+          "type": "question",
+          "settings": {
+            "title": "Gælder tilbuddene i alle butikker?",
+            "icon": "none",
+            "text": "<p>Ja, begge tilbud gælder i alle <strong>SUIT CLUB-butikker</strong>.</p><p></p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_E4rcWy": {
+          "type": "question",
+          "settings": {
+            "title": "Kan jeg købe jakkesættet online og få det tilpasset efterfølgende?",
+            "icon": "none",
+            "text": "<p>Ja, så længe jakkesættet er købt i november & at tilpasningen sker i november, kan du gøre brug af tilbuddet i vores butikker. </p><p></p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "category_XqqQzc": {
+          "type": "category",
+          "settings": {
+            "title": "Gratis skræddersyet skjorte",
+            "icon": "none"
+          }
+        },
+        "question_WgzgF8": {
+          "type": "question",
+          "settings": {
+            "title": "Hvad indebærer tilbuddet “gratis skræddersyet skjorte”?",
+            "icon": "none",
+            "text": "<p>Ved køb af et skræddersyet 2-delt jakkesæt fra vores <strong>CUSTOM</strong>-kollektion, får du en <strong>gratis skjorte</strong>, som også bliver skræddersyet efter dine mål.</p><p></p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_UxQH8U": {
+          "type": "question",
+          "settings": {
+            "title": "Kan jeg vælge hvilken skjorte jeg vil have?",
+            "icon": "none",
+            "text": "<p>Ja, du kan vælge mellem et bredt udvalg af stoftyper, farver og detaljer i vores skjorteprogram.</p><p></p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_6kFEPT": {
+          "type": "question",
+          "settings": {
+            "title": "Hvornår får jeg min skjorte?",
+            "icon": "none",
+            "text": "<p>Skjorten produceres efter dine mål, så leveringstiden afhænger af produktionen – typisk 4–6 uger. Vi stræber os efter at levere dit jakkesæt og skjorte sammen. </p><p></p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_mRRRx3": {
+          "type": "question",
+          "settings": {
+            "title": "Kan jeg kombinere tilbuddet med andre rabatter?",
+            "icon": "none",
+            "text": "<p>Nej, tilbuddet kan ikke kombineres med andre kampagner, rabatter eller gavekort.</p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_mp3mmD": {
+          "type": "question",
+          "settings": {
+            "title": "Hvilke jakkesæt er med i CUSTOM-kollektionen?",
+            "icon": "none",
+            "text": "<p>CUSTOM er vores kollektion af <strong>skræddersyede jakkesæt</strong>, designet og produceret specifikt til dig.</p><p></p>",
+            "page": "",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "question_yJRaPA",
+        "category_AygnLq",
+        "question_dCprqa",
+        "question_feq6QA",
+        "question_LG6gMH",
+        "question_6GG4rj",
+        "question_n4Fgyg",
+        "question_iyBJLN",
+        "question_3tpq7K",
+        "question_E4rcWy",
+        "category_XqqQzc",
+        "question_WgzgF8",
+        "question_UxQH8U",
+        "question_6kFEPT",
+        "question_mRRRx3",
+        "question_mp3mmD"
+      ],
+      "custom_css": [
+        ".faq__category {font-weight: 500; background-color: white; border-radius: var(--gsc-faq-category-border-radius, 0); align-items: center; column-gap: 1.2rem; padding: 1.6rem 2rem; display: flex;}",
+        ".faq__accordeon-plus-btn {font-weight: 300; column-gap: 1.2rem; padding: 1.6rem 1.6rem 1.6rem 2rem;}"
+      ],
+      "settings": {
+        "color_scheme": "custom-3",
+        "container_size": "small",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "section_layout": "bottom-tabs",
+        "title": "Ofte stillede spørgsmål",
+        "text": "",
+        "heading_size": "h5",
+        "body_size": "body3",
+        "btn_text": "",
+        "btn_url": "#section3",
+        "btn_style": "solid"
+      }
+    },
+    "9aa31f50-292c-46f5-845c-ef2ded6368e3": {
+      "type": "split-image-banner",
+      "disabled": true,
+      "custom_css": [
+        ".btn--solid {background: #14213d;}",
+        "h1,.h1 {font-size: var(--gsc-heading-1-mobile-font-size); line-height: var(--gsc-heading-1-mobile-line-height); font-weight: ; margin-top: 0px !important;}"
+      ],
+      "settings": {
+        "color_scheme": "black",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "desktop_height": 1120,
+        "image_proportion": 50,
+        "content_wrapper_width": 30,
+        "desktop_left_img": "shopify://shop_images/Besoeg_butik.jpg",
+        "mobile_left_img": "shopify://shop_images/Besoeg_butik.jpg",
+        "desktop_right_img": "shopify://shop_images/The_Suit_Club_1.1.1.jpg",
+        "caption": "",
+        "title": "Besøg vores butikker",
+        "text": "<p>I vores butikker i Aarhus, København, Aalborg & Odense, kan du opleve vores mange særprægede jakkesæt, finde inspiration og prøve dem på egen krop. Besøget er naturligvis gratis og uforpligtende.<br/><br/><strong>Book tid herunder, og vi sætter tiden af til at rådgive dig/jer. Tidsbooking er påkrævet.</strong></p><p> </p>",
+        "heading_size": "h1",
+        "body_size": "body3",
+        "content_max_width": 400,
+        "desktop_content_align": "center",
+        "mobile_content_align": "center",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_style": "solid"
+      }
+    },
+    "custom_html_HHdeGT": {
+      "type": "custom-html",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "custom_html": "<div id=\"betingelser\"></div>"
+      }
+    },
+    "643d9de3-2716-4eca-8839-4882394a57f5": {
+      "type": "rich-text",
+      "blocks": {
+        "template--19403777245519__643d9de3-2716-4eca-8839-4882394a57f5-heading-1": {
+          "type": "heading",
+          "settings": {
+            "title": "Betingelser for tilbud",
+            "heading_size": "h4"
+          }
+        },
+        "template--19403777245519__643d9de3-2716-4eca-8839-4882394a57f5-text-1": {
+          "type": "text",
+          "settings": {
+            "text": "<h6>Gratis tilpasning</h6><ul><li>Gratis tilpasning \"op til 500kr.\" ved købt af jakkesæt - minimum et 2-delt jakkesæt (blazer + habitbukser)</li><li>Købet skal ske i november 2025</li><li>Tilpasningen skal ske i SUIT CLUB´s butikker i november 2025.</li><li>Tilbudet kan ikke kombineres med andre rabatkoder og i forvejen nedsatte varer.</li><li>Tilbuddet kan ikke bruges på produkter købt fra vores lagersalg</li></ul>",
+            "text_2": "<h6>Gratis skræddersyet skjorte</h6><ul><li>Gælder ved køb af minimum et 2-delt jakkesæt (blazer + habitbukser) fra vores CUSTOM skræddersyet kollektion<br/></li><li>Jakkesættet skal være købt og betalt i løbet af november</li></ul>",
+            "text_3": "",
+            "body_size": "body2"
+          }
+        }
+      },
+      "block_order": [
+        "template--19403777245519__643d9de3-2716-4eca-8839-4882394a57f5-heading-1",
+        "template--19403777245519__643d9de3-2716-4eca-8839-4882394a57f5-text-1"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "large",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "content_align": "left"
+      }
+    },
+    "7ba525c5-c3b2-46fe-b761-0fda4776f88d": {
+      "type": "video-banner",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "white",
+        "enable_background_around_container": false,
+        "container_size": "page-width",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "desktop_height": 740,
+        "mobile_height": 600,
+        "youtube_or_vimeo_video": "https://www.youtube.com/watch?v=tjiIv7lcW9o",
+        "video_alt_text": "SUIT CLUB book tid video - Youtube",
+        "enable_autoplay": false,
+        "enable_controls": true,
+        "enable_looping": false,
+        "mute_video": false,
+        "cover_image": "shopify://shop_images/youtube_tumb.webp",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "subheading": "",
+        "heading": "Book tid til dit næste jakkesæt",
+        "text": "<p>Når du booker tid i vores showroom, bliver du mødt af en styling specialist, der byder på noget koldt at drikke og hjælper dig med at finde det jakkesæt, der passer til dig og din stil.</p>",
+        "heading_size": "h2",
+        "body_size": "body3",
+        "desktop_content_position": "center",
+        "desktop_content_align": "center",
+        "content_width": 576,
+        "content_spacing": 80,
+        "mobile_content_position": "center",
+        "mobile_content_align": "center"
+      }
+    },
+    "d8611db2-d58f-42aa-85e6-06d908f273a9": {
+      "type": "faq",
+      "blocks": {
+        "template--19234219262287__d8611db2-d58f-42aa-85e6-06d908f273a9-1688720173e35623d4-1": {
+          "type": "question",
+          "settings": {
+            "title": "Hvad er adressen?",
+            "icon": "none",
+            "text": "<p><strong>Aarhus:<br/></strong>Guldsmedgade 42, 8000 Aarhus<br/><a href=\"https://www.google.com/maps/place/SUIT+CLUB+Aarhus/@56.1602091,10.2054467,17z/data=!3m1!4b1!4m6!3m5!1s0x464c4156836316b5:0xa5f02dfdd4fbfe!8m2!3d56.1602091!4d10.2080216!16s%2Fg%2F11p9ph4zk7?entry=ttu&g_ep=EgoyMDI1MDMxMi4wIKXMDSoASAFQAw%3D%3D\" title=\"https://www.google.com/maps/place/SUIT+CLUB+Aarhus/@56.1602091,10.2054467,17z/data=!3m1!4b1!4m6!3m5!1s0x464c4156836316b5:0xa5f02dfdd4fbfe!8m2!3d56.1602091!4d10.2080216!16s%2Fg%2F11p9ph4zk7?entry=ttu&g_ep=EgoyMDI1MDMxMi4wIKXMDSoASAFQAw%3D%3D\">Find vej her</a></p><p><strong>København:</strong><br/>Bredgade 21-23, 1260 København<br/><a href=\"https://www.google.com/maps/dir/56.1143302,10.134976/SUIT+CLUB+K%C3%B8benhavn,+Bredgade+21,+23,+1260+K%C3%B8benhavn/@55.6990068,8.4239963,7z/data=!3m1!4b1!4m8!4m7!1m0!1m5!1m1!1s0x465253e24c14258b:0x442951f235b3f739!2m2!1d12.5880528!2d55.6818445?entry=ttu&g_ep=EgoyMDI1MDkwMi4wIKXMDSoASAFQAw%3D%3D\" title=\"https://www.google.com/maps/dir/56.1143302,10.134976/SUIT+CLUB+K%C3%B8benhavn,+Bredgade+21,+23,+1260+K%C3%B8benhavn/@55.6990068,8.4239963,7z/data=!3m1!4b1!4m8!4m7!1m0!1m5!1m1!1s0x465253e24c14258b:0x442951f235b3f739!2m2!1d12.5880528!2d55.6818445?entry=ttu&g_ep=EgoyMDI1MDkwMi4wIKXMDSoASAFQAw%3D%3D\">Find vej her</a><br/><br/><strong>Aalborg:</strong><br/>Slotsgade 2, 9000 Aalborg<br/><a href=\"https://www.google.com/maps/place/SUIT+CLUB+Aalborg/@57.0469032,9.9242766,17z/data=!3m1!4b1!4m6!3m5!1s0x464933452ab43223:0x2996f4a823c27eeb!8m2!3d57.0469032!4d9.9242766!16s%2Fg%2F11lz4bznl1?entry=ttu&g_ep=EgoyMDI1MDIyMy4xIKXMDSoASAFQAw%3D%3D\" title=\"https://www.google.com/maps/place/SUIT+CLUB+Aalborg/@57.0469032,9.9242766,17z/data=!3m1!4b1!4m6!3m5!1s0x464933452ab43223:0x2996f4a823c27eeb!8m2!3d57.0469032!4d9.9242766!16s%2Fg%2F11lz4bznl1?entry=ttu&g_ep=EgoyMDI1MDIyMy4xIKXMDSoASAFQAw%3D%3D\">Find vej her</a></p><p><strong>Odense:</strong><br/>Kongensgade 2A, 5000 Odense.<br/><a href=\"https://www.google.com/maps/place/SUIT+CLUB+Odense/@55.3948702,10.3805079,17z/data=!3m1!4b1!4m6!3m5!1s0x464cdfa183a7d695:0x8d827c43ac0eec43!8m2!3d55.3948702!4d10.3830828!16s%2Fg%2F11wg25rr2j?entry=ttu&g_ep=EgoyMDI1MDIyMy4xIKXMDSoASAFQAw%3D%3D\" title=\"https://www.google.com/maps/place/SUIT+CLUB+Odense/@55.3948702,10.3805079,17z/data=!3m1!4b1!4m6!3m5!1s0x464cdfa183a7d695:0x8d827c43ac0eec43!8m2!3d55.3948702!4d10.3830828!16s%2Fg%2F11wg25rr2j?entry=ttu&g_ep=EgoyMDI1MDIyMy4xIKXMDSoASAFQAw%3D%3D\">Find vej her</a></p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "template--19234219262287__d8611db2-d58f-42aa-85e6-06d908f273a9-1688720173e35623d4-2": {
+          "type": "question",
+          "settings": {
+            "title": "Hvad er åbningstiderne?",
+            "icon": "none",
+            "text": "<p><strong>Åbningstider Aarhus</strong></p><ul><li>Man-Fre: <strong>10:00-18:00</strong></li><li>Lørdage: <strong>10:00-17.00</strong></li></ul><p></p><p><strong>Åbningstider København</strong></p><ul><li>Man-Fre: <strong>11:00-19:00</strong></li><li>Lørdage: <strong>10:00-18.00</strong></li></ul><p></p><p><strong>Åbningstider Aalborg</strong></p><ul><li>Man-Fre: <strong>10:00-18:00</strong></li><li>Lørdage: <strong>10:00-16.00</strong></li></ul><p></p><p><strong>Åbningstider Odense</strong></p><ul><li>Man-Fre: <strong>10:00-18:00</strong></li><li>Lørdage: <strong>10:00-16.00</strong></li></ul>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "template--19234219262287__d8611db2-d58f-42aa-85e6-06d908f273a9-1688720173e35623d4-4": {
+          "type": "question",
+          "settings": {
+            "title": "Må jeg medbringe venner/familie?",
+            "icon": "none",
+            "text": "<p>Du er meget velkommen til at tage din familie eller nogle venner med når du skal besøge os. Vi sørger for god plads og lidt til ganen til jer alle sammen. </p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "a78a4f14-952e-4596-8544-42fca6bda34b": {
+          "type": "question",
+          "settings": {
+            "title": "Er der mulighed for parkering?",
+            "icon": "none",
+            "text": "<p><strong>Aarhus:</strong><br/>Det er muligt at parkere i Guldsmedgade med EazyPark-appen.<br/>Der er mulighed for parkering ved Parkering Latinergården – APCOA samt ved Magasins parkeringshus.</p><p><strong>København:<br/></strong>Det er muligt at parkere på diverse sidegader tæt op af adressen. Vi anbefaler hvis man tager metroen og stiger af ved marmorkirken. <br/><br/><strong>Aalborg:<br/></strong>Det er muligt at parkere i Føtex' parkeringshus – APCOA, som ligger på samme gade som butikken.<br/><br/><strong>Odense:<br/></strong>Det er muligt at parkere ved Q-Park Vestergade eller Sankt Anne Plads Parking, som begge ligger i kort gåafstand fra butikken.</p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "bb54e25e-11d6-4cf7-8536-801fb1bb3a60": {
+          "type": "question",
+          "settings": {
+            "title": "Skal jeg selv tage en skjorte med?",
+            "icon": "none",
+            "text": "<p>Du er selvfølgelig meget velkommen til at tage din egen skjorte med til at prøve jakkesæt, men vi har også prøveskjorter i flere forskellige størrelser du kan låne. Det er naturligvis ikke nødvendigt at have skjorte på, men som regel giver det, det mest retvisende indtryk af hvordan jakkesættet kommer til at se ud på dig.  </p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "015c370f-b81e-403a-bc9e-2cda0c02c676": {
+          "type": "question",
+          "settings": {
+            "title": "Kan jeg få mit nye jakkesæt med hjem med det samme?",
+            "icon": "none",
+            "text": "<p>Ja! Givet at du er glad og tilfreds med dit nye jakkesæt kan du få det med dig hjem, med det samme. Det samme gælder naturligvis også alle vores andre produkter som f.eks. sko, skjorter og meget mere. </p>",
+            "page": "",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "template--19234219262287__d8611db2-d58f-42aa-85e6-06d908f273a9-1688720173e35623d4-1",
+        "template--19234219262287__d8611db2-d58f-42aa-85e6-06d908f273a9-1688720173e35623d4-2",
+        "template--19234219262287__d8611db2-d58f-42aa-85e6-06d908f273a9-1688720173e35623d4-4",
+        "a78a4f14-952e-4596-8544-42fca6bda34b",
+        "bb54e25e-11d6-4cf7-8536-801fb1bb3a60",
+        "015c370f-b81e-403a-bc9e-2cda0c02c676"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".faq__category {font-weight: 500; text-transform: normal; background-color: white; border-radius: var(--gsc-faq-category-border-radius, 0); align-items: center; column-gap: 1.2rem; padding: 1.6rem 2rem; display: flex;}",
+        ".faq__accordeon-plus-btn {font-weight: 300; column-gap: 1.2rem; padding: 1.6rem 1.6rem 1.6rem 2rem;}"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "section_spacing_top": 78,
+        "section_spacing_bottom": 96,
+        "section_layout": "right-tabs",
+        "title": "Ofte stillede spørgsmål",
+        "text": "",
+        "heading_size": "h5",
+        "body_size": "body3",
+        "btn_text": "Book tid",
+        "btn_url": "#section3",
+        "btn_style": "solid"
+      }
+    },
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96,
+        "show_heading": true
+      }
+    }
+  },
+  "order": [
+    "hero_banner_with_blocks_p3YBrk",
+    "featured_collection_h7jtTa",
+    "featured_collection_z6TQWN",
+    "9b530564-abda-4046-a063-19e14830edf5",
+    "hero_banner_with_blocks_KDgjAe",
+    "featured_collection_qqmib8",
+    "multicolumn_XCeiF3",
+    "ss_feature_22_GH3UPU",
+    "rich_text_7dVNUw",
+    "in_store_tailoring_v2_iqALYQ",
+    "faq_DernJB",
+    "9aa31f50-292c-46f5-845c-ef2ded6368e3",
+    "custom_html_HHdeGT",
+    "643d9de3-2716-4eca-8839-4882394a57f5",
+    "7ba525c5-c3b2-46fe-b761-0fda4776f88d",
+    "d8611db2-d58f-42aa-85e6-06d908f273a9",
+    "page"
+  ]
+}

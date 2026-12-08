@@ -1,0 +1,102 @@
+{% assign delivered_date = 'now' | date: '%A %d/%m' %}
+{% assign current_day = 'now' | date: '%w' %}
+{% assign current_Time = 'now' | date: '%H' %}
+
+{% assign delivery_day = "" %}
+{% if current_day == '5' %}
+  {% assign date_current = 'now' | date: '%s' %}
+  {% assign seconds = 4 | times: 24 | times: 60 | times: 60 %}
+  {% assign delivered_date = date_current | date: '%s' | plus: seconds | date: '%d/%m' %}
+  {% assign delivery_day = date_current | date: '%s' | plus: seconds | date: '%A' %}
+{% elsif current_day == '6' %}
+  {% assign date_current = 'now' | date: '%s' %}
+  {% assign seconds = 3 | times: 24 | times: 60 | times: 60 %}
+  {% assign delivered_date = date_current | date: '%s' | plus: seconds | date: '%d/%m' %}
+  {% assign delivery_day = date_current | date: '%s' | plus: seconds | date: '%A' %}
+{% elsif current_day == '7' %}
+  {% assign date_current = 'now' | date: '%s' %}
+  {% assign seconds = 2 | times: 24 | times: 60 | times: 60 %}
+  {% assign delivered_date = date_current | date: '%s' | plus: seconds | date: '%d/%m' %}
+  {% assign delivery_day = date_current | date: '%s' | plus: seconds | date: '%A' %}
+{% else %}
+  {% if current_Time < '14' %}
+    {% assign date_current = 'now' | date: '%s' %}
+    {% assign seconds = 1 | times: 24 | times: 60 | times: 60 %}
+    {% assign delivered_date = date_current | date: '%s' | plus: seconds | date: '%d/%m' %}
+    {% assign delivery_day = date_current | date: '%s' | plus: seconds | date: '%A' %}
+  {% else %}
+    {% assign date_current = 'now' | date: '%s' %}
+    {% assign seconds = 2 | times: 24 | times: 60 | times: 60 %}
+    {% assign delivered_date = date_current | date: '%s' | plus: seconds | date: '%d/%m' %}
+    {% assign delivery_day = date_current | date: '%s' | plus: seconds | date: '%A' %}
+  {% endif %}
+{% endif %}
+{% if product.available and template contains 'product' %}
+  <product-block
+    style="display: block;"
+    id="product-stock-{{ product.id }}-{{ sectionId }}"
+    class="block-{{ block.id }}"
+    {{ block.shopify_attributes }}
+  >
+    <div
+      id="product-stock-inner-{{ product.id }}-{{ sectionId }}"
+    >
+  {% assign day_del = "" %}
+  {% if delivery_day == "Monday" %}
+    {% assign day_del = "Mandag" %}    
+  {% elsif delivery_day == "Tuesday" %}
+    {% assign day_del = "Tirsdag" %} 
+  {% elsif delivery_day == "Wednesday" %}
+    {% assign day_del = "Onsdag" %}
+  {% elsif delivery_day == "Thursday" %}
+    {% assign day_del = "Torsdag" %}
+  {% elsif delivery_day == "Friday" %}
+    {% assign day_del = "Fredag" %}
+  {% elsif delivery_day == "Saturday" %}
+    {% assign day_del = "Lørdag" %}
+  {% elsif delivery_day == "Sunday" %}
+    {% assign day_del = "Søndag" %}
+  {% endif %}
+      <div class="product-stock--block">
+        <div class="product-stock product-stock--high">
+          <div class="product-stock__icon-wrapper">
+            <div class="product-stock__icon" id="stock_icon"></div>
+          </div>
+          <p
+            class="product-stock__label"
+            id="delivery_label"
+            data-label="På lager | Leveres hos dig:  {{ delivered_date }}"
+          >
+          <span class="text__drawer--hide">På lager | </span>Leveres hos dig: {{ day_del }} {{ delivered_date }}
+
+
+          </p>
+        </div>
+      </div>
+    </div>
+  </product-block>
+{% elsif cart.item_count > 0 %}
+  <product-block
+    style="display: block;"
+    id="product-stock-{{ product.id }}-{{ sectionId }}"
+    class="block-{{ block.id }}"
+    {{ block.shopify_attributes }}
+  >
+    <div
+      id="product-stock-inner-{{ product.id }}-{{ sectionId }}"
+    >
+      <div class="product-stock--block">
+        <div class="product-stock product-stock--high">
+          <div class="product-stock__icon-wrapper">
+            <div class="product-stock__icon" id="stock_icon"></div>
+          </div>
+          <p class="product-stock__label">
+            <span class="text__drawer--hide">På lager | </span>Leveres hos dig: {{ delivered_date }}
+
+
+          </p>
+        </div>
+      </div>
+    </div>
+  </product-block>
+{% endif %}

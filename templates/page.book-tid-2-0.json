@@ -1,0 +1,336 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "9b530564-abda-4046-a063-19e14830edf5": {
+      "type": "custom-liquid",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "custom_liquid": "<div id=\"section3\"></div>"
+      }
+    },
+    "image_banner_URQBXA": {
+      "type": "image-banner",
+      "name": "t:sections.image_banner.name",
+      "settings": {
+        "color_scheme": "white",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "desktop_height": 920,
+        "mobile_height": 600,
+        "desktop_overlay_opacity": 0,
+        "mobile_overlay_opacity": 0,
+        "caption": "",
+        "title": "",
+        "text": "",
+        "heading_size": "h2",
+        "body_size": "body3",
+        "desktop_content_position": "align-items:center;justify-content:center;",
+        "desktop_content_align": "center",
+        "content_max_width": 528,
+        "content_spacing": 116,
+        "mobile_content_position": "align-items:center;justify-content:center;",
+        "mobile_content_align": "center",
+        "desktop_content_background": "none",
+        "mobile_content_background": "none",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_style": "solid"
+      }
+    },
+    "1756898859db461626": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_e2d6b86_44RRPy": {
+          "type": "ai_gen_block_e2d6b86",
+          "settings": {
+            "heading_1": "Båret af verdens mænd",
+            "body_text_1": "<p>+50.000 solgte jakkesæt. Vores fokus på kvalitet, design og pasform resulterer i et produkt, <br/>der er perfekt til de særlige anledninger.</p>",
+            "heading_2": "Ultimativ følelse af velvære",
+            "body_text_2": "<p>Hos SUIT CLUB tilbyder vi altid 100 dages fri ombytning eller retur, såfremt produktet ikke har været i brug og returneres i original stand.</p>",
+            "heading_3": "Personlig rådgivning",
+            "body_text_3": "<p>Når du booker en tid i en af vores butikker, bliver du altid mødt af en af vores stylingspecialister. De byder på noget at drikke og hjælper dig – i samarbejde med dig – med at finde det jakkesæt, der passer perfekt til dig og dine behov.</p>",
+            "equal_height": true,
+            "vertical_alignment": "center",
+            "content_gap": 40,
+            "text_gap": 15,
+            "mobile_gap": 60,
+            "section_padding": 60,
+            "heading_size": 20,
+            "heading_weight": "500",
+            "heading_color": "#000000",
+            "body_size": 14,
+            "body_weight": "400",
+            "body_color": "#666666",
+            "background_color": "#ffffff"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_e2d6b86_44RRPy"
+      ],
+      "settings": {}
+    },
+    "9aa31f50-292c-46f5-845c-ef2ded6368e3": {
+      "type": "split-image-banner",
+      "custom_css": [
+        ".btn--solid {background: #14213d;}",
+        "h1,.h1 {font-size: var(--gsc-heading-1-mobile-font-size); line-height: var(--gsc-heading-1-mobile-line-height); font-weight: ; margin-top: 0px !important;}"
+      ],
+      "settings": {
+        "color_scheme": "black",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "desktop_height": 1120,
+        "image_proportion": 50,
+        "content_wrapper_width": 30,
+        "desktop_left_img": "shopify://shop_images/Besoeg_butik.jpg",
+        "mobile_left_img": "shopify://shop_images/Besoeg_butik.jpg",
+        "desktop_right_img": "shopify://shop_images/The_Suit_Club_1.1.1.jpg",
+        "caption": "",
+        "title": "Besøg vores butikker",
+        "text": "<p>I vores butikker i Aarhus, København, Aalborg & Odense, kan du opleve vores mange særprægede jakkesæt, finde inspiration og prøve dem på egen krop. Besøget er naturligvis gratis og uforpligtende.<br/><br/><strong>Book tid herunder, og vi sætter tiden af til at rådgive dig/jer. Tidsbooking er påkrævet.</strong></p><p> </p>",
+        "heading_size": "h1",
+        "body_size": "body3",
+        "content_max_width": 400,
+        "desktop_content_align": "center",
+        "mobile_content_align": "center",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_style": "solid"
+      }
+    },
+    "643d9de3-2716-4eca-8839-4882394a57f5": {
+      "type": "rich-text",
+      "blocks": {
+        "template--19403777245519__643d9de3-2716-4eca-8839-4882394a57f5-heading-1": {
+          "type": "heading",
+          "settings": {
+            "title": "Prøv vores jakkesæt på egen krop",
+            "heading_size": "h2"
+          }
+        },
+        "template--19403777245519__643d9de3-2716-4eca-8839-4882394a57f5-text-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Om du søger et <a href=\"https://suitclub.dk/collections/suits\" title=\"https://suitclub.dk/collections/suits\">jakkesæt</a> til en særlig begivenhed, eller blot til hverdagsbrug, så har SUIT CLUB et af Danmarks bredeste udvalg af jakkesæt. I vores butikker i Aarhus, Odense & København, kan du opleve vores mange særprægede jakkesæt og komplementerende produkter, finde inspiration og prøve dem på egen krop. </p><p>Vores venlige og kompetente personale står klar til at hjælpe med at finde det rigtige jakkesæt og vejlede dig til den bedste størrelse og pasform. Vi forstår vigtigheden af at stå skarpt og vil sørge for, at du kan føle dig tryg og selvsikker.</p>",
+            "text_2": "<p>Du har mulighed for at booke en tid til et besøg i vores butikker, når det passer dig bedst. Vi har et nemt bookingsystem, så du kan besøge os uforstyrret, uden at skulle bekymre dig om køer eller lange ventetider.</p><p>Når du besøger vores butikker, kan du nyde godt af at vi sørger for lidt koldt til ganen til dig og resten af dit selskab, så i kan nyde besøget i afslappede og trygge rammer.</p><p>Book en tid allerede i dag og besøg SUTI CLUB i <a href=\"/pages/jakkesaet-aarhus\" title=\"Jakkesæt Aarhus\">Aarhus,</a> <a href=\"/pages/jakkesaet-kobenhavn\" title=\"Jakkesæt københavn\">København, </a><a href=\"/pages/jakkesaet-aalborg\" title=\"Jakkesæt Aalborg\">Aalborg</a> & <a href=\"/pages/jakkesaet-odense\" title=\"Jakkesæt Odense\">Odense </a>- vi glæder os til at byde dig velkommen.</p>",
+            "text_3": "",
+            "body_size": "body3"
+          }
+        }
+      },
+      "block_order": [
+        "template--19403777245519__643d9de3-2716-4eca-8839-4882394a57f5-heading-1",
+        "template--19403777245519__643d9de3-2716-4eca-8839-4882394a57f5-text-1"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "large",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "content_align": "left"
+      }
+    },
+    "7ba525c5-c3b2-46fe-b761-0fda4776f88d": {
+      "type": "video-banner",
+      "settings": {
+        "color_scheme": "white",
+        "enable_background_around_container": false,
+        "container_size": "page-width",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "desktop_height": 740,
+        "mobile_height": 600,
+        "youtube_or_vimeo_video": "https://www.youtube.com/watch?v=tjiIv7lcW9o",
+        "video_alt_text": "SUIT CLUB book tid video - Youtube",
+        "enable_autoplay": false,
+        "enable_controls": true,
+        "enable_looping": false,
+        "mute_video": false,
+        "cover_image": "shopify://shop_images/youtube_tumb.webp",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "subheading": "",
+        "heading": "Book tid til dit næste jakkesæt",
+        "text": "<p>Når du booker tid i vores showroom, bliver du mødt af en styling specialist, der byder på noget koldt at drikke og hjælper dig med at finde det jakkesæt, der passer til dig og din stil.</p>",
+        "heading_size": "h2",
+        "body_size": "body3",
+        "desktop_content_position": "center",
+        "desktop_content_align": "center",
+        "content_width": 576,
+        "content_spacing": 80,
+        "mobile_content_position": "center",
+        "mobile_content_align": "center"
+      }
+    },
+    "d8611db2-d58f-42aa-85e6-06d908f273a9": {
+      "type": "faq",
+      "blocks": {
+        "template--19234219262287__d8611db2-d58f-42aa-85e6-06d908f273a9-1688720173e35623d4-1": {
+          "type": "question",
+          "settings": {
+            "title": "Hvad er adressen?",
+            "icon": "none",
+            "text": "<p><strong>Aarhus:<br/></strong>Guldsmedgade 42, 8000 Aarhus<br/><a href=\"https://www.google.com/maps/place/SUIT+CLUB+Aarhus/@56.1602091,10.2054467,17z/data=!3m1!4b1!4m6!3m5!1s0x464c4156836316b5:0xa5f02dfdd4fbfe!8m2!3d56.1602091!4d10.2080216!16s%2Fg%2F11p9ph4zk7?entry=ttu&g_ep=EgoyMDI1MDMxMi4wIKXMDSoASAFQAw%3D%3D\" title=\"https://www.google.com/maps/place/SUIT+CLUB+Aarhus/@56.1602091,10.2054467,17z/data=!3m1!4b1!4m6!3m5!1s0x464c4156836316b5:0xa5f02dfdd4fbfe!8m2!3d56.1602091!4d10.2080216!16s%2Fg%2F11p9ph4zk7?entry=ttu&g_ep=EgoyMDI1MDMxMi4wIKXMDSoASAFQAw%3D%3D\">Find vej her</a></p><p><strong>København:</strong><br/>Store Kongesgade 69A, 1265 København.<br/><a href=\"https://www.google.com/maps/place/SUIT+CLUB/@55.685081,12.587642,17z/data=!3m1!4b1!4m6!3m5!1s0x465253e24c14258b:0x442951f235b3f739!8m2!3d55.685081!4d12.587642!16s%2Fg%2F11vsgn1wl3?entry=ttu&g_ep=EgoyMDI1MDIyMy4xIKXMDSoASAFQAw%3D%3D\" title=\"https://www.google.com/maps/place/SUIT+CLUB/@55.685081,12.587642,17z/data=!3m1!4b1!4m6!3m5!1s0x465253e24c14258b:0x442951f235b3f739!8m2!3d55.685081!4d12.587642!16s%2Fg%2F11vsgn1wl3?entry=ttu&g_ep=EgoyMDI1MDIyMy4xIKXMDSoASAFQAw%3D%3D\">Find vej her</a><br/><br/><strong>Aalborg:</strong><br/>Slotsgade 2, 9000 Aalborg<br/><a href=\"https://www.google.com/maps/place/SUIT+CLUB+Aalborg/@57.0469032,9.9242766,17z/data=!3m1!4b1!4m6!3m5!1s0x464933452ab43223:0x2996f4a823c27eeb!8m2!3d57.0469032!4d9.9242766!16s%2Fg%2F11lz4bznl1?entry=ttu&g_ep=EgoyMDI1MDIyMy4xIKXMDSoASAFQAw%3D%3D\" title=\"https://www.google.com/maps/place/SUIT+CLUB+Aalborg/@57.0469032,9.9242766,17z/data=!3m1!4b1!4m6!3m5!1s0x464933452ab43223:0x2996f4a823c27eeb!8m2!3d57.0469032!4d9.9242766!16s%2Fg%2F11lz4bznl1?entry=ttu&g_ep=EgoyMDI1MDIyMy4xIKXMDSoASAFQAw%3D%3D\">Find vej her</a></p><p><strong>Odense:</strong><br/>Kongensgade 2A, 5000 Odense.<br/><a href=\"https://www.google.com/maps/place/SUIT+CLUB+Odense/@55.3948702,10.3805079,17z/data=!3m1!4b1!4m6!3m5!1s0x464cdfa183a7d695:0x8d827c43ac0eec43!8m2!3d55.3948702!4d10.3830828!16s%2Fg%2F11wg25rr2j?entry=ttu&g_ep=EgoyMDI1MDIyMy4xIKXMDSoASAFQAw%3D%3D\" title=\"https://www.google.com/maps/place/SUIT+CLUB+Odense/@55.3948702,10.3805079,17z/data=!3m1!4b1!4m6!3m5!1s0x464cdfa183a7d695:0x8d827c43ac0eec43!8m2!3d55.3948702!4d10.3830828!16s%2Fg%2F11wg25rr2j?entry=ttu&g_ep=EgoyMDI1MDIyMy4xIKXMDSoASAFQAw%3D%3D\">Find vej her</a></p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "template--19234219262287__d8611db2-d58f-42aa-85e6-06d908f273a9-1688720173e35623d4-2": {
+          "type": "question",
+          "settings": {
+            "title": "Hvad er åbningstiderne?",
+            "icon": "none",
+            "text": "<p><strong>Åbningstider Aarhus</strong></p><ul><li>Man-Fre: <strong>10:00-18:00</strong></li><li>Lørdage: <strong>10:00-17.00</strong></li></ul><p></p><p><strong>Åbningstider København</strong></p><ul><li>Man-Fre: <strong>11:00-19:00</strong></li><li>Lørdage: <strong>10:00-18.00</strong></li></ul><p></p><p><strong>Åbningstider Aalborg</strong></p><ul><li>Man-Fre: <strong>10:00-18:00</strong></li><li>Lørdage: <strong>10:00-16.00</strong></li></ul><p></p><p><strong>Åbningstider Odense</strong></p><ul><li>Man-Fre: <strong>10:00-18:00</strong></li><li>Lørdage: <strong>10:00-16.00</strong></li></ul>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "template--19234219262287__d8611db2-d58f-42aa-85e6-06d908f273a9-1688720173e35623d4-4": {
+          "type": "question",
+          "settings": {
+            "title": "Må jeg medbringe venner/familie?",
+            "icon": "none",
+            "text": "<p>Du er meget velkommen til at tage din familie eller nogle venner med når du skal besøge os. Vi sørger for god plads og lidt til ganen til jer alle sammen. </p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "a78a4f14-952e-4596-8544-42fca6bda34b": {
+          "type": "question",
+          "settings": {
+            "title": "Er der mulighed for parkering?",
+            "icon": "none",
+            "text": "<p><strong>Aarhus:</strong><br/>Det er muligt at parkere i Guldsmedgade med EazyPark-appen.<br/>Der er mulighed for parkering ved Parkering Latinergården – APCOA samt ved Magasins parkeringshus.</p><p><strong>København:<br/></strong>Det er muligt at parkere på diverse sidegader tæt op af adressen. Vi anbefaler hvis man tager metroen og stiger af ved marmorkirken. <br/><br/><strong>Aalborg:<br/></strong>Det er muligt at parkere i Føtex' parkeringshus – APCOA, som ligger på samme gade som butikken.<br/><br/><strong>Odense:<br/></strong>Det er muligt at parkere ved Q-Park Vestergade eller Sankt Anne Plads Parking, som begge ligger i kort gåafstand fra butikken.</p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "bb54e25e-11d6-4cf7-8536-801fb1bb3a60": {
+          "type": "question",
+          "settings": {
+            "title": "Skal jeg selv tage en skjorte med?",
+            "icon": "none",
+            "text": "<p>Du er selvfølgelig meget velkommen til at tage din egen skjorte med til at prøve jakkesæt, men vi har også prøveskjorter i flere forskellige størrelser du kan låne. Det er naturligvis ikke nødvendigt at have skjorte på, men som regel giver det, det mest retvisende indtryk af hvordan jakkesættet kommer til at se ud på dig.  </p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "015c370f-b81e-403a-bc9e-2cda0c02c676": {
+          "type": "question",
+          "settings": {
+            "title": "Kan jeg få mit nye jakkesæt med hjem med det samme?",
+            "icon": "none",
+            "text": "<p>Ja! Givet at du er glad og tilfreds med dit nye jakkesæt kan du få det med dig hjem, med det samme. Det samme gælder naturligvis også alle vores andre produkter som f.eks. sko, skjorter og meget mere. </p>",
+            "page": "",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "template--19234219262287__d8611db2-d58f-42aa-85e6-06d908f273a9-1688720173e35623d4-1",
+        "template--19234219262287__d8611db2-d58f-42aa-85e6-06d908f273a9-1688720173e35623d4-2",
+        "template--19234219262287__d8611db2-d58f-42aa-85e6-06d908f273a9-1688720173e35623d4-4",
+        "a78a4f14-952e-4596-8544-42fca6bda34b",
+        "bb54e25e-11d6-4cf7-8536-801fb1bb3a60",
+        "015c370f-b81e-403a-bc9e-2cda0c02c676"
+      ],
+      "custom_css": [
+        ".faq__category {font-weight: 500; text-transform: normal; background-color: white; border-radius: var(--gsc-faq-category-border-radius, 0); align-items: center; column-gap: 1.2rem; padding: 1.6rem 2rem; display: flex;}",
+        ".faq__accordeon-plus-btn {font-weight: 300; column-gap: 1.2rem; padding: 1.6rem 1.6rem 1.6rem 2rem;}"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "section_spacing_top": 78,
+        "section_spacing_bottom": 96,
+        "section_layout": "right-tabs",
+        "title": "Ofte stillede spørgsmål",
+        "text": "",
+        "heading_size": "h5",
+        "body_size": "body3",
+        "btn_text": "Book tid",
+        "btn_url": "#section3",
+        "btn_style": "solid"
+      }
+    },
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96,
+        "show_heading": true
+      }
+    },
+    "5ba2a2c6-e2f4-4a1d-9193-3e603e494cf3": {
+      "type": "collection-text",
+      "custom_css": [
+        ".product-card__title {font-family: \"halyard-display\", sans-serif !important; font-weight: 400; font-size: 15px; font-style: normal;}",
+        ".product-card-badge {border-radius: var(--gsc-product-card-badge-border-radius, 0); font-size: var(--gsc-product-card-badge-font-size); line-height: var(--gsc-product-card-badge-line-height); font-weight: 300; padding: 0.4rem 0.8rem;}",
+        ".product-card__price-item {color: var(--gsc-text-color-100); font-weight: 400; font-size: 12px; line-height: var(--gsc-product-card-price-line-height);}"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "content_position": "left",
+        "collection": "suits",
+        "icon": "none",
+        "caption": "",
+        "title": "Udvalgte jakkesæt du kan prøve i butikken",
+        "text": "<p>Hele vores udvalg du ser online, vil også være tilgængeligt at prøve i butikken.</p>",
+        "heading_size": "h5",
+        "body_size": "body3",
+        "link_text": "Book tid",
+        "link_url": "#section3",
+        "img_ratio": "portrait-xl",
+        "product_card_align": "left",
+        "cards_to_show": 6,
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 4,
+        "mobile_space_between_cards": 4,
+        "enable_autoplay": false,
+        "autoplay_interval": 3,
+        "show_navigation_on_hover": false
+      }
+    }
+  },
+  "order": [
+    "9b530564-abda-4046-a063-19e14830edf5",
+    "image_banner_URQBXA",
+    "1756898859db461626",
+    "9aa31f50-292c-46f5-845c-ef2ded6368e3",
+    "643d9de3-2716-4eca-8839-4882394a57f5",
+    "7ba525c5-c3b2-46fe-b761-0fda4776f88d",
+    "d8611db2-d58f-42aa-85e6-06d908f273a9",
+    "page",
+    "5ba2a2c6-e2f4-4a1d-9193-3e603e494cf3"
+  ]
+}

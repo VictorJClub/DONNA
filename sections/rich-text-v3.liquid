@@ -1,0 +1,442 @@
+{%- comment -%}
+  Rich Text section with optional "Read more" collapse
+{%- endcomment -%}
+ {%- liquid
+  assign options = section.settings
+  assign section_spacing_top = options.section_spacing_top
+  assign section_spacing_bottom = options.section_spacing_bottom
+  assign content_align = options.content_align
+  assign color_scheme = options.color_scheme
+  assign enable_background_around_container = options.enable_background_around_container
+  assign container_size = options.container_size
+-%}
+{% capture css %}
+  {% style %}
+    .section-{{section.id}} {
+        --gsc-section-spacing-top: {{ section_spacing_top }}px;
+        --gsc-section-spacing-bottom: {{ section_spacing_bottom }}px;
+    }
+  {% endstyle %}
+{% endcapture %}
+
+{% render 'inline-css-minifier', css: css %}
+
+{%- if section.settings.enable_readmore -%}
+  {%- assign limit = section.settings.word_limit | plus: 0 -%}
+{%- endif -%}
+<div class='rich-text__outer-container section-{{ section.id }} {% if enable_background_around_container %} section color-{{ color_scheme }}{% endif %}'>
+  <div class='section-spacing rich-text rich-text--section  container container--{{ container_size }} rich-text-section' data-section-id="{{ section.id }}">
+    <div class='rich-text__container  {% unless enable_background_around_container %} rich-text__container--with-aside-spacing section color-{{ color_scheme }}{% endunless %}'>
+      <div class='rich-text__content rich-text__content--with-{{ content_align }}-align'>
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign options = block.settings
+            assign caption = options.caption
+            assign title = options.title
+            assign heading_size = options.heading_size
+            assign text = options.text
+            assign body_size = options.body_size
+          -%}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              <div {{ block.shopify_attributes }} data-custom-app>
+                {%- render block -%}
+              </div>            
+            {%- when 'caption' -%}
+              {%- if caption != blank -%}
+                <div class='caption rich-text__caption block-{{block.id}}' {{ block.shopify_attributes }}>
+                  {{ caption }}
+                </div>
+              {%- endif -%}
+            {%- when 'heading' -%}
+              {%- if title != blank -%}
+                <{{ heading_size }} class='rte block-{{block.id}} {{ heading_size }} rich-text__heading' {{ block.shopify_attributes }}>
+                  {{ title }}
+                </{{ heading_size }}>
+              {%- endif -%}
+            {%- when 'text' -%}
+              {%- if text != blank -%}
+                <div
+                  class=' {{ body_size }} rich-text__text-wrapper block-{{block.id}} body-font-weight-from-global-settings {% if container_size != 'xsmall' %} rich-text__text-wrapper--with-large-desktop-gap{% endif %}'
+                  {{ block.shopify_attributes }}
+                >
+                  {%- if block.settings.enable_readmore -%}
+                    {%- assign limit = block.settings.word_limit | plus: 0 -%}
+                    <script>
+                      document.addEventListener('DOMContentLoaded', function () {
+                        const section = document.querySelector('.rich-text-section[data-section-id="{{ section.id }}"]');
+                        if (!section) return;
+
+                        const toggle = section.querySelector('.rich-text__toggle');
+                        if (!toggle) return;
+
+                        const content = toggle.closest('.rich-text__content');
+
+                        toggle.addEventListener('click', function () {
+                          const isExpanded = content.getAttribute('aria-expanded') === 'true';
+                          content.setAttribute('aria-expanded', !isExpanded);
+
+                          // Change button label
+                          toggle.textContent = !isExpanded
+                            ? '{{ block.settings.readless_label | default: "Læs mindre" }}'
+                            : '{{ block.settings.readmore_label | default: "Læs mere" }}';
+                        });
+                      });
+                    </script>
+                  {%- endif -%}
+                  {% if text != blank %}
+                    {%- assign full_text = text -%}
+                    <div class='rte rich-text__text rich-text-section__text'>
+                      {%- if block.settings.enable_readmore and limit > 0 -%}
+                        {%- comment -%}Split into words, keep HTML tags intact{%- endcomment -%}
+                        {%- assign words = full_text | split: ' ' -%}
+                        {%- if words.size > limit -%}
+                          {%- assign visible_words = words | slice: 0, limit | join: ' ' -%}
+                          {%- assign hidden_words  = words | slice: limit, words.size | join: ' ' -%}
+
+                          <div class="rich-text__content rte"
+                              data-visible="{{ visible_words | escape }}"
+                              data-hidden="{{ hidden_words | escape }}">
+                            <div class="rich-text__visible">{{ visible_words }}</div>
+                            <div class="rich-text__hidden">{{ hidden_words }}</div>
+
+                            <button type="button"
+                                    class="rich-text__toggle btn btn--small"
+                                    aria-expanded="false">
+                              {{ block.settings.readmore_label | default: 'Læs mere' }}
+                            </button>
+                          </div>
+                        {%- else -%}
+                          <div class="rich-text__content rte">{{ full_text }}</div>
+                        {%- endif -%}
+                      {% else %}
+                        <div class="rich-text__content rte">{{ full_text }}</div>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                </div>
+              {%- endif -%}
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</div>
+{% stylesheet %}
+  .rich-text-section {
+    --transition-duration: 0.35s;
+  }
+  .rich-text__content {
+    position: relative;
+    overflow: hidden;
+    transition: max-height var(--transition-duration) ease;
+  }
+  .rich-text__hidden {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition-duration) ease;
+  }
+  .rich-text__content[aria-expanded="true"] .rich-text__hidden {
+    max-height: 2000px;   /* big enough for any realistic text */
+  }
+  .rich-text__toggle {
+    margin-top: 1rem;
+    cursor: pointer;
+    min-width: 185px;
+  }
+  /* Optional subtle “bounce” on open */
+  /*.rich-text__content[aria-expanded="true"] {
+    animation: subtleBounce 0.6s ease;
+  }
+  @keyframes subtleBounce {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-4px); }
+  }*/
+  .rich-text-section .rte div+div {
+    margin-top: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Rich Text V3",
+  "settings": [
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:sections.general_section_settings.color_scheme_option_default_label"
+        },
+        {
+          "value": "primary",
+          "label": "t:sections.general_section_settings.color_scheme_option_primary_label"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sections.general_section_settings.color_scheme_option_secondary_label"
+        },
+        {
+          "value": "custom-1",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_1_label"
+        },
+        {
+          "value": "custom-2",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_2_label"
+        },
+        {
+          "value": "custom-3",
+          "label": "t:sections.general_section_settings.color_scheme_option_custom_3_label"
+        }
+      ],
+      "default": "default",
+      "label": "t:sections.general_section_settings.color_scheme_label",
+      "info": "t:sections.general_section_settings.color_scheme_tip"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_background_around_container",
+      "default": false,
+      "label": "t:sections.general_section_settings.enable_background_around_container_label"
+    },
+    {
+      "type": "select",
+      "id": "container_size",
+      "options": [
+        {
+          "value": "page-width",
+          "label": "t:sections.general_section_settings.container_size.page_width_option"
+        },
+        {
+          "value": "large",
+          "label": "t:sections.general_section_settings.container_size.large_width_option"
+        },
+        {
+          "value": "medium",
+          "label": "t:sections.general_section_settings.container_size.medium_width_option"
+        },
+        {
+          "value": "small",
+          "label": "t:sections.general_section_settings.container_size.small_width_option"
+        },
+        {
+          "value": "xsmall",
+          "label": "t:sections.general_section_settings.container_size.extra_small_width_option"
+        }
+      ],
+      "default": "page-width",
+      "label": "t:sections.general_section_settings.container_size.label"
+    },    
+    {
+      "type": "range",
+      "id": "section_spacing_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0,
+      "unit": "t:sections.general_section_settings.section_spacing_top.unit",
+      "label": "t:sections.general_section_settings.section_spacing_top.label"
+    },
+    {
+      "type": "range",
+      "id": "section_spacing_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0,
+      "unit": "t:sections.general_section_settings.section_spacing_bottom.unit",
+      "label": "t:sections.general_section_settings.section_spacing_bottom.label"
+    },
+    {
+      "type": "select",
+      "id": "content_align",
+      "label": "t:sections.general_section_settings.content_alignment_label",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.general_section_settings.alignment_option_left_label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.general_section_settings.alignment_option_center_label"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.general_section_settings.alignment_option_right_label"
+        }
+      ],
+      "default": "center"
+    }
+  ],
+  "blocks": [    
+    {
+      "type": "caption",
+      "name": "t:sections.rich_text.caption_block_name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "caption",
+          "default": "RICH TEXT",
+          "label": "t:sections.rich_text.caption_block_caption_label"
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "type": "heading",
+      "name": "t:sections.rich_text.heading_block_name",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "label": "t:sections.rich_text.heading_block_title_label",
+          "default": "Tell about your brand"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "label": "t:sections.general_section_settings.label_for_heading_size_setting",
+          "options": [
+            {
+              "value": "h0",
+              "label": "t:sections.general_section_settings.heading_size_0_option"
+            },
+            {
+              "value": "h1",
+              "label": "t:sections.general_section_settings.heading_size_1_option"
+            },
+            {
+              "value": "h2",
+              "label": "t:sections.general_section_settings.heading_size_2_option"
+            },
+            {
+              "value": "h3",
+              "label": "t:sections.general_section_settings.heading_size_3_option"
+            },
+            {
+              "value": "h4",
+              "label": "t:sections.general_section_settings.heading_size_4_option"
+            },
+            {
+              "value": "h5",
+              "label": "t:sections.general_section_settings.heading_size_5_option"
+            },
+            {
+              "value": "h6",
+              "label": "t:sections.general_section_settings.heading_size_6_option"
+            },
+            {
+              "value": "h7",
+              "label": "t:sections.general_section_settings.heading_size_7_option"
+            }
+          ],
+          "default": "h5"
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "type": "text",
+      "name": "t:sections.rich_text.text_block_name",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.rich_text.blocks.text.description.content"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "default": "<p>Share information about your brand with your customers. Describe a product, make announcements or welcome customers to your store.</p>",
+          "label": "Text"
+        },
+        {
+          "type": "select",
+          "id": "body_size",
+          "label": "t:sections.general_section_settings.label_for_body_size_setting",
+          "info": "t:sections.general_section_settings.info_for_body_size_setting",
+          "options": [
+            {
+              "value": "body0",
+              "label": "t:sections.general_section_settings.body_size_0_option"
+            },
+            {
+              "value": "body1",
+              "label": "t:sections.general_section_settings.body_size_1_option"
+            },
+            {
+              "value": "body2",
+              "label": "t:sections.general_section_settings.body_size_2_option"
+            },
+            {
+              "value": "body3",
+              "label": "t:sections.general_section_settings.body_size_3_option"
+            },
+            {
+              "value": "body4",
+              "label": "t:sections.general_section_settings.body_size_4_option"
+            },
+            {
+              "value": "body5",
+              "label": "t:sections.general_section_settings.body_size_5_option"
+            },
+            {
+              "value": "body6",
+              "label": "t:sections.general_section_settings.body_size_6_option"
+            }
+          ],
+          "default": "body3"
+        },
+        {
+          "type": "header",
+          "content": "Read-more options"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_readmore",
+          "label": "Enable “Read more”",
+          "default": false
+        },
+        {
+          "type": "range",
+          "id": "word_limit",
+          "label": "Visible words before “Read more”",
+          "min": 10,
+          "max": 200,
+          "step": 5,
+          "default": 50
+        },
+        {
+          "type": "text",
+          "id": "readmore_label",
+          "label": "Read-more button text",
+          "default": "Læs mere"
+        },
+        {
+          "type": "text",
+          "id": "readless_label",
+          "label": "Read-less button text",
+          "default": "Læs mindre"
+        }
+      ],
+      "limit": 1
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rich Text V3",
+      "blocks": [
+        {
+          "type": "caption"
+        },
+        {
+          "type": "heading"
+        },
+        {
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

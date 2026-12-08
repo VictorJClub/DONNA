@@ -1,0 +1,280 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96,
+        "show_heading": true
+      }
+    },
+    "hero_banner_with_blocks_kKXPMy": {
+      "type": "hero-banner-with-blocks",
+      "blocks": {
+        "block_QNWTLC": {
+          "type": "block",
+          "settings": {
+            "block_bg_color": "#ffffff",
+            "block_opacity": 0.9,
+            "background-text-color": "#000000",
+            "text-color": "#ffffff",
+            "sub_heading": "Ready To Wear",
+            "sub_text": "<h3>Skræddersyet jakkesæt</h3><h5>Oplevelse</h5><p>Opmåling, design & afhentning</p><h5>Service</h5><p>1:1 rådgivning af din lokale ekspert Levering</p><h5>Levering</h5><p>4-6 uger (Tilpasning 1-7 dage)</p><p> Til dig der ønsker dit helt eget udtryk i et jakkesæt, der er syet efter dine mål & præferencer</p>",
+            "sub_text-color": "#000000",
+            "button_text": "Book tid til færdiglavet produkter",
+            "button_link": "shopify://pages/book-tid",
+            "button_book": false,
+            "block_1_text": "",
+            "block_1_page": "book-tid-produktsider-cal",
+            "button_bg_color": "#000000",
+            "button_text-color": "#ffffff",
+            "see-more-link": "#",
+            "see-more-text": "Læs mere om færdiglavet produkter"
+          }
+        },
+        "block_QXeWRw": {
+          "type": "block",
+          "settings": {
+            "block_bg_color": "#414b63",
+            "block_opacity": 0.9,
+            "background-text-color": "",
+            "text-color": "#ffffff",
+            "sub_heading": "Made to Measure",
+            "sub_text": "<h3>Skræddersyet jakkesæt</h3><h5>Oplevelse</h5><p>Opmåling, design & afhentning</p><h5>Service</h5><p>1:1 rådgivning af din lokale ekspert Levering</p><h5>Levering</h5><p>4-6 uger (Tilpasning 1-7 dage)</p><p>Til dig der ønsker dit helt eget udtryk i et jakkesæt, der er syet efter dine mål & præferencer</p>",
+            "sub_text-color": "#ffffff",
+            "button_text": "Book tid til skræddersyet produkter",
+            "button_link": "",
+            "button_book": true,
+            "block_1_text": "",
+            "block_1_page": "book-tid-produktsider-cal",
+            "button_bg_color": "#14213e",
+            "button_text-color": "#ffffff",
+            "see-more-link": "#",
+            "see-more-text": "Læs mere om CUSTOM mulighederne"
+          }
+        }
+      },
+      "block_order": [
+        "block_QNWTLC",
+        "block_QXeWRw"
+      ],
+      "custom_css": [
+        ".hero-banner-with-blocks-main .banner-content h1 {font-weight: 500;}"
+      ],
+      "name": "Hero Banner With Blocks",
+      "settings": {
+        "background_media": "video",
+        "background_image": "shopify://shop_images/Untitled_Session72046_1_1.jpg",
+        "background_height": "600px",
+        "m_background_height": "300px",
+        "bg_opacity_color": "#000000",
+        "opacity": 0.2,
+        "rating_text": "",
+        "rating": "shopify://shop_images/rating-img.png",
+        "rating_width": 250,
+        "heading": "Besøg vores butikker",
+        "text": "<p>Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC</p>"
+      }
+    },
+    "in_store_tailoring_v2_rVprYn": {
+      "type": "In-store-tailoring-v2",
+      "blocks": {
+        "tailoring_9BjRhj": {
+          "type": "tailoring",
+          "settings": {
+            "thumb_image": "shopify://shop_images/alterYourFit-d-14.jpg",
+            "title": "Jacket",
+            "image_1": "shopify://shop_images/alterYourFit-d-02.avif",
+            "text_1": "Take in/let out side seams",
+            "days_1": "2 to 3 days",
+            "price_1": "220",
+            "horizontal_position_1": 63,
+            "vertical_position_1": 61,
+            "text_2": "Shorten/lengthen sleeves",
+            "days_2": "2 to 3 days",
+            "price_2": "260",
+            "horizontal_position_2": 44,
+            "vertical_position_2": 60,
+            "text_3": "Square back neck",
+            "days_3": "2 to 3 days",
+            "price_3": "140",
+            "horizontal_position_3": 50,
+            "vertical_position_3": 32,
+            "image_2": "shopify://shop_images/alterYourFit-d-03-02.avif",
+            "text_4": "",
+            "days_4": "",
+            "price_4": "",
+            "horizontal_position_4": 15,
+            "vertical_position_4": 15,
+            "text_5": "",
+            "days_5": "",
+            "price_5": "",
+            "horizontal_position_5": 15,
+            "vertical_position_5": 15,
+            "text_6": "",
+            "days_6": "",
+            "price_6": "",
+            "horizontal_position_6": 15,
+            "vertical_position_6": 15,
+            "image_3": "shopify://shop_images/alterYourFit-d-04.avif",
+            "text_7": "",
+            "days_7": "",
+            "price_7": "",
+            "horizontal_position_7": 15,
+            "vertical_position_7": 15,
+            "text_8": "",
+            "days_8": "",
+            "price_8": "",
+            "horizontal_position_8": 15,
+            "vertical_position_8": 15,
+            "text_9": "",
+            "days_9": "",
+            "price_9": "",
+            "horizontal_position_9": 15,
+            "vertical_position_9": 15
+          }
+        },
+        "tailoring_PUThA8": {
+          "type": "tailoring",
+          "settings": {
+            "thumb_image": "shopify://shop_images/alterYourFit-d-15.jpg",
+            "title": "Trousers",
+            "image_1": "shopify://shop_images/alterYourFit-d-05.avif",
+            "text_1": "Take in/let out waist",
+            "days_1": "30 minutes",
+            "price_1": "100",
+            "horizontal_position_1": 53,
+            "vertical_position_1": 36,
+            "text_2": "Shorten/lengthen trousers",
+            "days_2": "30 minutes",
+            "price_2": "100",
+            "horizontal_position_2": 49,
+            "vertical_position_2": 24,
+            "text_3": "Take in/let out seat",
+            "days_3": "30 minutes",
+            "price_3": "80",
+            "horizontal_position_3": 33,
+            "vertical_position_3": 36,
+            "image_2": "shopify://shop_images/alterYourFit-d-06.avif",
+            "text_4": "",
+            "days_4": "",
+            "price_4": "",
+            "horizontal_position_4": 15,
+            "vertical_position_4": 15,
+            "text_5": "",
+            "days_5": "",
+            "price_5": "",
+            "horizontal_position_5": 15,
+            "vertical_position_5": 15,
+            "text_6": "",
+            "days_6": "",
+            "price_6": "",
+            "horizontal_position_6": 15,
+            "vertical_position_6": 15,
+            "image_3": "shopify://shop_images/alterYourFit-d-07.avif",
+            "text_7": "",
+            "days_7": "",
+            "price_7": "",
+            "horizontal_position_7": 15,
+            "vertical_position_7": 15,
+            "text_8": "",
+            "days_8": "",
+            "price_8": "",
+            "horizontal_position_8": 15,
+            "vertical_position_8": 15,
+            "text_9": "",
+            "days_9": "",
+            "price_9": "",
+            "horizontal_position_9": 15,
+            "vertical_position_9": 15
+          }
+        },
+        "tailoring_4AVjNM": {
+          "type": "tailoring",
+          "settings": {
+            "thumb_image": "shopify://shop_images/alterYourFit-d-16.jpg",
+            "title": "Shirt",
+            "image_1": "shopify://shop_images/alterYourFit-d-08.avif",
+            "text_1": "Shorten sleeves",
+            "days_1": "2 to 3 days",
+            "price_1": "320",
+            "horizontal_position_1": 75,
+            "vertical_position_1": 79,
+            "text_2": "",
+            "days_2": "",
+            "price_2": "",
+            "horizontal_position_2": 5,
+            "vertical_position_2": 5,
+            "text_3": "Take in (body darts)",
+            "days_3": "30 minutes",
+            "price_3": "110",
+            "horizontal_position_3": 65,
+            "vertical_position_3": 58,
+            "image_2": "shopify://shop_images/alterYourFit-d-09.avif",
+            "text_4": "",
+            "days_4": "",
+            "price_4": "",
+            "horizontal_position_4": 15,
+            "vertical_position_4": 15,
+            "text_5": "",
+            "days_5": "",
+            "price_5": "",
+            "horizontal_position_5": 15,
+            "vertical_position_5": 15,
+            "text_6": "",
+            "days_6": "",
+            "price_6": "",
+            "horizontal_position_6": 15,
+            "vertical_position_6": 15,
+            "image_3": "shopify://shop_images/alterYourFit-d-10.avif",
+            "text_7": "",
+            "days_7": "",
+            "price_7": "",
+            "horizontal_position_7": 15,
+            "vertical_position_7": 15,
+            "text_8": "",
+            "days_8": "",
+            "price_8": "",
+            "horizontal_position_8": 15,
+            "vertical_position_8": 15,
+            "text_9": "",
+            "days_9": "",
+            "price_9": "",
+            "horizontal_position_9": 15,
+            "vertical_position_9": 15
+          }
+        }
+      },
+      "block_order": [
+        "tailoring_9BjRhj",
+        "tailoring_PUThA8",
+        "tailoring_4AVjNM"
+      ],
+      "name": "In Store Tailoring V2",
+      "settings": {
+        "screen_width": 1000,
+        "spot_width": 120,
+        "spot_font": 14,
+        "m_spot_width": 120,
+        "m_spot_font": 14
+      }
+    }
+  },
+  "order": [
+    "page",
+    "hero_banner_with_blocks_kKXPMy",
+    "in_store_tailoring_v2_rVprYn"
+  ]
+}

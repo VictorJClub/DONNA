@@ -1,0 +1,1089 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_banner_with_blocks_hJBhPD": {
+      "type": "hero-banner-with-blocks",
+      "blocks": {
+        "block_8d9Hef": {
+          "type": "block",
+          "settings": {
+            "block_bg_color": "#ffffff",
+            "block_opacity": 0.9,
+            "background-text-color": "#000000",
+            "text-color": "#ffffff",
+            "sub_heading": "Ready-To-Wear",
+            "sub_text": "<h3>Ready-To-Wear jakkesæt</h3><p>Oplev personlig service og et bredt udvalg af Ready-To-Wear jakkesæt. Få <strong>gratis tilpasning i november </strong>og tag dit sæt med hjem samme dag.<br/><br/>Ready-To-Wear jakkesæt starter fra 2498,-</p>",
+            "sub_text-color": "#000000",
+            "button_text": "Book gratis & uforpligtende besøg",
+            "button_link": "",
+            "button_book": true,
+            "block_1_text": "",
+            "block_1_page": "test",
+            "button_bg_color": "#000000",
+            "button_text-color": "#ffffff",
+            "see-more-link": "shopify://collections/suits",
+            "see-more-text": "Udforsk  jakkesæt"
+          }
+        },
+        "block_jm7hKJ": {
+          "type": "block",
+          "settings": {
+            "block_bg_color": "#414b63",
+            "block_opacity": 0.9,
+            "background-text-color": "",
+            "text-color": "#ffffff",
+            "sub_heading": "CUSTOM",
+            "sub_text": "<h3>CUSTOM jakkesæt</h3><p>Design dit eget unikke jakkesæt skræddersyet efter dine mål - produceret & leveret på 4-6 uger. <br/>Inkl. <strong>gratis skræddersyet skjorte</strong> i november.*<br/><br/>CUSTOM jakkesæt starter fra 6499,- </p>",
+            "sub_text-color": "#ffffff",
+            "button_text": "Book gratis design & opmåling",
+            "button_link": "",
+            "button_book": true,
+            "block_1_text": "",
+            "block_1_page": "book-tid-mtm",
+            "button_bg_color": "#ffffff",
+            "button_text-color": "#000000",
+            "see-more-link": "shopify://pages/skraeddersyet-jakkesaet",
+            "see-more-text": "Læs mere om CUSTOM mulighederne"
+          }
+        }
+      },
+      "block_order": [
+        "block_8d9Hef",
+        "block_jm7hKJ"
+      ],
+      "custom_css": [
+        ".hero-banner-with-blocks-main .banner-content h1 {font-weight: 500;}"
+      ],
+      "name": "Hero Banner With Blocks",
+      "settings": {
+        "background_media": "image",
+        "background_image": "shopify://shop_images/Aarhus_indenfor_0fe6ada1-caa2-48be-8b3f-a72bc75cbb2e.jpg",
+        "background_height": "600px",
+        "m_background_height": "300px",
+        "bg_opacity_color": "#000000",
+        "opacity": 0.3,
+        "rating_text": "",
+        "rating": "shopify://shop_images/rating-img.png",
+        "rating_width": 250,
+        "heading": "Besøg os i Aarhus",
+        "text": "<p><strong>Oplev et stilfuldt univers af jakkesæt og tilbehør</strong></p><p>Tidsbooking er gratis og uforpligtende </p>"
+      }
+    },
+    "spacer_wLChty": {
+      "type": "spacer",
+      "name": "t:sections.spacer.name",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "desktop_height": 40,
+        "mobile_height": 30,
+        "show_separator": false
+      }
+    },
+    "e618c399-20b2-44a9-a311-950fd0b109ee": {
+      "type": "image-banner",
+      "disabled": true,
+      "custom_css": [
+        ".btn--solid {color: var(--gsc-button-text-color-100); font-weight: 400;}",
+        ".btn {font-family: \"halyard-display\", sans-serif !important; font-weight: 400; font-style: normal;}"
+      ],
+      "settings": {
+        "color_scheme": "white",
+        "color_scheme_drawer": "primary",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "desktop_height": 880,
+        "mobile_height": 580,
+        "desktop_img": "shopify://shop_images/butik_aarhus_dark_lr-2_1.jpg",
+        "desktop_overlay_opacity": 12,
+        "mobile_overlay_opacity": 0,
+        "caption": "",
+        "title": "Butik i Aarhus",
+        "text": "<p>Besøg os på <strong>Guldsmedgade 42, 8000 Aarhus </strong>til Aarhus bedste service.</p>",
+        "heading_size": "h2",
+        "body_size": "body2",
+        "desktop_content_position": "align-items:flex-end;justify-content:flex-start;",
+        "desktop_content_align": "left",
+        "content_max_width": 608,
+        "content_spacing": 128,
+        "mobile_content_position": "align-items:flex-end;justify-content:center;",
+        "mobile_content_align": "center",
+        "desktop_content_background": "none",
+        "mobile_content_background": "none",
+        "btn_text": "Book tid",
+        "btn_url": "#online",
+        "btn_booking": false,
+        "block_1_title": "Book tid til besøg i København",
+        "block_1_text": "",
+        "block_1_page": "",
+        "btn_style": "solid",
+        "extra_btn_text": "Se jakkesæt udvalg",
+        "extra_btn_url": "#udvalg",
+        "extra_btn_booking": false,
+        "block_2_title": "Book tid til besøg i København",
+        "block_2_text": "",
+        "block_2_page": "",
+        "extra_btn_style": "outline"
+      }
+    },
+    "location_gallery_KQkPVq": {
+      "type": "location-gallery",
+      "blocks": {
+        "image_CtFHcw": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image_link": "#",
+            "image": "shopify://shop_images/Vincent-1116.jpg"
+          }
+        },
+        "image_XHHEbf": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image_link": "#",
+            "image": "shopify://shop_images/Kobenhavn_butik.webp"
+          }
+        },
+        "image_nHTmgj": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image_link": "#",
+            "image": "shopify://shop_images/DSC01721_02cac359-2dae-4c23-be97-b1af21bfd34e.jpg"
+          }
+        },
+        "image_CFBMcQ": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image_link": "#",
+            "image": "shopify://shop_images/billeder_nyt-432.jpg"
+          }
+        },
+        "image_gQMADb": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image_link": ""
+          }
+        },
+        "image_7bAafE": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image_link": "#",
+            "image": "shopify://shop_images/IMG_7783_1.webp"
+          }
+        },
+        "image_qRRrx4": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image_link": "#",
+            "image": "shopify://shop_images/Vincent-1114.jpg"
+          }
+        },
+        "image_rc79Gt": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image_link": "#",
+            "image": "shopify://shop_images/IMG_7779.webp"
+          }
+        },
+        "image_XyWz4g": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image_link": "#",
+            "image": "shopify://shop_images/billeder_nyt-435.jpg"
+          }
+        },
+        "image_giwxUy": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image_link": "#",
+            "image": "shopify://shop_images/DSC01710_1c5d9bb0-989f-4e62-af11-1f0879943a4a.jpg"
+          }
+        },
+        "image_kzfiCx": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image_link": "#",
+            "image": "shopify://shop_images/DSC01735_32415a5b-72fd-440c-9dcb-ba8e09381652.jpg"
+          }
+        },
+        "image_aiK9nr": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image_link": "#",
+            "image": "shopify://shop_images/IMG_7780_1.webp"
+          }
+        }
+      },
+      "block_order": [
+        "image_CtFHcw",
+        "image_XHHEbf",
+        "image_nHTmgj",
+        "image_CFBMcQ",
+        "image_gQMADb",
+        "image_7bAafE",
+        "image_qRRrx4",
+        "image_rc79Gt",
+        "image_XyWz4g",
+        "image_giwxUy",
+        "image_kzfiCx",
+        "image_aiK9nr"
+      ],
+      "disabled": true,
+      "name": "Location Gallery",
+      "settings": {
+        "heading": "Besøg os i Aarhus",
+        "link_text_1": "",
+        "link_1": "#kobenhavn",
+        "width_1": 190,
+        "width_1_m": 140,
+        "bg_color_1": "#14213d",
+        "text_color_1": "#ffffff",
+        "link_text_2": "",
+        "link_2": "#aarhus",
+        "width_2": 190,
+        "width_2_m": 140,
+        "bg_color_2": "#14213d",
+        "text_color_2": "#ffffff",
+        "link_text_3": "",
+        "link_3": "#odense",
+        "width_3": 190,
+        "width_3_m": 140,
+        "bg_color_3": "#14213d",
+        "text_color_3": "#ffffff",
+        "link_text_4": "",
+        "link_4": "#aalborg",
+        "width_4": 190,
+        "width_4_m": 140,
+        "bg_color_4": "#14213d",
+        "text_color_4": "#ffffff"
+      }
+    },
+    "our_location_hfFNmc": {
+      "type": "our-location",
+      "blocks": {
+        "image_NRXJ77": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/butik_aarhus_dark_1.jpg"
+          }
+        },
+        "image_zFwEVF": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Aarhus_indenfor.jpg"
+          }
+        },
+        "image_yrpRFQ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Vincent-1136.jpg"
+          }
+        },
+        "image_PHFAe8": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Vincent-1153_1.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_NRXJ77",
+        "image_zFwEVF",
+        "image_yrpRFQ",
+        "image_PHFAe8"
+      ],
+      "custom_css": [
+        "@media (max-width: 749px) {{padding-bottom: 20px !important; }}"
+      ],
+      "name": "Our Location",
+      "settings": {
+        "heading": "",
+        "sub_heading": "Aarhus",
+        "discription": "<p><strong>Telefon: </strong><a href=\"tel:30204662\" title=\"tel:30204662\"><strong>30 20 46 62</strong></a><a href=\"mailto:Aarhus@suitclub.dk\" title=\"mailto:Aarhus@suitclub.dk\"><strong><br/><br/></strong></a><strong>Adresse: <br/></strong><a href=\"https://maps.app.goo.gl/bee2ZayWuAAGcf6v7\" title=\"https://maps.app.goo.gl/bee2ZayWuAAGcf6v7\">Guldsmedgade 42, 8000 Aarhus</a></p>",
+        "text": "<p><strong>Åbningstider</strong></p><p>Mandag - Fredag: <strong>10:00 - 18:00<br/></strong>Lørdag: <strong>10:00 - 18:00<br/></strong>Søndag<strong>: 10:00 - 16:00 </strong>(lukket 7/12)<br/>Nytårsaftensdag:<strong> 10:00 - 15:00<br/><br/>Tidsbooking er gratis og uforpligtende</strong></p>",
+        "text-2": "",
+        "mob_button_position": "below",
+        "button_text_1": "Book tid til Ready-To-Wear",
+        "width_1": 245,
+        "width_1_m": 245,
+        "bg_1_color": "#14213d",
+        "text_1_color": "#ffffff",
+        "block_1_title": "Book tid til besøg i Aarhus",
+        "block_1_text": "",
+        "block_1_page": "test",
+        "button_text_2": "Book tid til CUSTOM",
+        "width_2": 245,
+        "width_2_m": 245,
+        "bg_2_color": "#14213d",
+        "text_2_color": "#ffffff",
+        "block_2_title": "Book tid til skræddersyede produkter",
+        "block_2_text": "",
+        "block_2_page": "book-tid-mtm"
+      }
+    },
+    "ss_testimonials_37_BDBEbr": {
+      "type": "ss-testimonials-37",
+      "blocks": {
+        "review_FY3req": {
+          "type": "review",
+          "settings": {
+            "review_mt": 0,
+            "review_mt_mobile": 0,
+            "stars_count": 5,
+            "stars_size": 18,
+            "stars_size_mobile": 18,
+            "review": "<p>Elsket af kunderne: 4,8/5 stjerner</p>",
+            "review_custom": false,
+            "review_font": "josefin_sans_n4",
+            "review_size": 14,
+            "review_size_mobile": 14,
+            "review_height": 130,
+            "stars_color": "#157c15",
+            "review_color": "#121212"
+          }
+        },
+        "heading_YnwdmK": {
+          "type": "heading",
+          "settings": {
+            "heading": "<h2>Det  siger Danmarks bedst klædte mænd...</h2>",
+            "heading_custom": true,
+            "heading_font": "josefin_sans_n4",
+            "heading_size": 40,
+            "heading_size_mobile": 32,
+            "heading_height": 130,
+            "heading_mt": 16,
+            "heading_mt_mobile": 16,
+            "heading_color": "#121212"
+          }
+        },
+        "card_QzNr4t": {
+          "type": "card",
+          "settings": {
+            "stars_count": 5,
+            "text": "<p>Super betjening. Man bliver taget hånd om med det samme. God lidt stemning og dejlig produkter samt nem og hurtig bestilling af rettelse til jakkesættet</p>",
+            "author": "Asger Edlund"
+          }
+        },
+        "card_pMwxBM": {
+          "type": "card",
+          "settings": {
+            "stars_count": 5,
+            "text": "<p>Ord kan ikke beskrive den geniale service jeg fik. Flink, rar, empatisk, forstående, osv. Mega fedt suit størrelse ramte i first try. Kun ros herfra.</p>",
+            "author": "Magnus Petersen"
+          }
+        },
+        "card_hLxXhz": {
+          "type": "card",
+          "settings": {
+            "stars_count": 5,
+            "text": "<p>God service. Rådgivning i topklasse. Helt sikkert et sted jeg kommer igen og skal købe jakkesæt.</p>",
+            "author": "Thomas Grøn"
+          }
+        },
+        "card_kmLncR": {
+          "type": "card",
+          "settings": {
+            "stars_count": 5,
+            "text": "<p>Besøgte Suitclub i Aarhus i dag i forbindelse med køb af jakkesæt. Jeg havde booket tid på forhånd og må bare sige at alt spillede. Jeg blev taget godt imod og betjent af Emil, skud ud til ham</p>",
+            "author": "Lasse Knudsen"
+          }
+        },
+        "card_wTW4rW": {
+          "type": "card",
+          "settings": {
+            "stars_count": 4,
+            "text": "<p>Utrolig behagelig oplevelse, god services og dygtigt salgsarbejde uden at være oversælgende. Kommer helt sikker igen</p>",
+            "author": "Michael Ohm"
+          }
+        },
+        "card_qbVBjR": {
+          "type": "card",
+          "settings": {
+            "stars_count": 5,
+            "text": "<p>Lækre jakkesæt! Fantastisk service, hvor man bliver mødt med ekspertise, tålmodighed og åbne arme. Kan klart anbefales!</p>",
+            "author": "Nicolai Jemon"
+          }
+        }
+      },
+      "block_order": [
+        "review_FY3req",
+        "heading_YnwdmK",
+        "card_QzNr4t",
+        "card_pMwxBM",
+        "card_hLxXhz",
+        "card_kmLncR",
+        "card_wTW4rW",
+        "card_qbVBjR"
+      ],
+      "name": "SS - Testimonials #37",
+      "settings": {
+        "content_align": "left",
+        "content_align_mobile": "left",
+        "scrolling_velocity": 100,
+        "scrolling_velocity_mobile": 100,
+        "reverse_direction": true,
+        "pause_hover": false,
+        "card_width": 370,
+        "card_width_mobile": 300,
+        "card_padding_horizontal": 20,
+        "card_padding_horizontal_mobile": 20,
+        "card_padding_vertical": 20,
+        "card_padding_vertical_mobile": 20,
+        "card_border_thickness": 1,
+        "card_content_align": "left",
+        "card_content_align_mobile": "left",
+        "stars_size": 16,
+        "stars_size_mobile": 16,
+        "text_custom": false,
+        "text_font": "josefin_sans_n4",
+        "text_size": 15,
+        "text_size_mobile": 15,
+        "text_height": 150,
+        "text_mt": 18,
+        "text_mt_mobile": 16,
+        "author_custom": true,
+        "author_font": "josefin_sans_n4",
+        "author_size": 14,
+        "author_size_mobile": 14,
+        "author_height": 130,
+        "author_mt": 10,
+        "author_mt_mobile": 10,
+        "card_border_color": "#e1e1e1",
+        "stars_color": "#157c15",
+        "text_color": "#121212",
+        "author_color": "#000000",
+        "background_color": "#ffffff",
+        "border_color": "#121212",
+        "margin_top": 28,
+        "margin_bottom": 28,
+        "margin_horizontal": 0,
+        "margin_horizontal_mobile": 0,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "padding_horizontal": 5,
+        "padding_horizontal_mobile": 1,
+        "full_width": true,
+        "content_width": 1200,
+        "border_thickness": 0,
+        "section_radius": 0,
+        "lazy": true
+      }
+    },
+    "collection_text_BjbJcR": {
+      "type": "collection-text",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "content_position": "left",
+        "collection": "suits",
+        "icon": "none",
+        "caption": "",
+        "title": "Oplev et bredt udvalg af jakkesæt",
+        "text": "<p>Hos SUIT CLUB tilbyder vi et bredt udvalg af særprægede jakkesæt til mænd – alt fra klassiske designs til elegante nålestriber og moderne tern.</p>",
+        "heading_size": "h5",
+        "body_size": "body3",
+        "link_text": "Udforsk alle jakkesæt",
+        "link_url": "shopify://collections/suits",
+        "img_ratio": "portrait-xl",
+        "product_card_align": "left",
+        "cards_to_show": 6,
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 4,
+        "mobile_space_between_cards": 4,
+        "enable_autoplay": false,
+        "autoplay_interval": 3,
+        "show_navigation_on_hover": false
+      }
+    },
+    "in_store_tailoring_v2_D8ancf": {
+      "type": "In-store-tailoring-v2",
+      "blocks": {
+        "tailoring_yWKac3": {
+          "type": "tailoring",
+          "settings": {
+            "thumb_image": "shopify://shop_images/Blazer_billede.jpg",
+            "title": "Blazer",
+            "image_1": "shopify://shop_images/Suitclub_240603_JS5377_449dbadd-c4d8-48d9-8754-ed50650fe64a.jpg",
+            "text_1": "Tag sidesømme ind og/ud",
+            "days_1": "",
+            "price_1": "349",
+            "horizontal_position_1": 35,
+            "vertical_position_1": 54,
+            "text_2": "Blazer længde",
+            "days_2": "",
+            "price_2": "499",
+            "horizontal_position_2": 58,
+            "vertical_position_2": 73,
+            "text_3": "Skulderbredde mindskes",
+            "days_3": "",
+            "price_3": "599",
+            "horizontal_position_3": 73,
+            "vertical_position_3": 31,
+            "image_2": "shopify://shop_images/Suitclub_240603_JS5294_cc0b7ffb-3708-488f-9edb-c915f3e78d6f.jpg",
+            "text_4": "Forkort/forlæng ærmer",
+            "days_4": "",
+            "price_4": "349",
+            "horizontal_position_4": 24,
+            "vertical_position_4": 47,
+            "text_5": "",
+            "days_5": "",
+            "price_5": "",
+            "horizontal_position_5": 46,
+            "vertical_position_5": 45,
+            "text_6": "",
+            "days_6": "",
+            "price_6": "",
+            "horizontal_position_6": 44,
+            "vertical_position_6": 51,
+            "image_3": "shopify://shop_images/Suitclub_240603_JS5297_f048f997-c640-4b10-9346-6a33e0bbd822.jpg",
+            "text_7": "Nakkefold",
+            "days_7": "",
+            "price_7": "249",
+            "horizontal_position_7": 49,
+            "vertical_position_7": 20,
+            "text_8": "",
+            "days_8": "",
+            "price_8": "",
+            "horizontal_position_8": 15,
+            "vertical_position_8": 15,
+            "text_9": "",
+            "days_9": "",
+            "price_9": "",
+            "horizontal_position_9": 67,
+            "vertical_position_9": 15
+          }
+        },
+        "tailoring_FtAwyM": {
+          "type": "tailoring",
+          "settings": {
+            "thumb_image": "shopify://shop_images/vest_billede_15e5a0f9-9a68-4f13-8c69-3e6bdd2a1ea9.jpg",
+            "title": "Vest",
+            "image_1": "shopify://shop_images/Suitclub_240603_JS5305_72b8b1d2-530b-47c6-b006-094f51227815.jpg",
+            "text_1": "Tag sidesømme ind/ud",
+            "days_1": "",
+            "price_1": "299",
+            "horizontal_position_1": 64,
+            "vertical_position_1": 50,
+            "text_2": "",
+            "days_2": "",
+            "price_2": "",
+            "horizontal_position_2": 42,
+            "vertical_position_2": 58,
+            "text_3": "Shorten/lengthen trousers",
+            "days_3": "30 minutes",
+            "price_3": "100",
+            "horizontal_position_3": 57,
+            "vertical_position_3": 83,
+            "image_2": "shopify://shop_images/Suitclub_240603_JS5264_e4f4c0ff-2711-417d-816a-c74a1437fad9.jpg",
+            "text_4": "",
+            "days_4": "",
+            "price_4": "",
+            "horizontal_position_4": 15,
+            "vertical_position_4": 15,
+            "text_5": "",
+            "days_5": "",
+            "price_5": "",
+            "horizontal_position_5": 15,
+            "vertical_position_5": 15,
+            "text_6": "",
+            "days_6": "",
+            "price_6": "",
+            "horizontal_position_6": 15,
+            "vertical_position_6": 15,
+            "image_3": "shopify://shop_images/Suitclub_240603_JS5253_3766cdff-0c33-4919-8936-43a5ade71345.jpg",
+            "text_7": "",
+            "days_7": "",
+            "price_7": "",
+            "horizontal_position_7": 18,
+            "vertical_position_7": 36,
+            "text_8": "",
+            "days_8": "",
+            "price_8": "",
+            "horizontal_position_8": 15,
+            "vertical_position_8": 15,
+            "text_9": "",
+            "days_9": "",
+            "price_9": "",
+            "horizontal_position_9": 15,
+            "vertical_position_9": 15
+          }
+        },
+        "tailoring_yCAwz7": {
+          "type": "tailoring",
+          "settings": {
+            "thumb_image": "shopify://shop_images/Habitbukser.jpg",
+            "title": "Habitbukser",
+            "image_1": "shopify://shop_images/Suitclub_240603_JS5326_8f70909a-669c-4d8c-a6f4-6e9f5174f71c.jpg",
+            "text_1": "indtag/udtag talje",
+            "days_1": "",
+            "price_1": "299",
+            "horizontal_position_1": 21,
+            "vertical_position_1": 5,
+            "text_2": "Sidesøm 1/1",
+            "days_2": "",
+            "price_2": "399",
+            "horizontal_position_2": 69,
+            "vertical_position_2": 75,
+            "text_3": "",
+            "days_3": "",
+            "price_3": "",
+            "horizontal_position_3": 15,
+            "vertical_position_3": 15,
+            "image_2": "shopify://shop_images/Suitclub_240603_JS5342_461a7e0a-d21a-41f7-99b6-dfb3f0bef1cc.jpg",
+            "text_4": "Side 1/2",
+            "days_4": "",
+            "price_4": "299",
+            "horizontal_position_4": 21,
+            "vertical_position_4": 61,
+            "text_5": "",
+            "days_5": "",
+            "price_5": "",
+            "horizontal_position_5": 15,
+            "vertical_position_5": 15,
+            "text_6": "",
+            "days_6": "",
+            "price_6": "",
+            "horizontal_position_6": 15,
+            "vertical_position_6": 15,
+            "image_3": "shopify://shop_images/Suitclub_240603_JS5349_2ed778a2-72d7-453b-83d1-efa142a2265c.jpg",
+            "text_7": "Bukselængde",
+            "days_7": "",
+            "price_7": "179",
+            "horizontal_position_7": 65,
+            "vertical_position_7": 77,
+            "text_8": "",
+            "days_8": "",
+            "price_8": "",
+            "horizontal_position_8": 15,
+            "vertical_position_8": 15,
+            "text_9": "",
+            "days_9": "",
+            "price_9": "",
+            "horizontal_position_9": 15,
+            "vertical_position_9": 15
+          }
+        },
+        "tailoring_6AkbfY": {
+          "type": "tailoring",
+          "settings": {
+            "thumb_image": "shopify://shop_images/Skjorte.jpg",
+            "title": "Skjorte",
+            "image_1": "shopify://shop_images/EXCLUSIVE_twill_i_hvid.jpg",
+            "text_1": "Ærmevidde",
+            "days_1": "",
+            "price_1": "299",
+            "horizontal_position_1": 27,
+            "vertical_position_1": 52,
+            "text_2": "Skjortelængde",
+            "days_2": "",
+            "price_2": "299",
+            "horizontal_position_2": 56,
+            "vertical_position_2": 64,
+            "text_3": "",
+            "days_3": "",
+            "price_3": "",
+            "horizontal_position_3": 15,
+            "vertical_position_3": 15,
+            "image_2": "shopify://shop_images/EXCLUSIVE_twill_i_hvid2.jpg",
+            "text_4": "Forkort ærmer",
+            "days_4": "",
+            "price_4": "349",
+            "horizontal_position_4": 39,
+            "vertical_position_4": 52,
+            "text_5": "",
+            "days_5": "",
+            "price_5": "",
+            "horizontal_position_5": 15,
+            "vertical_position_5": 15,
+            "text_6": "",
+            "days_6": "",
+            "price_6": "",
+            "horizontal_position_6": 15,
+            "vertical_position_6": 15,
+            "image_3": "shopify://shop_images/EXCLUSIVE_twill_i_hvid1.jpg",
+            "text_7": "Læg ind",
+            "days_7": "",
+            "price_7": "299",
+            "horizontal_position_7": 53,
+            "vertical_position_7": 54,
+            "text_8": "",
+            "days_8": "",
+            "price_8": "",
+            "horizontal_position_8": 15,
+            "vertical_position_8": 15,
+            "text_9": "",
+            "days_9": "",
+            "price_9": "",
+            "horizontal_position_9": 15,
+            "vertical_position_9": 15
+          }
+        }
+      },
+      "block_order": [
+        "tailoring_yWKac3",
+        "tailoring_FtAwyM",
+        "tailoring_yCAwz7",
+        "tailoring_6AkbfY"
+      ],
+      "custom_css": [
+        "p {text-align: center;}",
+        "h1 + p {padding-top: 15px;}"
+      ],
+      "name": "In Store Tailoring V2",
+      "settings": {
+        "screen_width": 1000,
+        "spot_width": 120,
+        "spot_font": 14,
+        "m_spot_width": 120,
+        "m_spot_font": 10
+      }
+    },
+    "rich_text_r6gcQe": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_dar3Ek": {
+          "type": "heading",
+          "settings": {
+            "title": "Prøv vores jakkesæt på egen krop",
+            "heading_size": "h2"
+          }
+        },
+        "text_wyAjQB": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Om du søger et <a href=\"https://suitclub.dk/collections/suits\" title=\"https://suitclub.dk/collections/suits\">jakkesæt</a> til en særlig begivenhed, eller blot til hverdagsbrug, så har SUIT CLUB et af Danmarks bredeste udvalg af jakkesæt. I vores butik i Aarhus kan du opleve vores mange særprægede jakkesæt og komplementerende produkter, finde inspiration og prøve dem på egen krop. </p><p>Vores venlige og kompetente personale står klar til at hjælpe med at finde det rigtige jakkesæt og vejlede dig til den bedste størrelse og pasform. Vi forstår vigtigheden af at stå skarpt og vil sørge for, at du kan føle dig tryg og selvsikker.</p>",
+            "text_2": "<p>Du har mulighed for at booke en tid til et besøg i vores butikker, når det passer dig bedst. Vi har et nemt bookingsystem, så du kan besøge os uforstyrret, uden at skulle bekymre dig om køer eller lange ventetider.</p><p>Når du besøger vores butikker, kan du nyde godt af at vi sørger for lidt koldt til ganen til dig og resten af dit selskab, så i kan nyde besøget i afslappede og trygge rammer.</p><p>Book en tid allerede i dag og besøg SUIT CLUB i Aarhus. Vi glæder os til at byde dig velkommen.</p>",
+            "text_3": "",
+            "body_size": "body3"
+          }
+        }
+      },
+      "block_order": [
+        "heading_dar3Ek",
+        "text_wyAjQB"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "large",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "content_align": "left"
+      }
+    },
+    "video_banner_JJq8Qb": {
+      "type": "video-banner",
+      "settings": {
+        "color_scheme": "white",
+        "enable_background_around_container": false,
+        "container_size": "page-width",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "desktop_height": 740,
+        "mobile_height": 600,
+        "youtube_or_vimeo_video": "https://youtu.be/tjiIv7lcW9o?si=VbkXgvgmPberaAGw",
+        "video_alt_text": "SUIT CLUB book tid video - Youtube",
+        "enable_autoplay": false,
+        "enable_controls": true,
+        "enable_looping": false,
+        "mute_video": false,
+        "cover_image": "shopify://shop_images/DSC08847.jpg",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "subheading": "",
+        "heading": "Book tid til dit næste jakkesæt",
+        "text": "<p>Når du booker en tid i en af vores butikker, vil du blive mødt af en af vores style specialister, som byder dig på noget koldt eller varmt at drikke og guider dig til det helt rette sæt for dig.</p>",
+        "heading_size": "h2",
+        "body_size": "body3",
+        "desktop_content_position": "center",
+        "desktop_content_align": "center",
+        "content_width": 576,
+        "content_spacing": 80,
+        "mobile_content_position": "center",
+        "mobile_content_align": "center"
+      }
+    },
+    "faq_RmYx8T": {
+      "type": "faq",
+      "blocks": {
+        "question_bccXjW": {
+          "type": "question",
+          "settings": {
+            "title": "Hvad er adressen?",
+            "icon": "none",
+            "text": "<p><strong>Aarhus:<br/></strong>Guldsmedgade 42, 8000 Aarhus<br/><a href=\"https://www.google.com/maps/place/SUIT+CLUB+Aarhus/@56.1602091,10.2054467,17z/data=!3m1!4b1!4m6!3m5!1s0x464c4156836316b5:0xa5f02dfdd4fbfe!8m2!3d56.1602091!4d10.2080216!16s%2Fg%2F11p9ph4zk7?entry=ttu&g_ep=EgoyMDI1MDMxMi4wIKXMDSoASAFQAw%3D%3D\" title=\"https://www.google.com/maps/place/SUIT+CLUB+Aarhus/@56.1602091,10.2054467,17z/data=!3m1!4b1!4m6!3m5!1s0x464c4156836316b5:0xa5f02dfdd4fbfe!8m2!3d56.1602091!4d10.2080216!16s%2Fg%2F11p9ph4zk7?entry=ttu&g_ep=EgoyMDI1MDMxMi4wIKXMDSoASAFQAw%3D%3D\">Find vej her</a></p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_NU8Ma7": {
+          "type": "question",
+          "settings": {
+            "title": "Hvad er åbningstiderne?",
+            "icon": "none",
+            "text": "<p><strong>Åbningstider Aarhus</strong></p><ul><li>Man-Fre: <strong>10:00-18:00</strong></li><li>Lørdage: <strong>10:00-17.00</strong></li></ul>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_ceanEP": {
+          "type": "question",
+          "settings": {
+            "title": "Må jeg medbringe venner/familie?",
+            "icon": "none",
+            "text": "<p>Du er meget velkommen til at tage din familie eller nogle venner med når du skal besøge os. Vi sørger for god plads og lidt til ganen til jer alle sammen. </p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_wYwR7j": {
+          "type": "question",
+          "settings": {
+            "title": "Er der mulighed for parkering?",
+            "icon": "none",
+            "text": "<p><strong>Aarhus:</strong><br/>Det er muligt at parkere i Guldsmedgade med EazyPark-appen.<br/>Der er mulighed for parkering ved Parkering Latinergården – APCOA samt ved Magasins parkeringshus.</p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_9VyMbd": {
+          "type": "question",
+          "settings": {
+            "title": "Skal jeg selv tage en skjorte med?",
+            "icon": "none",
+            "text": "<p>Du er selvfølgelig meget velkommen til at tage din egen skjorte med til at prøve jakkesæt, men vi har også prøveskjorter i flere forskellige størrelser du kan låne. Det er naturligvis ikke nødvendigt at have skjorte på, men som regel giver det, det mest retvisende indtryk af hvordan jakkesættet kommer til at se ud på dig.  </p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_9WYY4V": {
+          "type": "question",
+          "settings": {
+            "title": "Kan jeg få mit nye jakkesæt med hjem med det samme?",
+            "icon": "none",
+            "text": "<p>Ja! Givet at du er glad og tilfreds med dit nye jakkesæt kan du få det med dig hjem, med det samme. Det samme gælder naturligvis også alle vores andre produkter som f.eks. sko, skjorter og meget mere. </p>",
+            "page": "",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "question_bccXjW",
+        "question_NU8Ma7",
+        "question_ceanEP",
+        "question_wYwR7j",
+        "question_9VyMbd",
+        "question_9WYY4V"
+      ],
+      "custom_css": [
+        ".faq__category {font-weight: 500; background-color: white; border-radius: var(--gsc-faq-category-border-radius, 0); align-items: center; column-gap: 1.2rem; padding: 1.6rem 2rem; display: flex;}",
+        ".faq__accordeon-plus-btn {font-weight: 300; column-gap: 1.2rem; padding: 1.6rem 1.6rem 1.6rem 2rem;}"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "section_spacing_top": 78,
+        "section_spacing_bottom": 96,
+        "section_layout": "right-tabs",
+        "title": "Ofte stillede spørgsmål",
+        "text": "",
+        "heading_size": "h5",
+        "body_size": "body3",
+        "btn_text": "Book tid",
+        "btn_url": "#section3",
+        "btn_style": "solid"
+      }
+    },
+    "bf3a2c70-6a79-4993-88f8-59bab3857556": {
+      "type": "custom-liquid",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "custom_liquid": "<div id=\"online\"></div>"
+      }
+    },
+    "895b9696-db52-45cf-aca6-64e1f813abae": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "custom-3",
+        "container_size": "page-width",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "custom_liquid": "<!-- Calendly inline widget begin -->\n<div class=\"calendly-inline-widget\" data-url=\"https://calendly.com/d/cpyd-64h-7mt?hide_gdpr_banner=1&primary_color=14213d\" style=\"min-width:320px;height:700px;\"></div>\n<script type=\"text/javascript\" src=\"https://assets.calendly.com/assets/external/widget.js\" async></script>\n<!-- Calendly inline widget end -->"
+      }
+    },
+    "e04ba5ee-0e0a-42a8-ade1-6d278c4a8735": {
+      "type": "video-banner",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "white",
+        "enable_background_around_container": false,
+        "container_size": "page-width",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "desktop_height": 740,
+        "mobile_height": 600,
+        "youtube_or_vimeo_video": "https://youtu.be/Dh_aVqVR7lQ",
+        "video_alt_text": "Founders",
+        "enable_autoplay": false,
+        "enable_controls": true,
+        "enable_looping": false,
+        "mute_video": false,
+        "cover_image": "shopify://shop_images/Skaermbillede_2023-09-25_kl._13.49.20.png",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "subheading": "",
+        "heading": "Founders Interview",
+        "text": "<p>Hør om historien bag SUIT CLUB</p>",
+        "heading_size": "h2",
+        "body_size": "body3",
+        "desktop_content_position": "center",
+        "desktop_content_align": "center",
+        "content_width": 528,
+        "content_spacing": 116,
+        "mobile_content_position": "center",
+        "mobile_content_align": "center"
+      }
+    },
+    "custom_liquid_HKFmyR": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "custom_liquid": "<div id=\"udvalg\"></div>"
+      }
+    },
+    "featured_collection_nhtgnw": {
+      "type": "featured-collection",
+      "disabled": true,
+      "custom_css": [
+        ".product-card__title {font-family: \"halyard-display\", sans-serif !important; font-weight: 400; font-size: 14px;}",
+        ".product-card-badge {border-radius: var(--gsc-product-card-badge-border-radius, 0); font-weight: 300; padding: 0.4rem 0.8rem;}",
+        ".product-card__price-item {color: var(--gsc-text-color-100); font-weight: 400; font-size: 12px; line-height: var(--gsc-product-card-price-line-height);}",
+        ".progress-bar--with-background {display: none;}"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 31,
+        "section_layout": "carousel-overflow",
+        "title": "Et udvalg af vores sortiment",
+        "heading_size": "h5",
+        "alignment": "center",
+        "collection": "suits",
+        "featured_products": [],
+        "img_ratio": "default",
+        "product_card_align": "left",
+        "cards_to_show": 16,
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 4,
+        "mobile_space_between_cards": 4,
+        "enable_carousel_on_mobile": false,
+        "enable_autoplay": false,
+        "autoplay_interval": 3,
+        "show_navigation_on_hover": false
+      }
+    },
+    "939e02a3-960c-4d1a-b91e-fc330148e9c9": {
+      "type": "custom-html",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "custom_html": "<div id=\"section1\"></div>"
+      }
+    },
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96,
+        "show_heading": true
+      }
+    },
+    "rich_text_6i4GYK": {
+      "type": "rich-text",
+      "blocks": {
+        "text_nUd6cN": {
+          "type": "text",
+          "settings": {
+            "text": "<h1><strong>Skræddersyede jakkesæt i Aarhus</strong></h1><p>Oplev de perfekte pasformer, tidløse designs og unikke detaljer med vores <a href=\"https://suitclub.dk/pages/skraeddersyet-jakkesaet\"><span style=\"text-decoration:underline\">skræddersyede jakkesæt</span></a> i Aarhus. Brug vores størrelsesguide, og nyd godt af gratis dag-til-dag levering samt 100 dages risikofri retur eller ombytning. Bestil online, eller book en tid hos SUIT CLUB for den ultimative oplevelse.</p><p>Hos SUIT CLUB i Aarhus får du mere end bare et jakkesæt - du får en skræddersyet oplevelse med fokus på håndværk, kvalitet og din personlige stil. Vælg et jakkesæt, der sidder perfekt og fremhæver din professionalisme. </p>",
+            "text_2": "",
+            "text_3": "",
+            "body_size": "body3"
+          }
+        }
+      },
+      "block_order": [
+        "text_nUd6cN"
+      ],
+      "custom_css": [
+        "h1 {font-weight: 300;}"
+      ],
+      "name": "t:sections.rich_text.name",
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "large",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 20,
+        "content_align": "left"
+      }
+    }
+  },
+  "order": [
+    "hero_banner_with_blocks_hJBhPD",
+    "spacer_wLChty",
+    "e618c399-20b2-44a9-a311-950fd0b109ee",
+    "location_gallery_KQkPVq",
+    "our_location_hfFNmc",
+    "ss_testimonials_37_BDBEbr",
+    "collection_text_BjbJcR",
+    "in_store_tailoring_v2_D8ancf",
+    "rich_text_r6gcQe",
+    "video_banner_JJq8Qb",
+    "faq_RmYx8T",
+    "bf3a2c70-6a79-4993-88f8-59bab3857556",
+    "895b9696-db52-45cf-aca6-64e1f813abae",
+    "e04ba5ee-0e0a-42a8-ade1-6d278c4a8735",
+    "custom_liquid_HKFmyR",
+    "featured_collection_nhtgnw",
+    "939e02a3-960c-4d1a-b91e-fc330148e9c9",
+    "page",
+    "rich_text_6i4GYK"
+  ]
+}

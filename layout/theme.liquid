@@ -1,0 +1,415 @@
+<!doctype html>
+  <style>
+@media screen and (max-width: 768px) {
+  .section-sections--25907022463311__collage_34WffV,
+  [class*="collage_34WffV"],
+  #shopify-section-sections--25907022463311__collage_34WffV {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    height: 0 !important;
+  }
+}
+</style>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <script type="application/javascript" src="https://storage.googleapis.com/gowish-button-prod/js/gowish-iframe.js" data-region="denmark" id="gowish-iframescript" defer></script><link rel="stylesheet" href="https://storage.googleapis.com/gowish-button-prod/css/gowish-iframe.css">
+    <meta name="google-site-verification" content="DWPYp9iB6SRKUAwMgnfCE_r9Z7mZ-R8noPoI94TrIxA" />
+
+    {% comment %} Keep 'cookiepilot' just below <head> {% endcomment %}
+    {%- render 'cookiepilot' -%}
+    {% comment %} Keep 'cookiepilot' just below <head> {% endcomment %}
+
+       <!-- Adobe font -->
+    <link rel="stylesheet" data-href="https://use.typekit.net/hxb5ryy.css">
+    <link rel="stylesheet" href="https://use.typekit.net/ipr7hqy.css">
+    <!-- End Adobe font -->
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PB3FD5ZS');</script>
+<!-- End Google Tag Manager -->
+
+
+    {% comment %}
+    {% unless content_for_header contains "Shopify.designMode" %}
+      <script type="text/javascript" charset="UTF-8" src="https://app.cookiepilot.dk/js/cookieconsent.min.js"></script>
+    {% endunless %}
+     {% endcomment %}
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+    {% comment %}
+    {% include 'kiwiSizing' %}
+     {% endcomment %}
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.default_color_scheme }}">
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+    {% render 'meta-tags' %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+
+    <!-- Swiper JS -->
+    <title>
+      {{ page_title }}
+      {%- if current_tags %}
+        &ndash; tagged "{{ current_tags | join: ', ' }}"
+      {%- endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %}
+        &ndash; {{ shop.name -}}
+      {%- endunless -%}
+    </title>
+    
+ 
+    {% unless template contains 'cart' %}
+    {{ 'prefetch.js' | asset_url | script_tag }}
+    {% endunless %}
+{% comment %}
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LV25C01RBY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-LV25C01RBY');
+</script> 
+    
+<!-- Mouseflow start -->
+    <script type="text/javascript">
+  window._mfq = window._mfq || [];
+  (function() {
+    var mf = document.createElement("script");
+    mf.type = "text/javascript"; mf.defer = true;
+    mf.src = "//cdn.mouseflow.com/projects/1974eefb-b52a-4033-aae2-3ea43bf38c0e.js";
+    document.getElementsByTagName("head")[0].appendChild(mf);
+  })();
+</script>
+    <!-- Mouseflow end -->
+
+      <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-P2HLQHH');</script>
+  <!-- End Google Tag Manager -->
+    <!-- Klaviyo start -->
+    <script
+      async
+      type="text/javascript"
+      src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=YknAy4"
+    ></script>
+    <script src="https://a.klaviyo.com/media/js/onsite/onsite.js"></script>
+    <script>
+        var klaviyo = klaviyo || [];
+        klaviyo.init({
+          account: "YknAy4",
+          list: 'UXYQt7',
+          platform: "shopify"
+        });
+        klaviyo.enable("backinstock",{
+        trigger: {
+          product_page_text: "Udsolgt - Bliv opdateret på lagerstatus",
+          product_page_class: "product-form__btn btn btn--lg btn--solid",
+          product_page_text_align: "center",
+          product_page_margin: "0px",
+          product_page_width: "100%",
+          replace_anchor: true
+        },
+        modal: {
+         headline: "{product_name}",
+         body_content: "Varen er desværre udsolgt - Få besked når den er tilbage! Tilmeld dig med din email heurnder",
+         email_field_label: "Email",
+         button_label: "Informér mig",
+         subscription_success_label: "Du er nu tilmeldt. Vi sender en mail når den er på lager igen.",
+         footer_content: '*Ved at tilmelde dig vores nyhedsbrev accepterer du vores persondatapolitik, og du giver samtykke til at vi må sende dig markedsføring via e-mail. Du kan altid trække dit samtykke tilbage.',
+         additional_styles: "@import url('https://use.typekit.net/hxb5ryy.css');",
+         drop_background_color: "#000c",
+         background_color: "#fff",
+         text_color: "#222",
+         button_text_color: "#fff",
+         button_background_color: "#494949",
+         close_button_color: "#ccc",
+         error_background_color: "#fcd6d7",
+         error_text_color: "#C72E2F",
+         success_background_color: "#d3efcd",
+         success_text_color: "#1B9500",
+          newsletter_subscribe_label: "Tilmeld dig SUIT CLUB´s nyhedsbrev",
+           subscribe_checked: true
+        }
+      });
+    </script>
+
+      <script>
+var _learnq = _learnq || []; 
+var page = window.location.href;
+_learnq.push(['track', 'Viewed Page',
+{url: 'https://suitclub.dk/pages/book-tid'}
+]);
+</script>
+
+    <!-- Klaviyo end -->
+
+    <!-- TrustBox script start -->
+    <script type="text/javascript" src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
+    <!-- End TrustBox script end -->
+    
+    {% endcomment %}
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    {% comment %}
+
+    <!-- Start of Sleeknote signup and lead generation tool - www.sleeknote.com -->
+<script id="sleeknoteScript" type="text/javascript">
+	(function () {
+		var sleeknoteScriptTag = document.createElement("script");
+		sleeknoteScriptTag.type = "text/javascript";
+		sleeknoteScriptTag.charset = "utf-8";
+		sleeknoteScriptTag.src = ("//sleeknotecustomerscripts.sleeknote.com/83943.js");
+		var s = document.getElementById("sleeknoteScript");
+		s.parentNode.insertBefore(sleeknoteScriptTag, s);
+	})();
+</script>
+<!-- End of Sleeknote signup and lead generation tool - www.sleeknote.com -->
+{% endcomment %}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    {% if handle contains 'seq=uniform' %}
+<meta name="robots" content="noindex, follow">
+{% endif %}
+
+    {% render 'css-variables' %}
+    {{ 'index.js' | asset_url | preload_tag: as: 'script' }}
+    {{ 'index.css' | asset_url | stylesheet_tag: preload: true }}
+    {{ 'custom.css' | asset_url | stylesheet_tag: preload: true }}
+    {% render 'fonts' %}
+    
+
+    {{ content_for_header }}
+  </head>
+  <body data-template="{{ template }}" class="color-{{ settings.default_color_scheme }} theme-with-{{ settings.edge_rounding_degree }}-rounded-style {% if settings.edge_rounding_degree != 'none' %} theme-with-rounded-style{% endif %}">
+{%- if product -%}
+  <span id="cm-preorder-target" 
+        data-preorder-product="{{ product.metafields.custom.preorder_variant_titel }}" 
+        data-preorder-value="{{ product.metafields.custom.preorder_variant }}" 
+        style="display:none !important;"></span>
+{%- endif -%}
+    {% comment %}      
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P2HLQHH"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    {% endcomment %}
+    
+    <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHdpZHRoPSI5OTk5OXB4IiBoZWlnaHQ9Ijk5OTk5cHgiIHZpZXdCb3g9IjAgMCA5OTk5OSA5OTk5OSIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIj48ZyBzdHJva2U9Im5vbmUiIGZpbGw9Im5vbmUiIGZpbGwtb3BhY2l0eT0iMCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9Ijk5OTk5IiBoZWlnaHQ9Ijk5OTk5Ij48L3JlY3Q+IDwvZz4gPC9zdmc+" style="pointer-events: none; position: absolute; top: 0; left: 0; width: 96vw; height: 96vh; max-width: 99vw; max-height: 99vh;" alt="Loading">
+
+    {% comment %} Countdown Timer {% endcomment %}
+      {% if settings.show_timer %}
+        {% if settings.show_on_homepage %}
+          {% if template.name == 'index' %}
+            {% render 'countdown-timer' %}
+          {% endif %}
+        {% else %}
+          {% render 'countdown-timer' %}
+        {% endif %}
+      {% endif %}
+    {% comment %} End of Countdown Timer {% endcomment %}
+    
+    {% if template.name == 'password' %}
+      {% sections 'password-header-group' %}
+    {% else %}
+      {% sections 'main-header-group' %}
+      {% sections 'main-aside-group' %}
+    {% endif %}
+
+    <main>
+      {{ content_for_layout }}
+    </main>
+
+    {%- if template.name == 'password' -%}
+      {% sections 'password-footer-group' %}
+    {%- else -%}
+      {% sections 'main-footer-group' %}
+    {%- endif -%}
+
+    {%- if settings.show_back_to_top_button -%}
+      {% render 'back-to-top-button' %}
+    {%- endif -%}
+
+    <div class="body-overlay" id="BodyOverlay"></div>
+    {% if template.name == 'product' %}
+      {% render 'fit-popup' %}
+    {% endif %}
+
+    {%- render 'dialog-components' -%}
+
+    {%- render 'inject-routes' -%}
+
+{% comment %}
+    {% render 'save-global-data-in-global-scope' %}
+     {% endcomment %}
+
+    <div id="Portal"></div>
+
+    <script>
+      
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js')
+
+      if (Shopify.designMode) {
+        document.documentElement.className = `${document.documentElement.className} is-editor-mode`
+      }
+
+      window.lazySizesConfig = {
+        loadMode: 1,
+      }
+    </script>
+
+    <script src="{{ 'index.js' | asset_url }}" defer="defer"></script>
+    {% comment %}
+    {{ 'footer.js' | asset_url | script_tag | replace: 'src', 'defer src' }}
+    
+      
+    
+  <script src="https://app.kiwisizing.com/web/js/dist/kiwiSizing/plugin/SizingPlugin.prod.js?v=308&shop=suiteclub-dk.myshopify.com"></script>
+
+    <script src="https://partnertrackshopify.dk/js/register.js" async></script>
+
+{% if product %}
+<script type="text/javascript">
+var _learnq = _learnq || [];
+  var classname = document.getElementsByClassName("atc product-form__btn btn btn--lg btn--solid");
+var addToCart = function() {
+_learnq.push(['track', 'Added to Cart', item]);
+}; for (var i = 0; i < classname.length; i++) {
+classname[i].addEventListener('click', addToCart, false);
+}
+</script>
+{% endif %}
+ {% endcomment %}
+    {% if page.handle == "book-tid-black-week" %}
+<style>
+.header-group {
+    display: none !important;
+}
+.footer-group {
+    display: none !important;
+}
+</style>
+{% endif %}
+
+<script>
+(function() {
+  function checkPreorder() {
+    const targetEl = document.getElementById('cm-preorder-target');
+    if (!targetEl) return;
+    
+    const rawPreorderValue = targetEl.getAttribute('data-preorder-value');
+    const preorderProductName = targetEl.getAttribute('data-preorder-product');
+    
+    if (!rawPreorderValue) return;
+
+    const preorderList = rawPreorderValue.split(',').map(item => item.trim().toLowerCase());
+    const matchName = preorderProductName ? preorderProductName.trim().toLowerCase() : null;
+
+    // --- 1. BUNDLE ITEMS (I DRAWERN) ---
+    const bundleItems = document.querySelectorAll('.bundle-item');
+
+    bundleItems.forEach(item => {
+      const titleEl = item.querySelector('h3');
+      const activeRadio = item.querySelector('input[type="radio"]:checked');
+      
+      if (titleEl && activeRadio) {
+        const currentTitleText = titleEl.innerText.toLowerCase();
+        const selectedSize = activeRadio.value.trim().toLowerCase();
+        
+        const isSizeMatch = preorderList.includes(selectedSize);
+        const isNameMatch = matchName ? currentTitleText.includes(matchName) : true;
+        const isThisPreorder = isSizeMatch && isNameMatch;
+
+        // Vi bruger en span med en specifik klasse for at styre farven og nemt kunne fjerne den igen
+        let preorderSpan = titleEl.querySelector('.cm-preorder-label');
+        
+        if (isThisPreorder) {
+          if (!preorderSpan) {
+            preorderSpan = document.createElement('span');
+            preorderSpan.className = 'cm-preorder-label';
+            preorderSpan.style.color = 'red';
+            preorderSpan.style.marginLeft = '5px';
+            preorderSpan.innerText = ' – Forudbestilling: Leveres om 4 uger';
+            titleEl.appendChild(preorderSpan);
+          }
+        } else {
+          if (preorderSpan) preorderSpan.remove();
+        }
+      }
+    });
+
+    // --- 2. NORMALT PRODUKT (PÅ HOVEDSIDEN) ---
+    const mainActiveRadio = Array.from(document.querySelectorAll('input[type="radio"]:checked'))
+      .find(r => !r.closest('.product-information-drawer'));
+    
+    const isMainPreorder = mainActiveRadio ? preorderList.includes(mainActiveRadio.value.trim().toLowerCase()) : false;
+
+    // --- 3. OPDATER KUN HOVEDSIDEN (NOTICES & KNAPPER) ---
+    // Vi kalder kun updateSection for 'main', da du ikke vil have det i draweren
+    updateMainSection('.product-form__btns', isMainPreorder);
+  }
+
+  function updateMainSection(containerSelector, isMatch) {
+    const container = document.querySelector(containerSelector);
+    if (!container) return;
+
+    let noticeId = 'cm-preorder-notice-main';
+    let noticeEl = document.getElementById(noticeId);
+
+    if (!noticeEl) {
+      noticeEl = document.createElement('div');
+      noticeEl.id = noticeId;
+      noticeEl.className = 'cm-preorder-container';
+      noticeEl.style.cssText = "width: 100%; clear: both; padding: 15px 0; margin-top:-25px; text-align: center;";
+      noticeEl.innerHTML = `<p style="margin:0; font-size:14px; color:#000; font-weight:500;">Bemærk: Dette er en forudbestilling med afsendelse om 4 uger</p>`;
+      container.parentNode.insertBefore(noticeEl, container.nextSibling);
+    }
+
+    noticeEl.style.display = isMatch ? 'block' : 'none';
+
+    // Opdater kun knapper der IKKE er i draweren
+    const allSpans = document.querySelectorAll('[data-button-text]');
+    allSpans.forEach(span => {
+      if (!span.closest('.product-information-drawer')) {
+        span.innerText = isMatch ? "Forudbestil" : "Tilføj til kurv";
+      }
+    });
+  }
+
+  // Event Listeners
+  window.addEventListener('load', () => setTimeout(checkPreorder, 200));
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('input[type="radio"]') || e.target.closest('label')) {
+      setTimeout(checkPreorder, 50);
+    }
+  });
+  setInterval(checkPreorder, 1000);
+})();
+</script>
+
+</body>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PB3FD5ZS"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+</html>

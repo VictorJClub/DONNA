@@ -1,0 +1,111 @@
+<div class="custom__variant--picker">
+  {% for colorValue in product.metafields.custom.color.value %}
+    {% assign colorCount = forloop.length %}
+  {% endfor %}
+  <div class="custom__variant--option variant__option--swatch variant__color--swatch">
+    <div class="custom__variant--heading">
+      <div class="variant__head" title="Brunt nålestribet" style="cursor: default;">{{ 'general.theme.color' | t }}: <span></span></div>
+      <div class="variant__more">
+        <div class="block-seeall product-drawer-tabs-trigger-block" {{ block.shopify_attributes }}>
+          <sidebar-button>
+            <button
+              data-sidebar-button
+              class="product-drawer-tabs-trigger-link unstyled-button"
+              data-sidebar-id="product-information-sidebar-seeall-{{ product.id }}-{{ sectionId }}"
+              aria-label="{{ 'general.theme.see_all' | t }}"
+            >
+              <span>{{ 'general.theme.see_all' | t }} ({{ colorCount }})</span>
+            </button>
+          </sidebar-button>
+        </div>
+      </div>
+    </div>
+    <div class="variant__grid--small">
+      <ul>
+        {% for colorValue in product.metafields.custom.color.value limit: 7 %}
+          {% assign product_handle = colorValue %}
+          {%- assign featured_media = product_handle.selected_or_first_available_variant.featured_media | default: product_handle.featured_media -%}
+        <li>
+          <a href="{{ product_handle.url }}" title="{{ product_handle.title }}">
+            {% if product_handle.metafields.custom.color_image != blank %}
+              <img src="{{ product_handle.metafields.custom.color_image | img_url: "120x" }}" width="auto" height="auto" alt="{{ product_handle.title }}">
+            {% else %}
+              <img src="{{ featured_media | img_url: "120x" }}" width="auto" height="auto" alt="{{ product_handle.title }}">
+            {% endif %}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div><!-- /.variant__grid--small -->
+  </div><!-- /.custom__variant--option -->
+
+  {% comment %}
+  <div class="custom__variant--option variant__option--swatch">
+    <div class="custom__variant--heading">
+      <div class="variant__head">{{ 'general.theme.size' | t }}:</div>
+      {%- liquid
+        assign information_drawer_button_label = block.settings.information_drawer_button_label
+      -%}
+      <div class="variant__more">
+        <sidebar-button>
+          <button
+            data-sidebar-button
+            data-sidebar-id='product-size-drawer-popup-{{ product.id }}-{{ sectionId }}'
+            class='unstyled-button product-variant-picker__popup-toggle'
+            type='button'
+          >
+            <span class="size__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="30.5" height="30.5" viewBox="0 0 30.5 30.5">
+                <g id="Group_1" data-name="Group 1" transform="translate(-1739 -329)">
+                  <path id="Path_3" data-name="Path 3" d="M1754.25,329a15.249,15.249,0,0,1,8.472,27.93,15.238,15.238,0,0,1-5.5,2.277,15.251,15.251,0,0,1-8.811-.868,15.251,15.251,0,0,1-9.121-11.114A15.25,15.25,0,0,1,1754.25,329Z" fill="#14213D"/>
+                  <image id="Rectangle_4" data-name="Rectangle 4" width="22" height="22" transform="translate(1744 334)" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAANCAYAAABy6+R8AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAB9SURBVChTjZFLDoAgDESL9z+IceHGlafDPmJJKTX4koF2ygQ/Umv9o1MFrY/DTIerYRm6E28yvPZ3B/Pg86Yr8aDVcYAIgPeg936A7JG8YPB8k770uw+ywj4rmAdWD2Lhx8UBRK+r6KJRKSoj9hObigMchGUACIEFlwERkQcdBaBYiCrSjwAAAABJRU5ErkJggg=="/>
+                </g>
+              </svg>
+
+            </span>
+            <span>{{ information_drawer_button_label }}</span>
+          </button>
+        </sidebar-button>
+      </div>
+    </div>
+    <div class="variant__grid--large">
+      <ul>
+        {% for item in product.metafields.custom.bundle_product.value -%}
+          {%- assign product_variant = 'product-variant-'
+            | append: section.id
+            | append: '-'
+            | append: item.id
+          -%}
+        <li>
+          <div class="variant__img_holder">
+            <img src="{{ item.featured_image | image_url: width: 320 }}" alt="{{ item.title }}" width="350px">          
+          </div>
+          <div class="block-blazer product-drawer-tabs-trigger-block" {{ block.shopify_attributes }}>
+            <sidebar-button>
+              <button
+               {% unless item.has_only_default_variant %} data-sidebar-button {% endunless %}
+                class="product-drawer-tabs-trigger-link unstyled-button {{ product_variant}}"
+                data-sidebar-id="product-information-sidebar-blazer-{{ item.id }}-{{ sectionId }}"
+                aria-label="{{ 'general.theme.choose_size' | t }}"
+              >
+                <span>{% if item.has_only_default_variant %} {{ item.title }}{% else %} {{ 'general.theme.choose_size' | t }} {% endif %}</span>
+                {% unless item.has_only_default_variant %}
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">        <path d="M9.5 7L14.5 12L9.5 17" stroke="currentColor" stroke-width="2"></path>      </svg>
+                {% endunless %}
+              </button>
+            </sidebar-button>
+          </div>
+        </li>
+         {%- endfor %}
+      </ul>
+    </div><!-- /.variant__grid--large -->
+  </div><!-- /.custom__variant--option -->
+  {% endcomment %}
+</div><!-- /.custom__variant--picker -->
+<style>
+  label.disabled {
+    background-color: #dddddd;
+    color: #555555;
+    cursor: not-allowed !important;
+}
+</style>

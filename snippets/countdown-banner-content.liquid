@@ -1,0 +1,248 @@
+{%- for block in blocks -%}
+  {% liquid
+    assign options = block.settings
+    assign heading = options.heading
+    assign heading_size = options.heading_size
+    assign subheading = options.subheading
+    assign body = options.body
+    assign body_size = options.body_size
+  %}
+  {%- case block.type -%}
+    {% when 'logo' %}
+      {%- liquid 
+        assign desktop_logo_img = options.desktop_logo_img
+        assign desktop_logo_width = options.desktop_logo_width
+        assign mobile_logo_img = options.mobile_logo_img
+        assign mobile_logo_width = options.mobile_logo_width
+      -%}
+      <style>
+        .countdown-banner__logo {
+          --gsc-logo-width: {{mobile_logo_width}}px;
+        }
+    
+        @media {% render 'media-queries', screen: 'md' %} {
+          .countdown-banner__logo {
+            --gsc-logo-width: {{desktop_logo_width}}px;
+          }
+        }
+      </style>
+      <div class="countdown-banner__logo" {{ block.shopify_attributes }}>
+        {%- render 'password-logo',
+          class: 'header__logo header__logo--desktop',
+          image: desktop_logo_img,
+          logo_width: desktop_logo_width,
+          logo_text: shop.name
+        -%}
+        {% liquid
+          if mobile_logo_img == blank and desktop_logo_img != blank
+            assign mobile_logo_img = desktop_logo_img
+          endif
+        %}
+        {%- render 'password-logo',
+          class: 'header__logo header__logo--mobile',
+          image: mobile_logo_img,
+          logo_width: mobile_logo_width,
+          logo_text: shop.name
+        -%}
+      </div>
+    {% when 'heading' %}
+      <h2 class='countdown-banner__heading {{ heading_size }}' {{ block.shopify_attributes }}>{{ heading }}</h2>
+    {% when 'subheading' %}
+      <div class='caption countdown-banner__caption' {{ block.shopify_attributes }}>{{ subheading }}</div>
+    {% when 'text' %}
+      <div class='rte countdown-banner__body {{body_size}} body-font-weight-from-global-settings'>
+        {{ body }}
+      </div>
+    {% when 'buttons' %}
+      {% liquid
+        assign btn_align_direction = options.btn_align_direction
+        assign btn_space = options.btn_space
+        
+        assign btn_text = options.btn_text
+        assign btn_url = options.btn_url
+        assign btn_style = options.btn_style
+        assign btn_password = options.btn_password
+        
+        assign extra_btn_text = options.extra_btn_text
+        assign extra_btn_url = options.extra_btn_url
+        assign extra_btn_style = options.extra_btn_style
+        assign extra_btn_password = options.extra_btn_password
+      %}
+
+      <style>
+        #shopify-section-{{ section.id }} .countdown-banner__btns {
+          --countdown-banner-btn-gap: {{ btn_space }}px;
+          --countdown-banner-btn-direction: {%- if btn_align_direction == 'vertical' -%}column{%- else -%}row{%- endif -%};
+        }
+      </style>
+      <div class='countdown-banner__btns' {{ block.shopify_attributes }}>
+        {%- if btn_text != blank -%}
+          {%- if btn_password -%}
+            <style>
+              #shopify-section-{{ section.id }} {
+                z-index: 10;
+              }
+            </style>
+            {%- if btn_style == 'link' -%}
+              <password-modal-opener
+                class='link countdown-banner__btn-link'
+                data-modal='#PopupModal-ForgotPassword{% if mobile_content %}-mobile{% endif %}-{{ block.id }}'
+                tabindex='0'
+              >
+                <span class='link__text'>{{ btn_text }}</span>
+                {%- render 'icon', icon_name: 'link-chevron', class: 'link__chevron' -%}
+              </password-modal-opener>
+            {%- else -%}
+              <password-modal-opener
+                class='btn btn--{{ btn_style }} countdown-banner__btn'
+                data-modal='#PopupModal-ForgotPassword{% if mobile_content %}-mobile{% endif %}-{{ block.id }}'
+                tabindex='0'
+              >
+                <span>
+                  {{- btn_text -}}
+                </span>
+              </password-modal-opener>
+            {%- endif -%}            
+            <password-modal class='password-modal' id='PopupModal-ForgotPassword{% if mobile_content %}-mobile{% endif %}-{{ block.id }}' tabindex='-1' data-with-overlay>
+              <template><div></div></template>
+          
+              <div
+                role='dialog'
+                aria-label='{{- 'general.password_page.screen_reader.aria_label_for_forgot_password' | t -}}'
+                aria-modal='true'
+                class='password-modal__body'
+                tabindex='-1'
+              >
+                <modal-close-btn
+                  class='password-modal__close  close-button-with-scale-hover'
+                  data-modal='#PopupModal-ForgotPassword{% if mobile_content %}-mobile{% endif %}-{{ block.id }}'
+                >
+                </modal-close-btn>
+          
+                <h5>{{ 'general.password_page.store_front.text_for_title_in_login_modal' | t }}</h5>
+          
+                <div class='password-modal__login-form'>
+                  {% assign password_form_id = block.id | prepend: "StorefrontPasswordForm-" %}
+                  {%- form 'storefront_password', id: password_form_id -%}
+                    <div class='field password-modal__login-form-field'>
+                      <label class='visually-hidden' for='StorefrontPasswordForm-PasswordInput-{{ form.id }}'>
+                        {{- 'general.password_page.screen_reader.text_for_title_in_login_modal' | t -}}
+                      </label>
+                      <input
+                        type='password'
+                        name='password'
+                        class='input input--outline input--large'
+                        placeholder='{{ 'general.password_page.store_front.placeholder_for_password_input' | t }}'
+                        id='StorefrontPasswordForm-PasswordInput-{{ form.id }}'
+                        password-modal-input
+                        required
+                      >
+                      <button
+                        class='btn btn--solid btn--lg password-modal__login-form-btn'
+                        name='commit'
+                        aria-label='{{- 'general.password_page.screen_reader.aria_label_for_submit_password' | t -}}'
+                      >
+                        {%- render 'icon', icon_name: 'arrow', class: 'password-modal__login-form-btn-arrow-icon' -%}
+                      </button>
+                    </div>
+                    {%- if form.errors -%}
+                      {%- assign error = 'general.password_page.store_front.incorrect_password_error_message' | t -%}
+          
+                      <script>
+                        window.addEventListener('load', () => {
+                          window.bodyElement.notification.show('{{ error }}', 'warning')
+                        })
+                      </script>
+                    {%- endif -%}
+                  {%- endform -%}
+                </div>
+                <div>
+                  {{ 'general.password_page.store_front.text_for_link_to_admin_at_html' | t }}
+                </div>
+              </div>
+            </password-modal>
+          {%- else -%}
+            {%- if btn_style == 'link' -%}
+              <a
+                class='link countdown-banner__btn-link'
+                {% if btn_url != blank %}
+                  href='{{ btn_url }}'
+                {% endif %}
+                aria-label='{{ btn_text }}'
+                tabindex='-1'
+              >
+                <span class='link__text'>{{ btn_text }}</span>
+                {%- render 'icon', icon_name: 'link-chevron', class: 'link__chevron' -%}
+              </a>
+            {%- else -%}
+              <a
+                class='btn btn--{{ btn_style }} countdown-banner__btn'
+                {% if btn_url != blank %}
+                  href='{{ btn_url }}'
+                {% endif %}
+                aria-label='{{- btn_text -}}'
+                tabindex='-1'
+              >
+                {{- btn_text -}}
+              </a>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endif -%}
+        {%- if extra_btn_text != blank -%}
+          {%- if extra_btn_password -%}
+            {% if extra_btn_style == 'link' -%}
+              <a
+                class='link countdown-banner__btn-link'
+                onclick="window._klOnsite = window._klOnsite || [];window._klOnsite.push(['openForm', 'U2yA77']);"
+                aria-label='{{ extra_btn_text }}'
+                tabindex='-1'
+              >
+                <span class='link__text'>{{ extra_btn_text }}</span>
+                {%- render 'icon', icon_name: 'link-chevron', class: 'link__chevron' -%}
+              </a>
+            {%- else -%}
+              <a
+                class='btn btn--{{ extra_btn_style }} countdown-banner__btn'
+              onclick="window._klOnsite = window._klOnsite || [];window._klOnsite.push(['openForm', 'U2yA77']);"
+                aria-label='{{- extra_btn_text -}}'
+                tabindex='-1'
+
+              >
+                {{- extra_btn_text -}}
+              </a>
+            {%- endif -%}
+          {%- else -%}
+            {% if extra_btn_style == 'link' -%}
+              <a
+                class='link countdown-banner__btn-link'
+                {% if extra_btn_url != blank %}
+                  href='{{ extra_btn_url }}'
+                {% endif %}
+                aria-label='{{ extra_btn_text }}'
+                tabindex='-1'
+              >
+                <span class='link__text'>{{ extra_btn_text }}</span>
+                {%- render 'icon', icon_name: 'link-chevron', class: 'link__chevron' -%}
+              </a>
+            {%- else -%}
+              <a
+                class='btn btn--{{ extra_btn_style }} countdown-banner__btn'
+                {% if extra_btn_url != blank %}
+                  href='{{ extra_btn_url }}'
+                {% endif %}
+                aria-label='{{- extra_btn_text -}}'
+                tabindex='-1'
+
+              >
+                {{- extra_btn_text -}}
+              </a>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    {% when 'countdown' %}
+      <div class='block-{{block.id}} countdown-banner__timer' {{ block.shopify_attributes }}>
+        {% render 'timer', block: block, section_id: section_id, ensure_width: ensure_width, %}
+      </div>
+  {%- endcase -%}
+{%- endfor -%}

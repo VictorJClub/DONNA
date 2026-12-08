@@ -1,0 +1,41 @@
+{%- liquid
+    assign hide_cookiepilot = false
+    assign is_editor_active = false
+    assign host_url = request.host | replace: "www.", ""
+
+    if content_for_header contains "Shopify.designMode"
+        assign is_editor_active = true
+    endif
+
+    if is_editor_active and settings.cookiepilot_show_in_editor == false
+        assign hide_cookiepilot = true
+    endif
+-%}
+
+{%- if settings.cookiepilot_active and hide_cookiepilot == false -%}
+<div class="cookie-report" data-cookiepilot="true">
+  <script type="text/javascript" charset="UTF-8" src="https://app.cookiepilot.dk/js/cookiereport-{{- host_url -}}.min.js"></script>
+</div>
+<style>
+  .cookie-report {
+    max-width: 960px;
+    width: 100%;
+    margin: 25px auto;
+  }
+  .cookie-report a {
+    margin: 25px 0;
+  }
+  .cookie-report table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .cookie-report th, .cookie-report td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+  }
+  .cookie-report th {
+    background-color: #f2f2f2;
+  }
+</style>
+{%- endif -%}

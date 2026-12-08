@@ -1,0 +1,506 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "rich_text_zaiHrK": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_jTperF": {
+          "type": "heading",
+          "settings": {
+            "title": "Gallafest i 2026",
+            "heading_size": "h4"
+          }
+        },
+        "text_7gKt6G": {
+          "type": "text",
+          "settings": {
+            "text": "",
+            "text_2": "",
+            "text_3": "",
+            "body_size": "body3"
+          }
+        }
+      },
+      "block_order": [
+        "heading_jTperF",
+        "text_7gKt6G"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "page-width",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "content_align": "center"
+      }
+    },
+    "image_banner_KAQnHj": {
+      "type": "image-banner",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "white",
+        "color_scheme_drawer": "primary",
+        "enable_background_around_container": false,
+        "container_size": "page-width",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "desktop_height": 600,
+        "mobile_height": 600,
+        "desktop_img": "shopify://shop_images/SUITCLUB_241209_SM7325.jpg",
+        "mobile_img": "shopify://shop_images/SUITCLUB_241209_SM7138.jpg",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "caption": "",
+        "title": "Galla 2025",
+        "text": "<p><strong>Find dit galla jakkesæt, shop online eller book din tid idag.</strong></p>",
+        "heading_size": "h1",
+        "body_size": "body2",
+        "desktop_content_position": "align-items:center;justify-content:center;",
+        "desktop_content_align": "center",
+        "content_max_width": 528,
+        "content_spacing": 116,
+        "mobile_content_position": "align-items:center;justify-content:center;",
+        "mobile_content_align": "center",
+        "desktop_content_background": "none",
+        "mobile_content_background": "none",
+        "btn_text": "Se rabatkoder",
+        "btn_url": "#section3",
+        "btn_booking": false,
+        "block_1_title": "Book tid til besøg i København",
+        "block_1_text": "",
+        "block_1_page": "",
+        "btn_style": "solid",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_booking": false,
+        "block_2_title": "Book tid til besøg i København",
+        "block_2_text": "",
+        "block_2_page": "",
+        "extra_btn_style": "solid"
+      }
+    },
+    "9b530564-abda-4046-a063-19e14830edf5": {
+      "type": "custom-liquid",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "custom_liquid": "<div id=\"section3\"></div>"
+      }
+    },
+    "collage_JjcTcX": {
+      "type": "collage",
+      "blocks": {
+        "image_8CmMwQ": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 3,
+            "desktop_rows": 3,
+            "image": "shopify://shop_images/SUITCLUB_241209_SM7442.jpg",
+            "overlay_opacity": 40,
+            "caption": "",
+            "title": "Udforsk jakkesæt til galla",
+            "text": "",
+            "heading_size": "h6",
+            "body_size": "body2",
+            "link_text": "Jakkesæt",
+            "link": "shopify://collections/suits",
+            "content_position": "center-center"
+          }
+        }
+      },
+      "block_order": [
+        "image_8CmMwQ"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "full-screen",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 48,
+        "title": "",
+        "heading_size": "h5",
+        "alignment": "left",
+        "columns": 3,
+        "desktop_row_height": 340,
+        "mobile_row_height": 500,
+        "desktop_space_between_cards": 16,
+        "mobile_space_between_cards": 16,
+        "enable_carousel_on_mobile": false
+      }
+    },
+    "5ba2a2c6-e2f4-4a1d-9193-3e603e494cf3": {
+      "type": "collection-text",
+      "custom_css": [
+        ".product-card__title {font-family: \"halyard-display\", sans-serif !important; font-weight: 400; font-size: 15px; font-style: normal;}",
+        ".product-card-badge {border-radius: var(--gsc-product-card-badge-border-radius, 0); font-size: var(--gsc-product-card-badge-font-size); line-height: var(--gsc-product-card-badge-line-height); font-weight: 300; padding: 0.4rem 0.8rem;}",
+        ".product-card__price-item {color: var(--gsc-text-color-100); font-weight: 400; font-size: 12px; line-height: var(--gsc-product-card-price-line-height);}"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "content_position": "left",
+        "collection": "suits",
+        "icon": "none",
+        "caption": "",
+        "title": "Udvalgte jakkesæt til gallafesten",
+        "text": "",
+        "heading_size": "h5",
+        "body_size": "body3",
+        "link_text": "Udforsk jakkesæt til galla",
+        "link_url": "shopify://collections/suits",
+        "img_ratio": "portrait-xl",
+        "product_card_align": "left",
+        "cards_to_show": 6,
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 4,
+        "mobile_space_between_cards": 4,
+        "enable_autoplay": false,
+        "autoplay_interval": 3,
+        "show_navigation_on_hover": false
+      }
+    },
+    "collection_text_rLe6k7": {
+      "type": "collection-text",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "content_position": "left",
+        "collection": "accessory-packs",
+        "icon": "none",
+        "caption": "",
+        "title": "Accessory-packs",
+        "text": "",
+        "heading_size": "h5",
+        "body_size": "body3",
+        "link_text": "Udforsk accessory-pack til galla",
+        "link_url": "shopify://collections/accessory-packs",
+        "img_ratio": "default",
+        "product_card_align": "left",
+        "cards_to_show": 6,
+        "desktop_columns": 3,
+        "desktop_space_between_cards": 4,
+        "mobile_space_between_cards": 4,
+        "enable_autoplay": false,
+        "autoplay_interval": 3,
+        "show_navigation_on_hover": true
+      }
+    },
+    "9aa31f50-292c-46f5-845c-ef2ded6368e3": {
+      "type": "split-image-banner",
+      "custom_css": [
+        ".btn--solid {background: #14213d;}",
+        "h1,.h1 {font-size: var(--gsc-heading-1-mobile-font-size); line-height: var(--gsc-heading-1-mobile-line-height); font-weight: ; margin-top: 0px !important;}"
+      ],
+      "settings": {
+        "color_scheme": "black",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "desktop_height": 1120,
+        "image_proportion": 100,
+        "content_wrapper_width": 30,
+        "desktop_left_img": "shopify://shop_images/download_2.jpg",
+        "mobile_left_img": "shopify://shop_images/download_7.webp",
+        "desktop_right_img": "shopify://shop_images/The_Suit_Club_1.1.1.jpg",
+        "caption": "",
+        "title": "Besøg vores butikker",
+        "text": "<p>I vores butikker i København, Aarhus Odense & Aalborg kan du opleve vores mange særprægede jakkesæt, finde inspiration til Galla og prøve dem på egen krop. Besøget er naturligvis gratis og uforpligtende.<br/><br/><strong>Book tid herunder, og vi sætter tiden af til at rådgive dig/jer. </strong></p><p> </p>",
+        "heading_size": "h1",
+        "body_size": "body3",
+        "content_max_width": 400,
+        "desktop_content_align": "center",
+        "mobile_content_align": "center",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_style": "solid"
+      }
+    },
+    "5c971b21-2d40-46a3-b058-7368fce46e36": {
+      "type": "images-with-text",
+      "blocks": {
+        "template--18912909918543__5c971b21-2d40-46a3-b058-7368fce46e36-1684833390dbfc8f9f-0": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/The_Suit_Club_1.1.1.jpg"
+          }
+        },
+        "ee2896ac-0a2c-41c8-8f19-09479a4f48ab": {
+          "type": "image",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "template--18912909918543__5c971b21-2d40-46a3-b058-7368fce46e36-1684833390dbfc8f9f-0",
+        "ee2896ac-0a2c-41c8-8f19-09479a4f48ab"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48,
+        "content_layout": "left",
+        "image_layout": "grid",
+        "img_ratio": 1.2,
+        "rotate_images": false,
+        "icon": "address-pin",
+        "subheading": "",
+        "heading": "Besøg vores showrooms",
+        "body": "<p>Share information about your brand with your customers. Describe a product, make announcements or welcome customers to your store.</p><p></p><p></p>",
+        "heading_size": "h2",
+        "body_size": "body3",
+        "content_alignment": "left",
+        "desktop_content_width": 780,
+        "first_button_text": "Book tid Aarhus",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "Book tid København",
+        "second_button_link": "",
+        "second_button_style": "solid"
+      }
+    },
+    "7ba525c5-c3b2-46fe-b761-0fda4776f88d": {
+      "type": "video-banner",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "white",
+        "enable_background_around_container": false,
+        "container_size": "page-width",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "desktop_height": 740,
+        "mobile_height": 600,
+        "youtube_or_vimeo_video": "https://www.youtube.com/watch?v=U0Eu6JTmy_w",
+        "video_alt_text": "SUIT CLUB book tid video - Youtube",
+        "enable_autoplay": false,
+        "enable_controls": true,
+        "enable_looping": false,
+        "mute_video": false,
+        "cover_image": "shopify://shop_images/DSC08847.jpg",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "subheading": "",
+        "heading": "Book tid til dit næste jakkesæt",
+        "text": "<p>Når du booker en tid til vores showroom vil du blive mødt af vores medejer. </p><p>Hør i videoen hvorfor du skal booke tid</p>",
+        "heading_size": "h2",
+        "body_size": "body3",
+        "desktop_content_position": "center",
+        "desktop_content_align": "center",
+        "content_width": 576,
+        "content_spacing": 80,
+        "mobile_content_position": "center",
+        "mobile_content_align": "center"
+      }
+    },
+    "d8611db2-d58f-42aa-85e6-06d908f273a9": {
+      "type": "faq",
+      "blocks": {
+        "template--19234219262287__d8611db2-d58f-42aa-85e6-06d908f273a9-1688720173e35623d4-1": {
+          "type": "question",
+          "settings": {
+            "title": "Hvad er adressen?",
+            "icon": "none",
+            "text": "<p><strong>Aarhus:<br/></strong>Elmegårdsvej 12,8361 Hasselager.</p><p><strong>København:</strong><br/>Store Kongesgade 69A, 1265 København.</p><p><strong>Odense:</strong><br/>Kongensgade 2A, 5000 Odense.</p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "template--19234219262287__d8611db2-d58f-42aa-85e6-06d908f273a9-1688720173e35623d4-2": {
+          "type": "question",
+          "settings": {
+            "title": "Hvad er åbningstiderne?",
+            "icon": "none",
+            "text": "<p><strong>Åbningstider Aarhus</strong></p><ul><li>Man-Fre: <strong>09:00-19:00</strong></li><li>Lørdage: <strong>10:00-19.00</strong></li></ul><p></p><p><strong>Åbningstider København</strong></p><ul><li>Man-Fre: <strong>11:00-19:00</strong></li><li>Lørdage: <strong>10:00-18.00</strong></li></ul><p></p><p><strong>Åbningstider Odense</strong></p><ul><li>Man-Fre: <strong>10:00-18:00</strong></li><li>Lørdage: <strong>10:00-16.00</strong></li></ul>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "template--19234219262287__d8611db2-d58f-42aa-85e6-06d908f273a9-1688720173e35623d4-4": {
+          "type": "question",
+          "settings": {
+            "title": "Må jeg medbringe venner/familie?",
+            "icon": "none",
+            "text": "<p>Du er meget velkommen til at tage din familie eller nogle venner med når du skal besøge os. Vi sørger for god plads og lidt til ganen til jer alle sammen. </p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "a78a4f14-952e-4596-8544-42fca6bda34b": {
+          "type": "question",
+          "settings": {
+            "title": "Er der mulighed for parkering?",
+            "icon": "none",
+            "text": "<p><strong>Aarhus:</strong><br/>Der er gratis parkering ved vores showroom, hvor du frit må holde så længe du er på besøg hos os.</p><p><strong>København:<br/></strong>Det er muligt at parkere på diverse sidegader tæt op af adressen. Vi anbefaler hvis man tager metroen og stiger af ved marmorkirken. </p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "bb54e25e-11d6-4cf7-8536-801fb1bb3a60": {
+          "type": "question",
+          "settings": {
+            "title": "Skal jeg selv tage en skjorte med?",
+            "icon": "none",
+            "text": "<p>Du er selvfølgelig meget velkommen til at tage din egen skjorte med til at prøve jakkesæt, men vi har også prøveskjorter i flere forskellige størrelser du kan låne. Det er naturligvis ikke nødvendigt at have skjorte på, men som regel giver det, det mest retvisende indtryk af hvordan jakkesættet kommer til at se ud på dig.  </p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "015c370f-b81e-403a-bc9e-2cda0c02c676": {
+          "type": "question",
+          "settings": {
+            "title": "Kan jeg få mit nye jakkesæt med hjem med det samme?",
+            "icon": "none",
+            "text": "<p>Ja! Givet at du er glad og tilfreds med dit nye jakkesæt kan du få det med dig hjem, med det samme. Det samme gælder naturligvis også alle vores andre produkter som f.eks. sko, skjorter og meget mere. </p>",
+            "page": "",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "template--19234219262287__d8611db2-d58f-42aa-85e6-06d908f273a9-1688720173e35623d4-1",
+        "template--19234219262287__d8611db2-d58f-42aa-85e6-06d908f273a9-1688720173e35623d4-2",
+        "template--19234219262287__d8611db2-d58f-42aa-85e6-06d908f273a9-1688720173e35623d4-4",
+        "a78a4f14-952e-4596-8544-42fca6bda34b",
+        "bb54e25e-11d6-4cf7-8536-801fb1bb3a60",
+        "015c370f-b81e-403a-bc9e-2cda0c02c676"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".faq__category {font-weight: 500; text-transform: normal; background-color: white; border-radius: var(--gsc-faq-category-border-radius, 0); align-items: center; column-gap: 1.2rem; padding: 1.6rem 2rem; display: flex;}",
+        ".faq__accordeon-plus-btn {font-weight: 300; column-gap: 1.2rem; padding: 1.6rem 1.6rem 1.6rem 2rem;}"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "section_spacing_top": 78,
+        "section_spacing_bottom": 96,
+        "section_layout": "right-tabs",
+        "title": "Ofte stillede spørgsmål",
+        "text": "",
+        "heading_size": "h5",
+        "body_size": "body3",
+        "btn_text": "Book tid",
+        "btn_url": "#section3",
+        "btn_style": "solid"
+      }
+    },
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "xsmall",
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96,
+        "show_heading": true
+      }
+    },
+    "81e71f9a-fd42-43b7-b671-96fb7a0bb5ea": {
+      "type": "instagram",
+      "blocks": {
+        "template--19585477411151__81e71f9a-fd42-43b7-b671-96fb7a0bb5ea-post-1": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/DSC08837.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "template--19585477411151__81e71f9a-fd42-43b7-b671-96fb7a0bb5ea-post-2": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/DSC08804.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "template--19585477411151__81e71f9a-fd42-43b7-b671-96fb7a0bb5ea-post-3": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/DSC08676.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "template--19585477411151__81e71f9a-fd42-43b7-b671-96fb7a0bb5ea-post-4": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/DSC08982.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "template--19585477411151__81e71f9a-fd42-43b7-b671-96fb7a0bb5ea-post-1",
+        "template--19585477411151__81e71f9a-fd42-43b7-b671-96fb7a0bb5ea-post-2",
+        "template--19585477411151__81e71f9a-fd42-43b7-b671-96fb7a0bb5ea-post-3",
+        "template--19585477411151__81e71f9a-fd42-43b7-b671-96fb7a0bb5ea-post-4"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "title": "Gallery",
+        "text": "Show your products, collections, and social media posts or tell about recent events.",
+        "heading_size": "h5",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "img_ratio": 1.8,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 4,
+        "mobile_space_between_cards": 4,
+        "enable_carousel_on_mobile": false,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline"
+      }
+    },
+    "1477e15d-14da-40de-b944-c4e7aac30943": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48,
+        "custom_liquid": "<!-- Calendly link widget begin -->\n<link href=\"https://assets.calendly.com/assets/external/widget.css\" rel=\"stylesheet\">\n<script src=\"https://assets.calendly.com/assets/external/widget.js\" type=\"text/javascript\" async></script>\n<a href=\"\" onclick=\"Calendly.initPopupWidget({url: 'https://calendly.com/suitclub-denmark?hide_landing_page_details=1&hide_gdpr_banner=1&primary_color=000000'});return false;\">Book tid</a>\n<!-- Calendly link widget end -->"
+      }
+    }
+  },
+  "order": [
+    "rich_text_zaiHrK",
+    "image_banner_KAQnHj",
+    "9b530564-abda-4046-a063-19e14830edf5",
+    "collage_JjcTcX",
+    "5ba2a2c6-e2f4-4a1d-9193-3e603e494cf3",
+    "collection_text_rLe6k7",
+    "9aa31f50-292c-46f5-845c-ef2ded6368e3",
+    "5c971b21-2d40-46a3-b058-7368fce46e36",
+    "7ba525c5-c3b2-46fe-b761-0fda4776f88d",
+    "d8611db2-d58f-42aa-85e6-06d908f273a9",
+    "page",
+    "81e71f9a-fd42-43b7-b671-96fb7a0bb5ea",
+    "1477e15d-14da-40de-b944-c4e7aac30943"
+  ]
+}

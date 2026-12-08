@@ -1,0 +1,197 @@
+{{ 'cta-drawer-button.css' | asset_url | stylesheet_tag }}
+
+{% style %}
+  /* ===== MOBILE DEFAULT ===== */
+  #section--{{ section.id }} {
+    background-color: {{ section.settings.section_bg }};
+    
+    /* Mobil: altid centreret */
+    display: flex;
+    justify-content: center;
+    padding: 0; /* mobil ignorerer section padding */
+  }
+
+  #section--{{ section.id }} .cta-button {
+    background-color: {{ section.settings.bg_color }};
+    color: {{ section.settings.text_color }};
+    min-width: {{ section.settings.btn_width }}px;
+
+    padding-top: {{ section.settings.btn_padding_top }}px;
+    padding-bottom: {{ section.settings.btn_padding_bottom }}px;
+    padding-left: {{ section.settings.btn_padding_left }}px;
+    padding-right: {{ section.settings.btn_padding_right }}px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 0;
+    white-space: nowrap;
+
+    font-family: "halyard-display", sans-serif !important;
+    font-size: 12px;
+    font-weight: 300;
+  }
+
+  /* ===== DESKTOP ===== */
+  @media (min-width: 768px) {
+    #section--{{ section.id }} {
+      justify-content: flex-start; /* venstre */
+      
+      /* Desktop: brug paddings */
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+      padding-left: {{ section.settings.padding_left }}px;
+      padding-right: {{ section.settings.padding_right }}px;
+    }
+  }
+{% endstyle %}
+
+
+
+<!-- CTA BUTTON -->
+<div id="section--{{ section.id }}">
+  <sidebar-button>
+    <button
+      data-sidebar-button
+      class="product-drawer-tabs-trigger-link unstyled-button cta-button"
+      data-sidebar-id="product-information-sidebar-included-cta-{{ section.id }}"
+      aria-label="{{ section.settings.button_text }}"
+    >
+      <span>{{ section.settings.button_text }}</span>
+    </button>
+  </sidebar-button>
+</div>
+
+{%- liquid
+  assign drawer_title = section.settings.drawer_title
+  assign drawer_text  = section.settings.drawer_text
+  assign drawer_page  = section.settings.drawer_page
+-%}
+
+<!-- DRAWER -->
+<product-information-drawer
+  id="product-information-sidebar-included-cta-{{ section.id }}"
+  class="product-information-drawer block-included-drawer custom__content--drawer"
+  data-with-overlay
+  data-with-close-on-outside
+  data-with-close-on-escape
+  tabindex="-1"
+>
+  <template>
+    <div class="product-information-drawer__body" data-sidebar-body>
+
+      <div class="product-information-drawer__header">
+        <div class="product-information-drawer__header-title">{{ drawer_title }}</div>
+
+        <sidebar-button>
+          <button
+            data-sidebar-button
+            class="unstyled-button product-information-drawer__header-close-button-wrapper close-button-with-scale-hover-wrapper variant"
+            data-sidebar-id="product-information-sidebar-included-cta-{{ section.id }}"
+            type="button"
+          >
+            <span class="close-button-with-scale-hover product-information-drawer__close-button-with-scale-hover"></span>
+          </button>
+        </sidebar-button>
+      </div>
+
+      <div class="product-information-drawer__viewport">
+        <div class="product-information-drawer__content product-information-drawer__content--restrict-top-space">
+
+          {% if drawer_text != blank %}
+            <div class="rte">{{ drawer_text }}</div>
+          {% endif %}
+
+          {% if drawer_page != blank %}
+            <div class="rte rte--page">
+              {{ drawer_page.content }}
+            </div>
+          {% endif %}
+
+        </div>
+      </div>
+
+    </div>
+  </template>
+</product-information-drawer>
+
+{% schema %}
+{
+  "name": "CTA Drawer Button",
+  "settings": [
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Book tid til besøg"
+    },
+
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section background",
+      "default": "transparent"
+    },
+
+    {
+      "type": "range",
+      "id": "btn_width",
+      "min": 80,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Button min-width",
+      "default": 180
+    },
+
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Button background color",
+      "default": "#14213d"
+    },
+
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Button text color",
+      "default": "#ffffff"
+    },
+
+    {
+      "type": "header",
+      "content": "Button Padding (controls height & width)"
+    },
+
+    { "type": "range", "id": "btn_padding_top", "min": 2, "max": 40, "step": 1, "label": "Padding top", "default": 16 },
+    { "type": "range", "id": "btn_padding_bottom", "min": 2, "max": 40, "step": 1, "label": "Padding bottom", "default": 16 },
+    { "type": "range", "id": "btn_padding_left", "min": 2, "max": 60, "step": 2, "label": "Padding left", "default": 30 },
+    { "type": "range", "id": "btn_padding_right", "min": 2, "max": 60, "step": 2, "label": "Padding right", "default": 30 },
+
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 150, "step": 5, "default": 20 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 150, "step": 5, "default": 20 },
+    { "type": "range", "id": "padding_left", "label": "Padding left", "min": 0, "max": 150, "step": 5, "default": 0 },
+    { "type": "range", "id": "padding_right", "label": "Padding right", "min": 0, "max": 150, "step": 5, "default": 0 },
+
+    {
+      "type": "header",
+      "content": "Drawer"
+    },
+
+    { "type": "text", "id": "drawer_title", "label": "Drawer title", "default": "Book tid" },
+    { "type": "richtext", "id": "drawer_text", "label": "Drawer text" },
+    { "type": "page", "id": "drawer_page", "label": "Drawer page" }
+  ],
+  "presets": [
+    {
+      "name": "CTA Drawer Button"
+    }
+  ]
+}
+{% endschema %}

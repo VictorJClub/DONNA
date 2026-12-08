@@ -1,0 +1,898 @@
+{% doc %}
+  @prompt
+    Create a filter section that combines title filtering from a "Stories Section" and genre/category filtering from an "Artikel inspiration" section. The filter should allow users to search and filter content by both story titles and article categories/genres. Include dropdown menus or checkboxes for categories and a search field for titles, with dynamic filtering functionality.
+    når den åbner så skal der bare være en stillet knapper af de titler og genre som de 2 sektioner bygger på.
+    filter kanpper skal være i ikke all caps
+    stort f
+    i halyard display
+    jeg skal have muligheden for at komme den lige hen hvor jeg vil på siden hvor den så skal låse fast, filteret skal komme i en drop down menu, men jeg kan godt lide den måde du har designet dem på, jeg vil gerne selv kunne designe knapperne og måske det er nemmest at jeg selv linker blogs/pages til knapperne., kan vi ikke bare give den den der filter icon og så skrive filter ved siden af, den skal ikke se sådan ud, bare en lille hvid knap i venstre side, den skal ikke fylde det hele det er kun når drop down kommer at den skal fylde det hele, når man scoller 20% ned på siden skal filter lukke men kun hvis man har valgt min 1 genre/title, når man åbner filter skal der fylde være screen width, den skal ikke fylde hele skærmer bare fra side til side, vil selv styrer øjden på den, og så vil jeg gerne have at når man åbner filteret så åbner det under knappen, så drop down/drawen den åbner er en drop down. der skal også være en filter knap der inde som aktivere filteret den knap til være i højre hjørne i drawn/dropdown menuen, alt skal være i halyard display, og den bokse/knapper der er i drawen, skal jeg nok selv lave men lav lige layoutet så der er plads, drawen skal stadig være screen width hvor jeg selv kan styrer højden, der sker intet når man trykker på filter knappen nu, der sker stadig ikke noget når man trykker på knappen, nu åbner den ude for skærmen, både på pc og mobil skal den fylde fra side til side så skal jeg nok styrer højden på drawen, drop down åbner ude for skærmen mod venstre, når man åbner drawen skal der bare være nogle knapper som har samme størrelse som alle andre knapper på hjemmesiden , samme style, dem du har lavet er grimme, når man åbner drawen skal der kun være følgende knapper, Business, menwear, wedding,
+    men jeg skal have muligheden for at tilføje flere, der sker ikke noget når jeg åbner den nu, der skal ikke være det mærke liggende han over apply knappen, alt andet er klasse
+
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-dropdown-filter-{{ ai_gen_id }} {
+    position: {{ block.settings.position_type }};
+    {% if block.settings.position_type == 'fixed' %}
+      top: {{ block.settings.fixed_top }}px;
+      left: {{ block.settings.fixed_left }}px;
+      z-index: 1000;
+    {% endif %}
+    width: auto;
+    display: inline-block;
+  }
+
+  .ai-dropdown-filter__trigger-{{ ai_gen_id }} {
+    padding: {{ block.settings.trigger_padding_y }}px {{ block.settings.trigger_padding_x }}px;
+    background-color: {{ block.settings.trigger_background }};
+    color: {{ block.settings.trigger_text_color }};
+    border: 1px solid {{ block.settings.trigger_border_color }};
+    border-radius: {{ block.settings.trigger_border_radius }}px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Halyard Display', sans-serif;
+    font-size: {{ block.settings.trigger_font_size }}px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    white-space: nowrap;
+  }
+
+  .ai-dropdown-filter__trigger-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.trigger_hover_background }};
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .ai-dropdown-filter__filter-icon-{{ ai_gen_id }} {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+  }
+
+  .ai-dropdown-filter__content-{{ ai_gen_id }} {
+    position: fixed;
+    top: calc({{ block.settings.fixed_top }}px + {{ block.settings.trigger_padding_y | times: 2 | plus: 16 | plus: 8 }}px);
+    left: 0;
+    right: 0;
+    width: 100vw;
+    background-color: {{ block.settings.content_background }};
+    border-radius: {{ block.settings.dropdown_border_radius }}px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+    overflow: hidden;
+    border: 1px solid {{ block.settings.dropdown_border_color }};
+  }
+
+  .ai-dropdown-filter__content-{{ ai_gen_id }}.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .ai-dropdown-filter__panel-{{ ai_gen_id }} {
+    padding: {{ block.settings.content_padding }}px;
+    height: {{ block.settings.dropdown_height }}px;
+    overflow-y: auto;
+    max-width: {{ block.settings.content_max_width }}px;
+    margin: 0 auto;
+  }
+
+  .ai-dropdown-filter__header-{{ ai_gen_id }} {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .ai-dropdown-filter__title-{{ ai_gen_id }} {
+    font-family: 'Halyard Display', sans-serif;
+    font-size: {{ block.settings.dropdown_title_size }}px;
+    color: {{ block.settings.text_color }};
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .ai-dropdown-filter__apply-button-{{ ai_gen_id }} {
+    padding: 12px 24px;
+    background-color: {{ block.settings.apply_button_background }};
+    color: {{ block.settings.apply_button_text_color }};
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Halyard Display', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .ai-dropdown-filter__apply-button-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.apply_button_hover_background }};
+    transform: translateY(-1px);
+  }
+
+  .ai-dropdown-filter__apply-button-{{ ai_gen_id }}:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .ai-dropdown-filter__content-area-{{ ai_gen_id }} {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-height: {{ block.settings.section_min_height }}px;
+    align-items: flex-start;
+    align-content: flex-start;
+  }
+
+  .ai-dropdown-filter__filter-button-{{ ai_gen_id }} {
+    padding: 12px 24px;
+    background-color: {{ block.settings.filter_button_background }};
+    color: {{ block.settings.filter_button_text_color }};
+    border: 1px solid {{ block.settings.filter_button_border_color }};
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Halyard Display', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    line-height: 1.4;white-space: nowrap;
+  }
+
+  .ai-dropdown-filter__filter-button-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.filter_button_hover_background }};
+    color: {{ block.settings.filter_button_hover_text_color }};
+    border-color: {{ block.settings.filter_button_hover_border_color }};transform: translateY(-1px);
+  }
+
+  .ai-dropdown-filter__filter-button-{{ ai_gen_id }}.selected {
+    background-color: {{ block.settings.filter_button_selected_background }};
+    color: {{ block.settings.filter_button_selected_text_color }};
+    border-color: {{ block.settings.filter_button_selected_border_color }};
+  }
+
+  @media screen and (max-width: 768px) {
+    .ai-dropdown-filter-{{ ai_gen_id }} {
+      {% if block.settings.position_type == 'fixed' %}
+        left: 10px;
+      {% endif %}
+    }
+
+    .ai-dropdown-filter__content-{{ ai_gen_id }} {
+      top: calc({{ block.settings.fixed_top }}px + {{ block.settings.trigger_padding_y | times: 2 | plus: 16 | plus: 8 }}px);
+    }
+
+    .ai-dropdown-filter__panel-{{ ai_gen_id }} {
+      padding: {{ block.settings.content_padding | times: 0.8 }}px;
+      height: {{ block.settings.dropdown_height }}px;
+    }
+
+    .ai-dropdown-filter__trigger-{{ ai_gen_id }} {
+      padding: {{ block.settings.trigger_padding_y | times: 0.8 }}px {{ block.settings.trigger_padding_x | times: 0.8 }}px;
+      font-size: {{ block.settings.trigger_font_size | times: 0.9 }}px;
+    }
+
+    .ai-dropdown-filter__content-area-{{ ai_gen_id }} {
+      gap: 8px;
+    }
+
+    .ai-dropdown-filter__filter-button-{{ ai_gen_id }} {
+      padding: 10px 20px;
+      font-size: 13px;
+    }
+  }
+{% endstyle %}
+
+<dropdown-filter-{{ ai_gen_id }}
+  class="ai-dropdown-filter-{{ ai_gen_id }}"
+  {{ block.shopify_attributes }}
+>
+  <button
+    class="ai-dropdown-filter__trigger-{{ ai_gen_id }}"
+    aria-expanded="false"
+    aria-controls="dropdown-content-{{ ai_gen_id }}">
+    <svg class="ai-dropdown-filter__filter-icon-{{ ai_gen_id }}" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z"/>
+    </svg>
+    <span>Filter</span>
+  </button>
+
+  <div
+    id="dropdown-content-{{ ai_gen_id }}"
+    class="ai-dropdown-filter__content-{{ ai_gen_id }}"
+  >
+    <div class="ai-dropdown-filter__panel-{{ ai_gen_id }}">
+      <div class="ai-dropdown-filter__header-{{ ai_gen_id }}">
+        <h3 class="ai-dropdown-filter__title-{{ ai_gen_id }}">{{ block.settings.dropdown_title }}</h3>
+        <button
+          class="ai-dropdown-filter__apply-button-{{ ai_gen_id }}"
+          disabled
+        >
+          {{ block.settings.apply_button_text }}
+        </button>
+      </div>
+
+      <div class="ai-dropdown-filter__content-area-{{ ai_gen_id }}">
+        {% for i in (1..20) %}
+          {% assign button_text_key = 'filter_button_' | append: i | append: '_text' %}
+          {% assign button_url_key = 'filter_button_' | append: i | append: '_url' %}
+          {% assign button_text = block.settings[button_text_key] %}
+          {% assign button_url = block.settings[button_url_key] %}
+          
+          {% if button_text != blank %}<a 
+              href="{{ button_url }}" 
+              class="ai-dropdown-filter__filter-button-{{ ai_gen_id }}"
+              data-filter-value="{{ button_text | handle }}"
+            >
+              {{ button_text }}
+            </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</dropdown-filter-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class DropdownFilter{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.selectedFilters = new Set();
+        this.initialScrollPosition = 0;
+        this.scrollThreshold = 0.2;
+        this.isOpen = false;}
+
+      connectedCallback() {
+        this.setupEventListeners();}
+
+      setupEventListeners() {
+        const trigger = this.querySelector('.ai-dropdown-filter__trigger-{{ ai_gen_id }}');
+        const content = this.querySelector('.ai-dropdown-filter__content-{{ ai_gen_id }}');
+        const applyButton = this.querySelector('.ai-dropdown-filter__apply-button-{{ ai_gen_id }}');
+        const filterButtons = this.querySelectorAll('.ai-dropdown-filter__filter-button-{{ ai_gen_id }}');
+
+        if (trigger && content) {
+          trigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            this.toggleDropdown();
+          });
+
+          if (applyButton) {
+            applyButton.addEventListener('click', (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              this.applyFilters();
+            });
+          }
+
+          filterButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+              e.preventDefault();
+              this.toggleFilter(button);
+            });
+          });document.addEventListener('click', (e) => {
+            if (!this.contains(e.target) && this.isOpen) {
+              this.closeDropdown();
+            }
+          });document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && this.isOpen) {
+              this.closeDropdown();
+            }
+          });
+
+          this.setupScrollListener();
+        }
+      }
+
+      toggleFilter(button) {
+        const filterValue = button.dataset.filterValue;
+        const url = button.getAttribute('href');
+        
+        if (button.classList.contains('selected')) {
+          button.classList.remove('selected');
+          this.selectedFilters.delete(url);
+        } else {
+          button.classList.add('selected');
+          this.selectedFilters.add(url);
+        }
+        this.updateApplyButton();
+      }
+
+      updateApplyButton() {
+        const applyButton = this.querySelector('.ai-dropdown-filter__apply-button-{{ ai_gen_id }}');
+        if (this.selectedFilters.size > 0) {
+          applyButton.disabled = false;
+        } else {
+          applyButton.disabled = true;
+        }
+      }
+
+      setupScrollListener() {
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            requestAnimationFrame(() => {
+              this.handleScroll();
+              ticking = false;
+            });
+            ticking = true;
+          }
+        });
+      }
+
+      handleScroll() {
+        if (this.selectedFilters.size === 0 || !this.isOpen) return;
+
+        const currentScroll = window.pageYOffset;
+        const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercentage = currentScroll / documentHeight;
+
+        if (scrollPercentage >= this.scrollThreshold) {
+          this.closeDropdown();
+        }
+      }
+
+      applyFilters() {
+        if (this.selectedFilters.size > 0) {
+          const firstFilter = this.selectedFilters.values().next().value;
+          if (firstFilter) {
+            window.location.href = firstFilter;
+          }
+        }
+        this.closeDropdown();
+      }
+
+      toggleDropdown() {
+        if (this.isOpen) {
+          this.closeDropdown();
+        } else {
+          this.openDropdown();
+        }
+      }
+
+      openDropdown() {
+        const trigger = this.querySelector('.ai-dropdown-filter__trigger-{{ ai_gen_id }}');
+        const content = this.querySelector('.ai-dropdown-filter__content-{{ ai_gen_id }}');
+        
+        this.initialScrollPosition = window.pageYOffset;
+        content.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+        this.isOpen = true;
+      }
+
+      closeDropdown() {
+        const trigger = this.querySelector('.ai-dropdown-filter__trigger-{{ ai_gen_id }}');
+        const content = this.querySelector('.ai-dropdown-filter__content-{{ ai_gen_id }}');
+        
+        content.classList.remove('open');
+        trigger.setAttribute('aria-expanded', 'false');
+        this.isOpen = false;
+      }
+    }
+
+    customElements.define('dropdown-filter-{{ ai_gen_id }}', DropdownFilter{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Dropdown Filter",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Position settings"
+    },
+    {
+      "type": "select",
+      "id": "position_type",
+      "label": "Position type",
+      "options": [
+        {
+          "value": "relative",
+          "label": "Normal flow"
+        },
+        {
+          "value": "fixed",
+          "label": "Fixed position"
+        }
+      ],
+      "default": "fixed"
+    },
+    {
+      "type": "range",
+      "id": "fixed_top",
+      "min": 50,
+      "max": 500,
+      "step": 10,
+      "unit": "px",
+      "label": "Distance from top",
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "fixed_left",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Distance from left",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Dropdown settings"
+    },
+    {
+      "type": "text",
+      "id": "dropdown_title",
+      "label": "Dropdown title",
+      "default": "Filter content"
+    },
+    {
+      "type": "range",
+      "id": "dropdown_height",
+      "min": 300,
+      "max": 800,
+      "step": 20,
+      "unit": "px",
+      "label": "Dropdown height",
+      "default": 500
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "min": 800,
+      "max": 1400,
+      "step": 50,
+      "unit": "px",
+      "label": "Content max width",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "dropdown_border_radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Dropdown border radius",
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "content_background",
+      "label": "Dropdown background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "dropdown_border_color",
+      "label": "Dropdown border color",
+      "default": "#e0e0e0"
+    },
+    {
+      "type": "range",
+      "id": "content_padding",
+      "min": 15,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "label": "Content padding",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "dropdown_title_size",
+      "min": 16,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Dropdown title size",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Apply button"
+    },
+    {
+      "type": "text",
+      "id": "apply_button_text",
+      "label": "Apply button text",
+      "default": "Apply filter"
+    },
+    {
+      "type": "color",
+      "id": "apply_button_background",
+      "label": "Apply button background",
+      "default": "#007bff"
+    },
+    {
+      "type": "color",
+      "id": "apply_button_text_color",
+      "label": "Apply button text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "apply_button_hover_background",
+      "label": "Apply button hover background",
+      "default": "#0056b3"
+    },
+    {
+      "type": "header",
+      "content": "Filter button style"
+    },
+    {
+      "type": "color",
+      "id": "filter_button_background",
+      "label": "Button background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "filter_button_text_color",
+      "label": "Button text color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "filter_button_border_color",
+      "label": "Button border color",
+      "default": "#e0e0e0"
+    },
+    {
+      "type": "color",
+      "id": "filter_button_hover_background",
+      "label": "Button hover background",
+      "default": "#f8f9fa"
+    },
+    {
+      "type": "color",
+      "id": "filter_button_hover_text_color",
+      "label": "Button hover text color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "filter_button_hover_border_color",
+      "label": "Button hover border color",
+      "default": "#007bff"
+    },
+    {
+      "type": "color",
+      "id": "filter_button_selected_background",
+      "label": "Selected button background",
+      "default": "#007bff"
+    },
+    {
+      "type": "color",
+      "id": "filter_button_selected_text_color",
+      "label": "Selected button text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "filter_button_selected_border_color",
+      "label": "Selected button border color",
+      "default": "#007bff"
+    },
+    {
+      "type": "header",
+      "content": "Filter buttons"
+    },
+    {
+      "type": "text",
+      "id": "filter_button_1_text",
+      "label": "Button 1 text",
+      "default": "Business"
+    },
+    {
+      "type": "url",
+      "id": "filter_button_1_url",
+      "label": "Button 1 URL"
+    },
+    {
+      "type": "text",
+      "id": "filter_button_2_text",
+      "label": "Button 2 text",
+      "default": "Menswear"
+    },
+    {
+      "type": "url",
+      "id": "filter_button_2_url",
+      "label": "Button 2 URL"
+    },
+    {
+      "type": "text",
+      "id": "filter_button_3_text",
+      "label": "Button 3 text",
+      "default": "Wedding"
+    },
+    {
+      "type": "url",
+      "id": "filter_button_3_url",
+      "label": "Button 3 URL"
+    },
+    {
+      "type": "text",
+      "id": "filter_button_4_text",
+      "label": "Button 4 text"
+    },
+    {
+      "type": "url",
+      "id": "filter_button_4_url",
+      "label": "Button 4 URL"
+    },
+    {
+      "type": "text",
+      "id": "filter_button_5_text",
+      "label": "Button 5 text"
+    },
+    {
+      "type": "url",
+      "id": "filter_button_5_url",
+      "label": "Button 5 URL"
+    },
+    {
+      "type": "text",
+      "id": "filter_button_6_text",
+      "label": "Button 6 text"
+    },
+    {
+      "type": "url",
+      "id": "filter_button_6_url",
+      "label": "Button 6 URL"
+    },
+    {
+      "type": "text",
+      "id": "filter_button_7_text",
+      "label": "Button 7 text"
+    },
+    {
+      "type": "url",
+      "id": "filter_button_7_url",
+      "label": "Button 7 URL"
+    },
+    {
+      "type": "text",
+      "id": "filter_button_8_text",
+      "label": "Button 8 text"
+    },
+    {
+      "type": "url",
+      "id": "filter_button_8_url",
+      "label": "Button 8 URL"
+    },
+    {
+      "type": "text",
+      "id": "filter_button_9_text",
+      "label": "Button 9 text"
+    },
+    {
+      "type": "url",
+      "id": "filter_button_9_url",
+      "label": "Button 9 URL"
+    },
+    {
+      "type": "text",
+      "id": "filter_button_10_text",
+      "label": "Button 10 text"
+    },
+    {
+      "type": "url",
+      "id": "filter_button_10_url",
+      "label": "Button 10 URL"
+    },
+    {
+      "type": "text",
+      "id": "filter_button_11_text",
+      "label": "Button 11 text"
+    },
+    {
+      "type": "url",
+      "id": "filter_button_11_url",
+      "label": "Button 11 URL"
+    },
+    {
+      "type": "text",
+      "id": "filter_button_12_text",
+      "label": "Button 12 text"
+    },
+    {
+      "type": "url",
+      "id": "filter_button_12_url",
+      "label": "Button 12 URL"
+    },
+    {
+      "type": "text",
+      "id": "filter_button_13_text",
+      "label": "Button 13 text"
+    },
+    {
+      "type": "url",
+      "id": "filter_button_13_url",
+      "label": "Button 13 URL"
+    },
+    {
+      "type": "text",
+      "id": "filter_button_14_text",
+      "label": "Button 14 text"
+    },
+    {
+      "type": "url",
+      "id": "filter_button_14_url",
+      "label": "Button 14 URL"
+    },
+    {
+      "type": "text",
+      "id": "filter_button_15_text",
+      "label": "Button 15 text"
+    },
+    {
+      "type": "url",
+      "id": "filter_button_15_url",
+      "label": "Button 15 URL"
+    },
+    {
+      "type": "text",
+      "id": "filter_button_16_text",
+      "label": "Button 16 text"
+    },
+    {
+      "type": "url",
+      "id": "filter_button_16_url",
+      "label": "Button 16 URL"
+    },
+    {
+      "type": "text",
+      "id": "filter_button_17_text",
+      "label": "Button 17 text"
+    },
+    {
+      "type": "url",
+      "id": "filter_button_17_url",
+      "label": "Button 17 URL"
+    },
+    {
+      "type": "text",
+      "id": "filter_button_18_text",
+      "label": "Button 18 text"
+    },
+    {
+      "type": "url",
+      "id": "filter_button_18_url",
+      "label": "Button 18 URL"
+    },
+    {
+      "type": "text",
+      "id": "filter_button_19_text",
+      "label": "Button 19 text"
+    },
+    {
+      "type": "url",
+      "id": "filter_button_19_url",
+      "label": "Button 19 URL"
+    },
+    {
+      "type": "text",
+      "id": "filter_button_20_text",
+      "label": "Button 20 text"
+    },
+    {
+      "type": "url",
+      "id": "filter_button_20_url",
+      "label": "Button 20 URL"
+    },
+    {
+      "type": "header",
+      "content": "Content area"
+    },
+    {
+      "type": "range",
+      "id": "section_min_height",
+      "min": 80,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Content area minimum height",
+      "default": 120
+    },
+    {
+      "type": "header",
+      "content": "Trigger button style"
+    },
+    {
+      "type": "range",
+      "id": "trigger_padding_x",
+      "min": 8,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Horizontal padding",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "trigger_padding_y",
+      "min": 6,
+      "max": 16,
+      "step": 2,
+      "unit": "px",
+      "label": "Vertical padding",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "trigger_border_radius",
+      "min": 0,
+      "max": 25,
+      "step": 1,
+      "unit": "px",
+      "label": "Border radius",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "trigger_font_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "trigger_background",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "trigger_text_color",
+      "label": "Text color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "trigger_border_color",
+      "label": "Border color",
+      "default": "#e0e0e0"
+    },
+    {
+      "type": "color",
+      "id": "trigger_hover_background",
+      "label": "Hover background color",
+      "default": "#f8f9fa"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#333333"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dropdown Filter"
+    }
+  ],
+  "tag": null
+}
+{% endschema %}

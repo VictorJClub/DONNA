@@ -1,0 +1,108 @@
+{% doc %}
+  @prompt
+    Create CSS code to hide a specific collage section in the footer on mobile devices only, while keeping other collage sections on the page visible on mobile. The code should target only the footer collage section and use media queries to hide it on mobile screens (max-width: 768px).
+
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .hide-mobile-wrapper-{{ ai_gen_id }} {
+    display: block;
+  }
+
+  @media screen and (max-width: 768px) {
+    .hide-mobile-wrapper-{{ ai_gen_id }} {
+      display: none !important;
+    }
+  }
+
+  .hide-mobile-content-{{ ai_gen_id }} {
+    width: 100%;}
+
+  .hide-mobile-content-{{ ai_gen_id }} h2,
+  .hide-mobile-content-{{ ai_gen_id }} h3,
+  .hide-mobile-content-{{ ai_gen_id }} h4 {
+    color: {{ block.settings.heading_color }};
+    margin-bottom: 16px;
+  }
+
+  .hide-mobile-content-{{ ai_gen_id }} p {
+    color: {{ block.settings.text_color }};
+    line-height: 1.6;
+  }
+
+  .hide-mobile-content-{{ ai_gen_id }} img {
+    max-width: 100%;
+    height: auto;
+  }
+{% endstyle %}
+
+<div class="hide-mobile-wrapper-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="hide-mobile-content-{{ ai_gen_id }}">
+    {% if block.settings.heading != blank %}
+      <h3>{{ block.settings.heading }}</h3>
+    {% endif %}
+    {% if block.settings.content != blank %}
+      {{ block.settings.content }}
+    {% endif %}
+    
+    {% if block.settings.image %}
+      <img
+        src="{{ block.settings.image | image_url: width: 800 }}"
+        alt="{{ block.settings.image.alt | escape }}"
+        loading="lazy"
+        width="{{ block.settings.image.width }}"
+        height="{{ block.settings.image.height }}"
+      >
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Hide on Mobile",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#666666"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hide on Mobile"
+    }
+  ],
+  "tag": null
+}
+{% endschema %}

@@ -1,0 +1,470 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "rich_text_c749pm": {
+      "type": "rich-text",
+      "blocks": {
+        "text_VDHKwH": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Morten Larsen i samarbejde med SUIT CLUB</strong></p>",
+            "text_2": "",
+            "text_3": "",
+            "body_size": "body3"
+          }
+        },
+        "heading_gikKtt": {
+          "type": "heading",
+          "settings": {
+            "title": "Fra manden bag Hungry.dk til succesfuld investor",
+            "heading_size": "h5"
+          }
+        }
+      },
+      "block_order": [
+        "text_VDHKwH",
+        "heading_gikKtt"
+      ],
+      "custom_css": [
+        ".rich-text__container {width: 100%; padding-top: 4rem; padding-bottom: 0rem;}"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "page-width",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 35,
+        "content_align": "center"
+      }
+    },
+    "main": {
+      "type": "blog-post",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "disabled": true,
+          "settings": {
+            "show_author": false,
+            "show_date": true,
+            "show_comment_count": false,
+            "show_share_link": false
+          }
+        },
+        "content": {
+          "type": "content",
+          "disabled": true,
+          "settings": {}
+        },
+        "footer": {
+          "type": "footer",
+          "disabled": true,
+          "settings": {
+            "show_author": false,
+            "show_date": true,
+            "show_share": true,
+            "show_next_and_previous_posts": true,
+            "show_comment_count": false
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "content",
+        "footer"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".article__breadcrumbs {color: var(--gsc-text-color-70); text-align: center; font-size: var(--gsc-fz-13); line-height: var(--gsc-lh-16); font-weight: 200;}"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "show_breadcrumbs": false,
+        "show_background": false
+      }
+    },
+    "image_banner_yAJmqD": {
+      "type": "image-banner",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "white",
+        "color_scheme_drawer": "primary",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "desktop_height": 500,
+        "mobile_height": 260,
+        "desktop_img": "shopify://shop_images/billede.jpg",
+        "mobile_img": "shopify://shop_images/Tegnebraet_4.jpg",
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "caption": "",
+        "title": "",
+        "text": "",
+        "heading_size": "h2",
+        "body_size": "body3",
+        "desktop_content_position": "align-items:center;justify-content:center;",
+        "desktop_content_align": "center",
+        "content_max_width": 528,
+        "content_spacing": 116,
+        "mobile_content_position": "align-items:center;justify-content:center;",
+        "mobile_content_align": "center",
+        "desktop_content_background": "none",
+        "mobile_content_background": "none",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_booking": false,
+        "block_1_title": "Book tid til besøg i København",
+        "block_1_text": "",
+        "block_1_page": "",
+        "btn_style": "solid",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_booking": false,
+        "block_2_title": "Book tid til besøg i København",
+        "block_2_text": "",
+        "block_2_page": "",
+        "extra_btn_style": "solid"
+      }
+    },
+    "instagram_gEi4LV": {
+      "type": "instagram",
+      "blocks": {
+        "post_3wDNGW": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/billeder_nyt-16.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        },
+        "post_dq6F98": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/billeder_nyt-15.jpg",
+            "link": "",
+            "icon": "none"
+          }
+        }
+      },
+      "block_order": [
+        "post_3wDNGW",
+        "post_dq6F98"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 40,
+        "title": "",
+        "text": "",
+        "heading_size": "h5",
+        "body_size": "body3",
+        "content_alignment": "center",
+        "img_ratio": 1.2,
+        "desktop_columns": 2,
+        "desktop_space_between_cards": 4,
+        "mobile_space_between_cards": 4,
+        "enable_carousel_on_mobile": true,
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "outline"
+      }
+    },
+    "featured_collection_XyPAzV": {
+      "type": "featured-collection",
+      "custom_css": [
+        ".product-card__title {font-family: \"halyard-display\", sans-serif !important; font-weight: 400; font-size: 14px;}",
+        ".product-card-badge {border-radius: var(--gsc-product-card-badge-border-radius, 0); font-weight: 300; padding: 0.4rem 0.8rem;}",
+        ".product-card__price-item {color: var(--gsc-text-color-100); font-weight: 400; font-size: 12px; line-height: var(--gsc-product-card-price-line-height);}",
+        ".progress-bar--with-background {display: none;}"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 32,
+        "section_layout": "carousel",
+        "title": "Shop Mortens look",
+        "heading_size": "h5",
+        "alignment": "left",
+        "collection": "",
+        "featured_products": [
+          "prestige-navy-blazer",
+          "prestige-navy-habitbukser",
+          "sort-loafer",
+          "off-white-half-zip-striktroje"
+        ],
+        "img_ratio": "default",
+        "product_card_align": "left",
+        "cards_to_show": 16,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 4,
+        "mobile_space_between_cards": 4,
+        "enable_carousel_on_mobile": true,
+        "enable_autoplay": false,
+        "autoplay_interval": 3,
+        "show_navigation_on_hover": false
+      }
+    },
+    "video_banner_8mPNa9": {
+      "type": "video-banner",
+      "settings": {
+        "color_scheme": "white",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "desktop_height": 900,
+        "mobile_height": 600,
+        "youtube_or_vimeo_video": "",
+        "video_alt_text": "",
+        "enable_autoplay": false,
+        "enable_controls": true,
+        "enable_looping": false,
+        "mute_video": true,
+        "desktop_overlay_opacity": 20,
+        "mobile_overlay_opacity": 20,
+        "subheading": "",
+        "heading": "Morten Larsen X SUIT CLUB",
+        "text": "<p>Morten Larsen deler sin historie</p>",
+        "heading_size": "h2",
+        "body_size": "body3",
+        "desktop_content_position": "center",
+        "desktop_content_align": "center",
+        "content_width": 528,
+        "content_spacing": 116,
+        "mobile_content_position": "center",
+        "mobile_content_align": "center"
+      }
+    },
+    "rich_text_37mepz": {
+      "type": "rich-text",
+      "blocks": {
+        "text_KpQUjz": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>\"Da vi solgte hele forretningen og mødte op hos advokaten for at få de sidste dokumenter på plads, sad jeg der i mit jakkesæt – og der følte jeg mig bare godt tilpas.\"</strong></p>",
+            "text_2": "",
+            "text_3": "",
+            "body_size": "body3"
+          }
+        }
+      },
+      "block_order": [
+        "text_KpQUjz"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "enable_background_around_container": false,
+        "container_size": "xsmall",
+        "section_spacing_top": 15,
+        "section_spacing_bottom": 0,
+        "content_align": "center"
+      }
+    },
+    "images_with_text_7M8fpE": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_GH3cU6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/billeder_nyt-14.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_GH3cU6"
+      ],
+      "custom_css": [],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 40,
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1.5,
+        "rotate_images": false,
+        "icon": "none",
+        "subheading": "",
+        "heading": "Find de rigtige partnere",
+        "body": "<p><strong>\"For at skabe en stor forretning er det selvfølgelig vigtigt, at du udover at have en god idé og gå på mod, finder nogle partnere, der kan det, du ikke selv kan.\" - Morten Larsen</strong></p>",
+        "heading_size": "h2",
+        "body_size": "body2",
+        "content_alignment": "left",
+        "desktop_content_width": 520,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid"
+      }
+    },
+    "2f4c6320-c9db-4663-86aa-549fc8190425": {
+      "type": "featured-collection",
+      "disabled": true,
+      "custom_css": [
+        ".product-card__title {font-family: \"halyard-display\", sans-serif !important; font-weight: 400; font-size: 14px; font-style: normal;}",
+        ".product-card-badge {border-radius: var(--gsc-product-card-badge-border-radius, 0); font-size: var(--gsc-product-card-badge-font-size); line-height: var(--gsc-product-card-badge-line-height); font-weight: 300; padding: 0.4rem 0.8rem;}",
+        ".product-card__price-item {color: var(--gsc-text-color-100); font-weight: 400; font-size: 12px; line-height: var(--gsc-product-card-price-line-height);}"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "section_layout": "carousel",
+        "title": "Udforsk udvalget",
+        "heading_size": "h5",
+        "alignment": "center",
+        "collection": "suits",
+        "featured_products": [],
+        "img_ratio": "default",
+        "product_card_align": "left",
+        "cards_to_show": 16,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 4,
+        "mobile_space_between_cards": 4,
+        "enable_carousel_on_mobile": false,
+        "enable_autoplay": false,
+        "autoplay_interval": 3,
+        "show_navigation_on_hover": false
+      }
+    },
+    "featured_collection_4ghhH3": {
+      "type": "featured-collection",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48,
+        "section_layout": "carousel",
+        "title": "Shop Mortens look",
+        "heading_size": "h5",
+        "alignment": "center",
+        "collection": "",
+        "featured_products": [
+          "prestige-gron-dobbeltradet-blazer",
+          "prestige-gronne-habitbukser",
+          "hvid-skjorte",
+          "accessory-pack-bordeaux-gra-paisley",
+          "sort-loafer"
+        ],
+        "img_ratio": "default",
+        "product_card_align": "left",
+        "cards_to_show": 16,
+        "desktop_columns": 4,
+        "desktop_space_between_cards": 4,
+        "mobile_space_between_cards": 4,
+        "enable_carousel_on_mobile": true,
+        "enable_autoplay": false,
+        "autoplay_interval": 3,
+        "show_navigation_on_hover": false
+      }
+    },
+    "images_with_text_K4mmTe": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_p4jyAc": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/billeder_nyt-18.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_p4jyAc"
+      ],
+      "custom_css": [],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "content_layout": "right",
+        "image_layout": "collage",
+        "img_ratio": 1,
+        "rotate_images": false,
+        "icon": "none",
+        "subheading": "",
+        "heading": "Livet efter hungry.dk",
+        "body": "<p><strong>\" Jeg tænkte, nu skal jeg simpelthen nyde livet: gå ture på stranden, spille noget padel. Men så opdagede jeg en detalje, nemlig at alle dem, jeg skulle spille padel med, var på arbejde. Der gik ikke mere end 6-8 måneder, før jeg bare kunne mærke, at jeg kedede mig – der skulle ske noget. Heldigvis fik jeg opkaldet fra Danmarks Radio, som spurgte, om jeg ville være løve i </strong><em><strong>Løvens Hule</strong></em><strong>. Det tog mig cirka 10 sekunder at sige ja til.\" </strong></p>",
+        "heading_size": "h2",
+        "body_size": "body2",
+        "content_alignment": "left",
+        "desktop_content_width": 400,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid"
+      }
+    },
+    "images_with_text_HHFbLe": {
+      "type": "images-with-text",
+      "blocks": {
+        "image_4ipFbT": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/billeder_nyt-17.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_4ipFbT"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "page-width",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 40,
+        "content_layout": "left",
+        "image_layout": "collage",
+        "img_ratio": 1.3,
+        "rotate_images": false,
+        "icon": "none",
+        "subheading": "",
+        "heading": "Fremgangs metode",
+        "body": "<p>\"Jeg er en type der får tingene gjort, jeg bruger ikke min tid på at lave store tunge startegier. så vil jeg hellere kaste mig ud i det med det samme, så lave 10 fejl - ret til og så komme afsted.\"</p>",
+        "heading_size": "h2",
+        "body_size": "body2",
+        "content_alignment": "left",
+        "desktop_content_width": 520,
+        "first_button_text": "",
+        "first_button_link": "",
+        "first_button_style": "solid",
+        "second_button_text": "",
+        "second_button_link": "",
+        "second_button_style": "solid"
+      }
+    }
+  },
+  "order": [
+    "rich_text_c749pm",
+    "main",
+    "image_banner_yAJmqD",
+    "instagram_gEi4LV",
+    "featured_collection_XyPAzV",
+    "video_banner_8mPNa9",
+    "rich_text_37mepz",
+    "images_with_text_7M8fpE",
+    "2f4c6320-c9db-4663-86aa-549fc8190425",
+    "featured_collection_4ghhH3",
+    "images_with_text_K4mmTe",
+    "images_with_text_HHFbLe"
+  ]
+}

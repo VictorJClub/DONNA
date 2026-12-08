@@ -1,0 +1,437 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "image_banner_ABdayc": {
+      "type": "image-banner",
+      "settings": {
+        "color_scheme": "white",
+        "enable_background_around_container": false,
+        "container_size": "full-screen",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "desktop_height": 520,
+        "mobile_height": 600,
+        "desktop_img": "shopify://shop_images/paspaajakkesaetLR-171.jpg",
+        "desktop_overlay_opacity": 60,
+        "mobile_overlay_opacity": 60,
+        "caption": "",
+        "title": "Bliv en del af SUIT CLUB",
+        "text": "<p>Velkommen til SUIT CLUBs karriereside. Du er velkommen til at bladre gennem vores side for at lære mere om, hvem vi er, og hvad vi laver.</p><p>Forhåbentlig vil dette give dig en idé om, hvad det betyder at være en del af SUIT CLUB-fællesskabet. Tag et kig på vores ledige stillinger - og vi lover dig en oplevelse for livet.</p>",
+        "heading_size": "h1",
+        "body_size": "body3",
+        "desktop_content_position": "align-items:flex-end;justify-content:flex-start;",
+        "desktop_content_align": "left",
+        "content_max_width": 792,
+        "content_spacing": 116,
+        "mobile_content_position": "align-items:center;justify-content:center;",
+        "mobile_content_align": "center",
+        "desktop_content_background": "none",
+        "mobile_content_background": "none",
+        "btn_text": "Se ledige stillinger",
+        "btn_url": "#job",
+        "btn_style": "outline",
+        "extra_btn_text": "",
+        "extra_btn_url": "",
+        "extra_btn_style": "solid"
+      }
+    },
+    "bcdc44e9-ae5f-4ce2-9431-7c65027f0e6f": {
+      "type": "rich-text",
+      "blocks": {
+        "aa3efb85-0110-41db-b61f-eaf9b5f07ec6": {
+          "type": "heading",
+          "settings": {
+            "title": "Karrier",
+            "heading_size": "h1"
+          }
+        },
+        "template--19748020355407__bcdc44e9-ae5f-4ce2-9431-7c65027f0e6f-text-1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Velkommen til SUIT CLUBs karriereside. Vil du tage et kig indenfor i vores organisation? Du er velkommen til at bladre gennem vores sider for at lære mere om, hvem vi er, og hvad vi laver.</p><p>Forhåbentlig vil dette give dig en idé om, hvad det betyder at være en del af SUIT CLUB-fællesskabet. Er du interesseret i at slutte dig til os? Tag et kig på vores ledige stillinger - og vi lover dig en oplevelse for livet.</p>",
+            "text_2": "",
+            "text_3": "",
+            "body_size": "body2"
+          }
+        }
+      },
+      "block_order": [
+        "aa3efb85-0110-41db-b61f-eaf9b5f07ec6",
+        "template--19748020355407__bcdc44e9-ae5f-4ce2-9431-7c65027f0e6f-text-1"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "custom-3",
+        "enable_background_around_container": true,
+        "container_size": "xsmall",
+        "section_spacing_top": 40,
+        "section_spacing_bottom": 20,
+        "content_align": "center"
+      }
+    },
+    "page": {
+      "type": "page",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "medium",
+        "section_spacing_top": 96,
+        "section_spacing_bottom": 96,
+        "show_heading": true
+      }
+    },
+    "custom_liquid_ffeAAX": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "custom_liquid": ""
+      }
+    },
+    "custom_html_9nXKRW": {
+      "type": "custom-html",
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "section_spacing_top": 0,
+        "section_spacing_bottom": 0,
+        "custom_html": "<div id=\"job\"></div>"
+      }
+    },
+    "faq_PE7MWG": {
+      "type": "faq",
+      "blocks": {
+        "category_jWHAMR": {
+          "type": "category",
+          "disabled": true,
+          "settings": {
+            "title": "Aalborg",
+            "icon": "none"
+          }
+        },
+        "question_qRLy83": {
+          "type": "question",
+          "disabled": true,
+          "settings": {
+            "title": "Store Manager (fuldtid) • Butik Aalborg",
+            "icon": "arrow-right",
+            "text": "<p>Er du passioneret omkring mode og enestående kundeservice? Så er det måske dig, vi søger som Salgsassistent til vores nye butik i Aalborg.</p><p><a href=\"https://cdn.shopify.com/s/files/1/0510/9111/2089/files/Store_Manager_Aalborg.pdf?v=1734421665\" target=\"_blank\"><strong>Læs stillingsopslag</strong></a></p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_YKhrbR": {
+          "type": "question",
+          "disabled": true,
+          "settings": {
+            "title": "Salgsassistent (deltid) • Butik Aalborg",
+            "icon": "arrow-right",
+            "text": "<p>Er du passioneret omkring mode og enestående kundeservice? Så er det måske dig, vi søger som Salgsassistent til vores nye butik i Aalborg.</p><p><a href=\"https://cdn.shopify.com/s/files/1/0510/9111/2089/files/Salgsassistent_Aalborg.pdf?v=1734421665\" target=\"_blank\"><strong>Læs stillingsopslag</strong></a></p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_kxpNkr": {
+          "type": "question",
+          "disabled": true,
+          "settings": {
+            "title": "Salgsassistent (fuldtid) • Butik Aalborg",
+            "icon": "arrow-right",
+            "text": "<p>Er du passioneret omkring mode og enestående kundeservice? Så er det måske dig, vi søger som Salgsassistent til vores nye butik i Aalborg.</p><p><a href=\"https://cdn.shopify.com/s/files/1/0510/9111/2089/files/Salgsassistent_Aalborg.pdf?v=1734421665\" target=\"_blank\"><strong>Læs stillingsopslag</strong></a></p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "category_HEBV4Y": {
+          "type": "category",
+          "disabled": true,
+          "settings": {
+            "title": "Aarhus",
+            "icon": "none"
+          }
+        },
+        "question_VKKVaG": {
+          "type": "question",
+          "disabled": true,
+          "settings": {
+            "title": "Salgsassistent (fuldtid) • Butik Aarhus",
+            "icon": "arrow-right",
+            "text": "<p>Er du passioneret omkring mode og enestående kundeservice? Så er det måske dig, vi søger som Salgsassistent til vores nye butik i Aarhus.</p><p><a href=\"https://dk.indeed.com/cmp/Suit-Club-1/jobs?jk=70705f84aed11e4a&start=0\" target=\"_blank\" title=\"https://dk.indeed.com/cmp/Suit-Club-1/jobs?jk=70705f84aed11e4a&start=0\"><strong>Læs stillingsopslag</strong></a></p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_hUBd6U": {
+          "type": "question",
+          "disabled": true,
+          "settings": {
+            "title": "Lagermedarbejder (fuldtid) • Central lager Aarhus - Hasselager",
+            "icon": "arrow-right",
+            "text": "<p>Vi søger en ansvarsbevidst og detaljeorienteret lagerassistent til vores centrallager i Aarhus, Hasselager. <br/>Du bliver en vigtig del af vores forsyningskæde.</p><p><a href=\"https://dk.indeed.com/cmp/Suit-Club-1/jobs?jk=55005910dd7227c1&start=0\" target=\"_blank\" title=\"https://dk.indeed.com/cmp/Suit-Club-1/jobs?jk=55005910dd7227c1&start=0\"><strong>Læs stillingsopslag</strong></a></p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "category_4TdQRg": {
+          "type": "category",
+          "disabled": true,
+          "settings": {
+            "title": "Odense",
+            "icon": "none"
+          }
+        },
+        "question_zTdBBQ": {
+          "type": "question",
+          "disabled": true,
+          "settings": {
+            "title": "Salgsassistent (deltid) • Butik Odense",
+            "icon": "arrow-right",
+            "text": "<p>Er du passioneret omkring mode og enestående kundeservice? Så er det måske dig, vi søger som Salgsassistent til vores nye butik i Odense.</p><p><a href=\"https://dk.indeed.com/cmp/Suit-Club-1/jobs?jk=34301f9d81777374&start=0\" target=\"_blank\" title=\"https://dk.indeed.com/cmp/Suit-Club-1/jobs?jk=34301f9d81777374&start=0\"><strong>Læs stillingsopslag</strong></a></p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_Gzpizt": {
+          "type": "question",
+          "disabled": true,
+          "settings": {
+            "title": "Salgsassistent (fuldtid) • Butik Aarhus",
+            "icon": "arrow-right",
+            "text": "<p>Er du passioneret omkring mode og enestående kundeservice? Så er det måske dig, vi søger som Salgsassistent til vores nye butik i Aarhus.</p><p><a href=\"https://cdn.shopify.com/s/files/1/0510/9111/2089/files/Salgsassistent_Aarhus.pdf?v=1734421665\" target=\"_blank\"><strong>Læs stillingsopslag</strong></a></p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_bUxh7H": {
+          "type": "question",
+          "disabled": true,
+          "settings": {
+            "title": "Salgsassistent (deltid) • Butik Aarhus",
+            "icon": "arrow-right",
+            "text": "<p>Er du passioneret omkring mode og enestående kundeservice? Så er det måske dig, vi søger som Salgsassistent til vores nye butik i Aarhus.</p><p><a href=\"https://cdn.shopify.com/s/files/1/0510/9111/2089/files/Salgsassistent_Aarhus.pdf?v=1734421665\" target=\"_blank\"><strong>Læs stillingsopslag</strong></a></p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "category_7RweAb": {
+          "type": "category",
+          "settings": {
+            "title": "København",
+            "icon": "none"
+          }
+        },
+        "question_c9kUrt": {
+          "type": "question",
+          "disabled": true,
+          "settings": {
+            "title": "Salgsassistent (fuldtid) • Butik København",
+            "icon": "arrow-right",
+            "text": "<p>Er du passioneret omkring mode og enestående kundeservice? Så er det måske dig, vi søger som Salgsassistent til vores nye butik i København.</p><p><a href=\"https://dk.indeed.com/cmp/Suit-Club-1/jobs?jk=d94dd92e7dfd4244&start=0\" target=\"_blank\" title=\"https://dk.indeed.com/cmp/Suit-Club-1/jobs?jk=d94dd92e7dfd4244&start=0\"><strong>Læs stillingsopslag</strong></a></p>",
+            "page": "",
+            "image_width": 100
+          }
+        },
+        "question_J4z3gr": {
+          "type": "question",
+          "settings": {
+            "title": "Inhouse skrædder (fuldtid) • Butik København",
+            "icon": "arrow-right",
+            "text": "<p>Er du passioneret omkring skrædderhåndværk, kvalitet og detaljer?<br/>Så er det måske dig, vi søger som skrædder til vores butik i København.</p><p><a href=\"https://dk.indeed.com/cmp/Suit-Club-1/jobs?jk=12ca40e1edab2184&start=0\" target=\"_blank\" title=\"https://dk.indeed.com/cmp/Suit-Club-1/jobs?jk=12ca40e1edab2184&start=0\"><strong>Læs stillingsopslag</strong></a></p>",
+            "page": "",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "category_jWHAMR",
+        "question_qRLy83",
+        "question_YKhrbR",
+        "question_kxpNkr",
+        "category_HEBV4Y",
+        "question_VKKVaG",
+        "question_hUBd6U",
+        "category_4TdQRg",
+        "question_zTdBBQ",
+        "question_Gzpizt",
+        "question_bUxh7H",
+        "category_7RweAb",
+        "question_c9kUrt",
+        "question_J4z3gr"
+      ],
+      "custom_css": [
+        ".faq__category {font-weight: 500; text-transform: normal; background-color: transparent; border-radius: var(--gsc-faq-category-border-radius, 0); align-items: center; column-gap: 1.2rem; padding: 1.6rem 2rem; display: flex;}",
+        ".faq__accordeon-plus-btn {font-weight: 300; column-gap: 1.2rem; padding: 1.6rem 1.6rem 1.6rem 2rem;}"
+      ],
+      "settings": {
+        "color_scheme": "custom-3",
+        "container_size": "xsmall",
+        "section_spacing_top": 100,
+        "section_spacing_bottom": 100,
+        "section_layout": "bottom-tabs",
+        "title": "Ledige stillinger",
+        "text": "",
+        "heading_size": "h6",
+        "body_size": "body3",
+        "btn_text": "",
+        "btn_url": "",
+        "btn_style": "solid"
+      }
+    },
+    "collage_V7NeNF": {
+      "type": "collage",
+      "blocks": {
+        "image_NxGhyi": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 2,
+            "desktop_rows": 1,
+            "image": "shopify://shop_images/20240607_STCB_0633.jpg",
+            "overlay_opacity": 40,
+            "caption": "",
+            "title": "Vores SUIT CLUB-fællesskab",
+            "text": "<p>I SUIT CLUB er vores medlemmer hjertet i alt, hvad vi laver. Vores fællesskab er præget af samarbejde, støtte, og sammenhold.</p>",
+            "heading_size": "h6",
+            "body_size": "body3",
+            "link_text": "",
+            "link": "",
+            "content_position": "bottom-center"
+          }
+        },
+        "image_DkNwYr": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 2,
+            "desktop_rows": 1,
+            "image": "shopify://shop_images/paspaajakkesaetLR-171.jpg",
+            "overlay_opacity": 40,
+            "caption": "",
+            "title": "Fleksible arbejdsformer",
+            "text": "<p>Vi tror på, at ægte fleksibilitet handler om at give dig og dit team friheden til at finde den arbejdsmetode, der passer jer bedst.</p>",
+            "heading_size": "h6",
+            "body_size": "body3",
+            "link_text": "",
+            "link": "",
+            "content_position": "bottom-center"
+          }
+        },
+        "image_P3U6Ey": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 2,
+            "desktop_rows": 1,
+            "image": "shopify://shop_images/KBH_butik_redigeret_8a27e52c-4c0f-4f30-a649-2d27ee60f14c.jpg",
+            "overlay_opacity": 40,
+            "caption": "",
+            "title": "Lederskab i SUIT CLUB",
+            "text": "<p>Deltag i en uformel og ambitiøs organisation, hvor lederskab er centralt for vores mission og daglige arbejde.</p>",
+            "heading_size": "h6",
+            "body_size": "body3",
+            "link_text": "",
+            "link": "",
+            "content_position": "bottom-center"
+          }
+        },
+        "image_Vtncnk": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 2,
+            "desktop_rows": 1,
+            "image": "shopify://shop_images/Tegnebraet_5.jpg",
+            "overlay_opacity": 40,
+            "caption": "",
+            "title": "Fordele",
+            "text": "<p>Som medlem af SUIT CLUB kan du nyde godt af mange fantastiske fordele.</p>",
+            "heading_size": "h6",
+            "body_size": "body3",
+            "link_text": "",
+            "link": "",
+            "content_position": "bottom-center"
+          }
+        },
+        "image_d4qyRX": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 2,
+            "desktop_rows": 1,
+            "image": "shopify://shop_images/Untitled_Session8686.jpg",
+            "overlay_opacity": 40,
+            "caption": "",
+            "title": "Glæde og sjov",
+            "text": "<p>Vi er på en utrolig rejse - og vi sørger altid for at fejre vores succeser og have det sjovt undervejs.</p>",
+            "heading_size": "h6",
+            "body_size": "body3",
+            "link_text": "",
+            "link": "",
+            "content_position": "bottom-center"
+          }
+        },
+        "image_R6CtnV": {
+          "type": "image",
+          "settings": {
+            "color_scheme": "white",
+            "desktop_columns": 2,
+            "desktop_rows": 1,
+            "image": "shopify://shop_images/paspaajakkesaetLR-176.jpg",
+            "overlay_opacity": 40,
+            "caption": "",
+            "title": "Udvikling og udfordringer",
+            "text": "<p>Træd ud af din komfortzone med spændende udfordringer, stort ansvar og muligheder for personlig vækst.</p>",
+            "heading_size": "h6",
+            "body_size": "body3",
+            "link_text": "",
+            "link": "",
+            "content_position": "bottom-center"
+          }
+        }
+      },
+      "block_order": [
+        "image_NxGhyi",
+        "image_DkNwYr",
+        "image_P3U6Ey",
+        "image_Vtncnk",
+        "image_d4qyRX",
+        "image_R6CtnV"
+      ],
+      "settings": {
+        "color_scheme": "default",
+        "container_size": "large",
+        "section_spacing_top": 48,
+        "section_spacing_bottom": 48,
+        "title": "",
+        "heading_size": "h5",
+        "alignment": "left",
+        "columns": 6,
+        "desktop_row_height": 380,
+        "mobile_row_height": 500,
+        "desktop_space_between_cards": 4,
+        "mobile_space_between_cards": 4,
+        "enable_carousel_on_mobile": true
+      }
+    }
+  },
+  "order": [
+    "image_banner_ABdayc",
+    "bcdc44e9-ae5f-4ce2-9431-7c65027f0e6f",
+    "page",
+    "custom_liquid_ffeAAX",
+    "custom_html_9nXKRW",
+    "faq_PE7MWG",
+    "collage_V7NeNF"
+  ]
+}
