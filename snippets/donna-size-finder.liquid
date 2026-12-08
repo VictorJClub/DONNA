@@ -252,6 +252,15 @@
   .dsf--inline .dsf-progress { padding: 0 0 1rem; }
   .dsf--inline .dsf-body { overflow: visible; padding: 1.5rem 0; }
   .dsf--inline .dsf-foot { position: sticky; bottom: 0; z-index: 1; padding: 1rem 0 calc(1rem + env(safe-area-inset-bottom)); }
+  /* data-full: fuld højde i draweret, knapperne i bunden */
+  .dsf-slot--full { display: flex; flex-direction: column; min-height: var(--dsf-full-h, calc(100dvh - 9rem)); }
+  .dsf-slot--full > .dsf { flex: 1; display: flex; flex-direction: column; }
+  .dsf-slot--full .dsf-panel { flex: 1; }
+  .dsf-slot--full .dsf-body { display: flex; flex-direction: column; }
+  .dsf-guide-open > .dsf-slot--full { min-height: 0; }
+  .dsf-guide-hidden > :not(.dsf-slot--full) { display: none !important; }
+  .dsf-guide-toggle { margin-top: auto; align-self: flex-start; padding: 1.5rem 0 0; background: none; border: 0; color: var(--dsf-ink); font: inherit; font-size: .85rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .dsf-guide-open .dsf-guide-toggle { margin-top: 1.5rem; }
   @media (prefers-reduced-motion: reduce) { .dsf-drawer, .dsf-step, .dsf-progress-bar::after { transition: none; animation: none; } }
 </style>
 
@@ -801,6 +810,40 @@
     }
     ph.appendChild(root);
     init(root);
+    if (ph.hasAttribute('data-full') && ph.getAttribute('data-mode') !== 'button') makeFull(ph, root);
+  }
+
+  // data-full: fylder draweret i fuld højde; resten af draweret (fx størrelsestabellen) skjules bag et link
+  function makeFull(ph, root) {
+    ph.classList.add('dsf-slot--full');
+    var parent = ph.parentElement;
+    var others = parent ? Array.prototype.filter.call(parent.children, function (el) { return el !== ph && el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE'; }) : [];
+    if (others.length) {
+      parent.classList.add('dsf-guide-hidden');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'dsf-guide-toggle';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = ph.getAttribute('data-guide-label') || 'Se størrelsestabel';
+      btn.addEventListener('click', function () {
+        var open = parent.classList.toggle('dsf-guide-open');
+        parent.classList.toggle('dsf-guide-hidden', !open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.textContent = open ? 'Skjul størrelsestabel' : (ph.getAttribute('data-guide-label') || 'Se størrelsestabel');
+        if (open) others[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      root.querySelector('.dsf-body').appendChild(btn);
+    }
+    var vp = ph.closest('[data-product-information-drawer-viewport]') || parent;
+    function fit() {
+      if (!vp || !vp.clientHeight) return;
+      var top = ph.getBoundingClientRect().top - vp.getBoundingClientRect().top + vp.scrollTop;
+      var pb = parseFloat(getComputedStyle(parent).paddingBottom) || 0;
+      var h = Math.round(vp.clientHeight - top - pb);
+      if (h > 320) ph.style.setProperty('--dsf-full-h', h + 'px');
+    }
+    requestAnimationFrame(fit);
+    if (window.ResizeObserver && vp) new ResizeObserver(fit).observe(vp);
   }
   function mountAll(scope) {
     (scope && scope.querySelectorAll ? scope : document).querySelectorAll('[data-sizefinder]').forEach(mount);

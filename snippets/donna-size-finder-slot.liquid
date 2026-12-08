@@ -1,6 +1,7 @@
 {%- comment -%}
   DONNA Size Finder – placeholder for et bestemt produkt (fx inde i Størrelsesguide-draweret).
   Brug:  {% render 'donna-size-finder-slot', product: product %}
+  Med full: true fylder den draweret, og resten af draweret (fx størrelsestabellen) skjules bag et link.
   Selve size-finderen indlæses én gang i layout/theme.liquid:  {% render 'donna-size-finder' %}
 
   Sådan findes modellen (første der giver et resultat):
@@ -76,5 +77,5 @@
   endif
 -%}
 {%- if dsf_models != blank -%}
-  <div class="donna-size-finder-slot" data-sizefinder data-model="{{ dsf_models | escape }}"{% if dsf_parts != blank %} data-parts="{{ dsf_parts | escape }}"{% endif %} data-title="{{ product.title | escape }}" data-product-id="{{ product.id }}"></div>
+  <div class="donna-size-finder-slot" data-sizefinder{% if full %} data-full{% endif %} data-model="{{ dsf_models | escape }}"{% if dsf_parts != blank %} data-parts="{{ dsf_parts | escape }}"{% endif %} data-title="{{ product.title | escape }}" data-product-id="{{ product.id }}"></div>
 {%- endif -%}
