@@ -10,6 +10,7 @@
     3. Bundles: valgmuligheder som "Blazer II – Camel Edition (Størrelse)"
     4. Produktets eget navn, fx "Suit Pants IV – Camel Edition"
   Farven efter "–" ignoreres, så nye farver af en stil virker automatisk.
+  Når man lukker size-finderen, vælges de anbefalede størrelser i produktets størrelsesvælger (data-targets).
   Dele uden model (fx veste og polo) springes over. Findes ingen model, vises intet.
 {%- endcomment -%}
 {%- liquid
@@ -26,14 +27,17 @@
 
   assign dsf_models = ''
   assign dsf_parts = ''
+  assign dsf_targets = ''
 
   # 1) Metafelter overstyrer
   assign dsf_m1 = product.metafields.custom.size_finder_model.value | strip
   assign dsf_m2 = product.metafields.custom.size_finder_model_2.value | strip
   if dsf_m1 != blank
     assign dsf_models = dsf_m1
+    assign dsf_targets = 'product:' | append: product.id
     if dsf_m2 != blank and dsf_m2 != dsf_m1
       assign dsf_models = dsf_m1 | append: '|' | append: dsf_m2
+      assign dsf_targets = ''
     endif
   else
     # 2-4) Find kilderne (navne på delene)
@@ -41,23 +45,25 @@
     assign dsf_bundle = product.metafields.custom.bundle_product.value
     if dsf_bundle != blank
       for item in dsf_bundle
-        assign dsf_sources = dsf_sources | append: item.title | append: '§'
+        assign dsf_sources = dsf_sources | append: item.title | append: '¤item:' | append: item.id | append: '§'
       endfor
     else
       for option in product.options
         if option contains '('
           assign dsf_opt = option | split: '(' | first
-          assign dsf_sources = dsf_sources | append: dsf_opt | append: '§'
+          assign dsf_sources = dsf_sources | append: dsf_opt | append: '¤option:' | append: option | append: '§'
         endif
       endfor
       if dsf_sources == blank
-        assign dsf_sources = product.title
+        assign dsf_sources = product.title | append: '¤product:' | append: product.id
       endif
     endif
 
     # Slå hver del op i tabellen
     assign dsf_sources = dsf_sources | split: '§'
-    for dsf_src in dsf_sources
+    for dsf_src_raw in dsf_sources
+      assign dsf_src = dsf_src_raw | split: '¤' | first
+      assign dsf_target = dsf_src_raw | split: '¤' | last
       assign dsf_style_name = dsf_src | split: '–' | first | split: ' - ' | first | strip
       assign dsf_style = dsf_style_name | downcase
       for dsf_entry in dsf_map
@@ -67,9 +73,11 @@
           if dsf_models != blank
             assign dsf_models = dsf_models | append: '|'
             assign dsf_parts = dsf_parts | append: '|'
+            assign dsf_targets = dsf_targets | append: '|'
           endif
           assign dsf_models = dsf_models | append: dsf_model
           assign dsf_parts = dsf_parts | append: dsf_style_name
+          assign dsf_targets = dsf_targets | append: dsf_target
           break
         endif
       endfor
@@ -77,5 +85,5 @@
   endif
 -%}
 {%- if dsf_models != blank -%}
-  <div class="donna-size-finder-slot" data-sizefinder{% if full %} data-full{% endif %} data-model="{{ dsf_models | escape }}"{% if dsf_parts != blank %} data-parts="{{ dsf_parts | escape }}"{% endif %} data-title="{{ product.title | escape }}" data-product-id="{{ product.id }}"></div>
+  <div class="donna-size-finder-slot" data-sizefinder{% if full %} data-full{% endif %} data-model="{{ dsf_models | escape }}"{% if dsf_parts != blank %} data-parts="{{ dsf_parts | escape }}"{% endif %}{% if dsf_targets != blank %} data-targets="{{ dsf_targets | escape }}"{% endif %} data-title="{{ product.title | escape }}" data-product-id="{{ product.id }}"></div>
 {%- endif -%}

@@ -533,11 +533,12 @@
     // Én model, eller to adskilt med | (jakkesæt: blazer + bukser)
     var items = [];
     var partLabels = (root.getAttribute('data-dsf-parts') || '').split('|');
+    var targets = (root.getAttribute('data-dsf-targets') || '').split('|');
     (root.getAttribute('data-dsf-model') || '').split('|').forEach(function (n, i) {
       n = n.trim();
       if (!n) return;
       var label = (partLabels[i] || '').trim();
-      if (MODELS[n]) items.push({ name: n, m: MODELS[n], part: label || partName(n, MODELS[n]), inText: label || partName(n, MODELS[n]).toLowerCase() });
+      if (MODELS[n]) items.push({ name: n, m: MODELS[n], part: label || partName(n, MODELS[n]), inText: label || partName(n, MODELS[n]).toLowerCase(), target: (targets[i] || '').trim() });
       else console.warn('[DONNA Size Finder] Ukendt model:', n);
     });
     if (!items.length) { root.hidden = true; return; }
@@ -742,6 +743,9 @@
         results: results.map(function (x) { return { part: x.it.part, model: x.it.name, size: x.r.size, label: x.r.label }; })
       }}));
 
+      // Vælg størrelserne i produktets størrelsesvælger, når size-finderen lukkes
+      queueSelect(root, results.filter(function (x) { return x.it.target; }).map(function (x) { return { target: x.it.target, size: x.r.size }; }));
+
       go(4);
     }
 
@@ -778,6 +782,53 @@
     var el = document.querySelector('script[data-dsf-config]');
     try { return el ? JSON.parse(el.textContent) : {}; } catch (e) { return {}; }
   }
+  // ===== Vælg anbefalet størrelse i størrelsesvælgeren =====
+  // target: item:<produkt-id> (jakkesæt-del), option:<valgmulighedens navn> (bundle), product:<produkt-id>
+  var pendingSel = [];
+  function sizeOf(v) { var m = /^\s*(\d+)/.exec(v || ''); return m ? Number(m[1]) : null; }
+  function radiosFor(target) {
+    var i = target.indexOf(':'), kind = target.slice(0, i), key = target.slice(i + 1);
+    return Array.prototype.filter.call(document.querySelectorAll('input[type="radio"]'), function (r) {
+      var name = r.name || '', form = r.getAttribute('form') || '';
+      if (kind === 'item') return name.slice(-(key.length + 2)) === '__' + key;
+      if (kind === 'option') return name === key || name.indexOf(key + '__') === 0;
+      if (kind === 'product') return name.slice(-(key.length + 2)) === '__' + key || form.indexOf('product-form-' + key + '-') === 0 || form === 'product-form-' + key;
+      return false;
+    });
+  }
+  function selectSize(sel) {
+    var hits = radiosFor(sel.target).filter(function (r) { return sizeOf(r.value) === sel.size; });
+    if (!hits.length) return false;
+    hits.forEach(function (r) { if (!r.checked && !r.disabled) r.click(); });
+    return true;
+  }
+  function isOpen(root) {
+    if (!root.isConnected) return false;
+    var dlg = root.closest('dialog');
+    if (dlg) return dlg.open;
+    if (!root.closest('product-information-drawer, [data-sidebar-body], [role="dialog"]')) return false; // ligger på siden: vælg med det samme
+    var drawer = root.closest('product-information-drawer');
+    if (drawer && drawer.getAttribute('data-aria-expanded') === 'false') return false;
+    return root.getClientRects().length > 0;
+  }
+  function applyPending() {
+    if (!pendingSel.length) return;
+    pendingSel = pendingSel.filter(function (p) {
+      if (isOpen(p.root)) return true;
+      p.items = p.items.filter(function (s) { return !selectSize(s); });
+      return p.items.length > 0 && Date.now() - p.t < 30 * 60 * 1000;
+    });
+  }
+  function queueSelect(root, items) {
+    pendingSel = pendingSel.filter(function (p) { return p.root !== root; });
+    if (items.length) pendingSel.push({ root: root, items: items, t: Date.now() });
+    applyPending();
+  }
+  function laterApply() { setTimeout(applyPending, 350); setTimeout(applyPending, 900); }
+  document.addEventListener('click', laterApply, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') laterApply(); }, true);
+  document.addEventListener('close', laterApply, true); // <dialog>
+
   var mountCounter = 0;
   function mount(ph) {
     if (ph.querySelector(':scope > .dsf')) return; // allerede monteret
@@ -792,6 +843,7 @@
     root.setAttribute('data-dsf-model', models);
     root.setAttribute('data-dsf-title', ph.getAttribute('data-title') || cfg.title || '');
     root.setAttribute('data-dsf-parts', ph.getAttribute('data-parts') || '');
+    root.setAttribute('data-dsf-targets', ph.getAttribute('data-targets') || '');
     root.setAttribute('data-dsf-product-id', ph.getAttribute('data-product-id') || (cfg.productId != null ? String(cfg.productId) : ''));
     root.setAttribute('data-dsf-sheet-url', ph.hasAttribute('data-sheet-url') ? ph.getAttribute('data-sheet-url') : (cfg.sheetUrl || ''));
     var uid = 'dsf-' + (++mountCounter);
@@ -862,7 +914,7 @@
   new MutationObserver(function () {
     if (pending) return;
     pending = true;
-    requestAnimationFrame(function () { pending = false; mountAll(); });
+    requestAnimationFrame(function () { pending = false; mountAll(); applyPending(); });
   }).observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
