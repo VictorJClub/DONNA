@@ -140,6 +140,7 @@
       <footer class="dsf-foot">
         <button type="button" class="dsf-btn dsf-btn--ghost" data-dsf-prev>Tilbage</button>
         <button type="button" class="dsf-btn dsf-btn--primary" data-dsf-next>Næste</button>
+        <button type="button" class="dsf-btn dsf-btn--primary" data-dsf-cart hidden>Læg størrelserne i kurven</button>
       </footer>
     </div>
   </dialog>
@@ -556,6 +557,7 @@
     var progress = root.querySelectorAll('[data-dsf-progress] li');
     var prevBtn = root.querySelector('[data-dsf-prev]');
     var nextBtn = root.querySelector('[data-dsf-next]');
+    var cartBtn = root.querySelector('[data-dsf-cart]');
     var step = 1, advanceTimer;
     var inline = !dialog;
 
@@ -625,7 +627,10 @@
       prevBtn.hidden = n === 1;
       prevBtn.textContent = n === 4 ? 'Ret mine svar' : 'Tilbage';
       nextBtn.textContent = n === 3 ? (multi ? 'Se mine størrelser' : 'Se min størrelse') : n === 4 ? 'Luk' : 'Næste';
-      nextBtn.hidden = inline && n === 4; // inline: dit eget drawer lukker sig selv
+      var showCart = n === 4 && items.some(function (it) { return it.target; });
+      cartBtn.hidden = !showCart;
+      cartBtn.textContent = multi ? 'Læg størrelserne i kurven' : 'Læg størrelsen i kurven';
+      nextBtn.hidden = (inline && n === 4) || showCart; // inline: dit eget drawer lukker sig selv
       bodyEl.scrollTop = 0;
       if (quiet) return; // ingen fokus/scroll ved første visning
       if (inline && root.getBoundingClientRect().top < 0) root.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -764,6 +769,11 @@
     }
 
     nextBtn.addEventListener('click', next);
+    cartBtn.addEventListener('click', function () {
+      pendingSel.forEach(function (p) { if (p.root === root) p.cartUntil = Date.now() + 6000; });
+      if (dialog) dialog.close(); else closeHost(root);
+      laterApply();
+    });
     prevBtn.addEventListener('click', function () { go(step === 4 ? 1 : step - 1); });
     form.addEventListener('submit', function (e) { e.preventDefault(); next(); }); // Enter i felterne
     form.addEventListener('click', function (e) { // gå videre, når alle spørgsmål på trinnet er besvaret
@@ -798,9 +808,9 @@
   }
   function selectSize(sel) {
     var hits = radiosFor(sel.target).filter(function (r) { return sizeOf(r.value) === sel.size; });
-    if (!hits.length) return false;
+    if (!hits.length) return null;
     hits.forEach(function (r) { if (!r.checked && !r.disabled) r.click(); });
-    return true;
+    return hits[0];
   }
   function isOpen(root) {
     if (!root.isConnected) return false;
@@ -815,14 +825,37 @@
     if (!pendingSel.length) return;
     pendingSel = pendingSel.filter(function (p) {
       if (isOpen(p.root)) return true;
-      p.items = p.items.filter(function (s) { return !selectSize(s); });
-      return p.items.length > 0 && Date.now() - p.t < 30 * 60 * 1000;
+      p.items = p.items.filter(function (s) { var hit = selectSize(s); if (hit && !p.anchor) p.anchor = hit; return !hit; });
+      if (!p.items.length) {
+        if (p.cartUntil && Date.now() < p.cartUntil) addToCart(p.anchor, p.root.getAttribute('data-dsf-product-id'), 0);
+        return false;
+      }
+      return Date.now() - p.t < 30 * 60 * 1000;
     });
   }
   function queueSelect(root, items) {
     pendingSel = pendingSel.filter(function (p) { return p.root !== root; });
     if (items.length) pendingSel.push({ root: root, items: items, t: Date.now() });
     applyPending();
+  }
+  // Luk det drawer, size-finderen ligger i (temaets egen luk-knap)
+  function closeHost(root) {
+    var drawer = root.closest('product-information-drawer');
+    if (!drawer) return;
+    var btn = drawer.id && drawer.querySelector('[data-sidebar-button][data-sidebar-id="' + drawer.id + '"]');
+    if (btn) btn.click();
+    else if (typeof drawer.unmount === 'function') { drawer.unmount(); drawer.setAttribute('data-aria-expanded', 'false'); }
+  }
+  // Tryk på temaets egen "Læg i kurv"-knap for størrelsesvælgeren
+  function addToCart(anchor, productId, tries) {
+    setTimeout(function () {
+      var btn = null, scope = anchor && anchor.isConnected && anchor.closest('product-information-drawer');
+      if (scope) btn = scope.querySelector('.product-information-drawer__footer button.atc, .product-information-drawer__footer button[name="add"], button.atc, button[name="add"]');
+      if (!btn && anchor && anchor.form) btn = anchor.form.querySelector('button[type="submit"]') || document.querySelector('button[type="submit"][form="' + anchor.form.id + '"]');
+      if (!btn && productId) btn = document.querySelector('product-form[data-product-id="' + productId + '"] button.atc, product-form[data-product-id="' + productId + '"] button[type="submit"]');
+      if (btn && !btn.disabled) btn.click();
+      else if (tries < 6) addToCart(anchor, productId, tries + 1);
+    }, 400);
   }
   function laterApply() { setTimeout(applyPending, 350); setTimeout(applyPending, 900); }
   document.addEventListener('click', laterApply, true);
