@@ -1,20 +1,79 @@
 {%- comment -%}
   DONNA Size Finder – placeholder for et bestemt produkt (fx inde i Størrelsesguide-draweret).
   Brug:  {% render 'donna-size-finder-slot', product: product %}
-  Viser intet, hvis produktet ikke har metafeltet custom.size_finder_model.
   Selve size-finderen indlæses én gang i layout/theme.liquid:  {% render 'donna-size-finder' %}
+
+  Sådan findes modellen (første der giver et resultat):
+    1. Metafeltet custom.size_finder_model (+ custom.size_finder_model_2) – overstyrer alt andet
+    2. Jakkesæt: delene i metafeltet custom.bundle_product ("Bundle samlet sæt")
+    3. Bundles: valgmuligheder som "Blazer II – Camel Edition (Størrelse)"
+    4. Produktets eget navn, fx "Suit Pants IV – Camel Edition"
+  Farven efter "–" ignoreres, så nye farver af en stil virker automatisk.
+  Dele uden model (fx veste og polo) springes over. Findes ingen model, vises intet.
 {%- endcomment -%}
 {%- liquid
+  # ===== STIL → MODEL (ret her) =====
+  # Venstre: stilnavn som i produkttitlen, med små bogstaver og uden farve.
+  # Højre: modelnavn præcis som i size-finderen / Excel-arket.
+  # Stilarter, der ikke står her, får ingen size-finder.
+  assign dsf_map = 'suit pants i=Straight Fit;suit pants flare=Flare Pants;suit skirt ii=Skirt;suit skirt iii=Skirt;statement shirt=Statement Shirt'
+  # Afventer bekræftelse – tilføj til listen ovenfor, når de er på plads, fx:
+  #   blazer i=?;blazer ii=?;blazer iii=Cropped Double-Breasted;blazer iv=?;blazer v=Design 5 Jacket;
+  #   suit pants iv=Wide Leg;sculpted shirt=Fitted Shirt
+  assign dsf_map = dsf_map | split: ';'
+
+  assign dsf_models = ''
+  assign dsf_parts = ''
+
+  # 1) Metafelter overstyrer
   assign dsf_m1 = product.metafields.custom.size_finder_model.value | strip
   assign dsf_m2 = product.metafields.custom.size_finder_model_2.value | strip
-  assign dsf_models = ''
   if dsf_m1 != blank
     assign dsf_models = dsf_m1
     if dsf_m2 != blank and dsf_m2 != dsf_m1
       assign dsf_models = dsf_m1 | append: '|' | append: dsf_m2
     endif
+  else
+    # 2-4) Find kilderne (navne på delene)
+    assign dsf_sources = ''
+    assign dsf_bundle = product.metafields.custom.bundle_product.value
+    if dsf_bundle != blank
+      for item in dsf_bundle
+        assign dsf_sources = dsf_sources | append: item.title | append: '§'
+      endfor
+    else
+      for option in product.options
+        if option contains '('
+          assign dsf_opt = option | split: '(' | first
+          assign dsf_sources = dsf_sources | append: dsf_opt | append: '§'
+        endif
+      endfor
+      if dsf_sources == blank
+        assign dsf_sources = product.title
+      endif
+    endif
+
+    # Slå hver del op i tabellen
+    assign dsf_sources = dsf_sources | split: '§'
+    for dsf_src in dsf_sources
+      assign dsf_style_name = dsf_src | split: '–' | first | split: ' - ' | first | strip
+      assign dsf_style = dsf_style_name | downcase
+      for dsf_entry in dsf_map
+        assign dsf_key = dsf_entry | split: '=' | first | strip
+        if dsf_key == dsf_style
+          assign dsf_model = dsf_entry | split: '=' | last | strip
+          if dsf_models != blank
+            assign dsf_models = dsf_models | append: '|'
+            assign dsf_parts = dsf_parts | append: '|'
+          endif
+          assign dsf_models = dsf_models | append: dsf_model
+          assign dsf_parts = dsf_parts | append: dsf_style_name
+          break
+        endif
+      endfor
+    endfor
   endif
 -%}
 {%- if dsf_models != blank -%}
-  <div class="donna-size-finder-slot" data-sizefinder data-model="{{ dsf_models | escape }}" data-title="{{ product.title | escape }}" data-product-id="{{ product.id }}"></div>
+  <div class="donna-size-finder-slot" data-sizefinder data-model="{{ dsf_models | escape }}"{% if dsf_parts != blank %} data-parts="{{ dsf_parts | escape }}"{% endif %} data-title="{{ product.title | escape }}" data-product-id="{{ product.id }}"></div>
 {%- endif -%}

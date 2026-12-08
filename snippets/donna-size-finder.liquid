@@ -31,6 +31,7 @@
     data-label="Find din blazer-størrelse" – knaptekst (kun med data-mode="button")
     data-title="Jakkesæt i uld"            – produktnavn i teksterne
     data-product-id="123"                  – produkt-id til Google Sheet (sættes af donna-size-finder-slot)
+    data-parts="Blazer II|Suit Pants IV"   – navne på delene (sættes af donna-size-finder-slot)
 {%- endcomment -%}
 
 {%- liquid
@@ -522,11 +523,13 @@
 
     // Én model, eller to adskilt med | (jakkesæt: blazer + bukser)
     var items = [];
-    (root.getAttribute('data-dsf-model') || '').split('|').forEach(function (n) {
+    var partLabels = (root.getAttribute('data-dsf-parts') || '').split('|');
+    (root.getAttribute('data-dsf-model') || '').split('|').forEach(function (n, i) {
       n = n.trim();
       if (!n) return;
-      if (MODELS[n]) items.push({ name: n, m: MODELS[n], part: partName(n, MODELS[n]) });
-      else console.warn('[DONNA Size Finder] Ukendt model i metafelt:', n);
+      var label = (partLabels[i] || '').trim();
+      if (MODELS[n]) items.push({ name: n, m: MODELS[n], part: label || partName(n, MODELS[n]), inText: label || partName(n, MODELS[n]).toLowerCase() });
+      else console.warn('[DONNA Size Finder] Ukendt model:', n);
     });
     if (!items.length) { root.hidden = true; return; }
     var multi = items.length > 1;
@@ -548,7 +551,7 @@
 
     var shapeNames = shapeKinds.map(function (k) { return 'shape-' + k; });
     var fitNames = items.map(function (it, i) { return 'fit-' + i; });
-    var partsLower = items.map(function (it) { return it.part.toLowerCase(); });
+    var partsLower = items.map(function (it) { return it.inText; }); // stilnavne beholder store bogstaver
 
     // Trin 1
     root.querySelector('[data-dsf-intro]').innerHTML = multi
@@ -678,12 +681,12 @@
       if (out.length) {
         var rg = out[0].r.range;
         notes.push(multi
-          ? 'Dine mål ligger uden for det, vi har testet ' + joinDa(out.map(function (x) { return x.it.part.toLowerCase(); })) + ' på. Se anbefalingen som et udgangspunkt, og kontakt os gerne for personlig vejledning.'
+          ? 'Dine mål ligger uden for det, vi har testet ' + joinDa(out.map(function (x) { return x.it.inText; })) + ' på. Se anbefalingen som et udgangspunkt, og kontakt os gerne for personlig vejledning.'
           : 'Dine mål ligger uden for det, vi har testet modellen på (' + rg.hMin + '–' + rg.hMax + ' cm, ' + rg.wMin + '–' + rg.wMax + ' kg). Se anbefalingen som et udgangspunkt, og kontakt os gerne for personlig vejledning.');
       }
       if (over.length) {
         notes.push('Ud fra dine svar kan du have brug for mere plads, end vores største størrelse ' +
-          (multi ? 'i ' + joinDa(over.map(function (x) { return x.it.part.toLowerCase(); })) + ' ' : 'i denne model ') +
+          (multi ? 'i ' + joinDa(over.map(function (x) { return x.it.inText; })) + ' ' : 'i denne model ') +
           'giver. Tjek målene nedenfor, eller kontakt os gerne.');
       }
       var note = root.querySelector('[data-dsf-note]');
@@ -779,6 +782,7 @@
     root.className = 'dsf';
     root.setAttribute('data-dsf-model', models);
     root.setAttribute('data-dsf-title', ph.getAttribute('data-title') || cfg.title || '');
+    root.setAttribute('data-dsf-parts', ph.getAttribute('data-parts') || '');
     root.setAttribute('data-dsf-product-id', ph.getAttribute('data-product-id') || (cfg.productId != null ? String(cfg.productId) : ''));
     root.setAttribute('data-dsf-sheet-url', ph.hasAttribute('data-sheet-url') ? ph.getAttribute('data-sheet-url') : (cfg.sheetUrl || ''));
     var uid = 'dsf-' + (++mountCounter);
