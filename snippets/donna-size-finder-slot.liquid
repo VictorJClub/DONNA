@@ -16,10 +16,11 @@
   # Venstre: stilnavn som i produkttitlen, med små bogstaver og uden farve.
   # Højre: modelnavn præcis som i size-finderen / Excel-arket.
   # Stilarter, der ikke står her, får ingen size-finder.
-  assign dsf_map = 'suit pants i=Straight Fit;suit pants flare=Flare Pants;suit skirt ii=Skirt;suit skirt iii=Skirt;statement shirt=Statement Shirt'
-  # Afventer bekræftelse – tilføj til listen ovenfor, når de er på plads, fx:
-  #   blazer i=?;blazer ii=?;blazer iii=Cropped Double-Breasted;blazer iv=?;blazer v=Design 5 Jacket;
-  #   suit pants iv=Wide Leg;sculpted shirt=Fitted Shirt
+  assign dsf_map = 'suit pants i=Straight Fit;suit pants iv=Wide Leg;suit pants flare=Flare Pants;suit skirt ii=Skirt;suit skirt iii=Skirt;statement shirt=Statement Shirt;sculpted shirt=Fitted Shirt;blazer i=Regular Blazer;blazer ii=Oversized Blazer;blazer iii=Cropped Double-Breasted;blazer iv=Fitted Blazer;blazer v=Design 5 Jacket'
+  # Gæt ud fra produktbeskrivelserne (ret hvis forkert):
+  #   Blazer I "klassisk enkeltradet" → Regular Blazer, Blazer II "boxy" → Oversized Blazer,
+  #   Blazer III dobbeltradet → Cropped Double-Breasted, Blazer IV "kort, figursyet" → Fitted Blazer,
+  #   Blazer V → Design 5 Jacket, Suit Pants IV "bredt fald" → Wide Leg, Sculpted Shirt → Fitted Shirt
   assign dsf_map = dsf_map | split: ';'
 
   assign dsf_models = ''
