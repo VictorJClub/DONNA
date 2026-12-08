@@ -1,0 +1,821 @@
+{%- comment -%}
+  DONNA Size Finder – drawer i 3 trin + resultat
+  Kilde: DONNA_Size_Finder_Master_11_Models_V1.xlsx
+  Logik: anbefalet = clamp(basis(højde, vægt) + justering(kropsform, pasform), 34, maks for modellen)
+
+  OPSÆTNING
+  1) Indlæs koden ÉN gang, i layout/theme.liquid lige før </body>:
+       {% render 'donna-size-finder' %}
+     Valgfrit:  {% render 'donna-size-finder', sheet_url: 'https://script.google.com/macros/s/…/exec', link_text: 'Find din størrelse' %}
+  2) Placér size-finderen hvor du vil, fx inde i dit eget drawer:
+       <div id="sc-sizefinder-root" data-sizefinder></div>
+     Den vises direkte i placeholderen (progressbar, trin og resultat) – uden egen knap eller drawer.
+     Vil du i stedet have en knap, der åbner size-finderens eget drawer:
+       <div data-sizefinder data-mode="button"></div>
+     Du kan have flere placeholders på samme side (brug kun id'et én gang pr. side).
+
+  TIL DIT EGET DRAWER (JavaScript)
+    DonnaSizeFinder.reset()                    – start forfra på trin 1 (fx når dit drawer åbnes)
+    DonnaSizeFinder.mount()                    – vis placeholders, der er indsat senere
+    document.addEventListener('sizefinder:result', e => console.log(e.detail))
+      – udløses når kunden får sin anbefaling; e.detail.results = [{ part, model, size, label }]
+
+  Placeholderen bruger produktets metafelter:
+    custom.size_finder_model    – en af de 11 modeller
+    custom.size_finder_model_2  – jakkesæt: den anden del (fx bukserne)
+  Er der ingen model, forbliver placeholderen tom.
+
+  Valgfrie attributter på placeholderen:
+    data-model="Fitted Blazer|Wide Leg"   – tving model(ler), fx på en landingsside uden produkt
+    data-mode="button"                     – vis en knap, der åbner size-finderens eget drawer
+    data-label="Find din blazer-størrelse" – knaptekst (kun med data-mode="button")
+    data-title="Jakkesæt i uld"            – produktnavn i teksterne
+    data-product-id="123"                  – produkt-id til Google Sheet (sættes af donna-size-finder-slot)
+{%- endcomment -%}
+
+{%- liquid
+  assign dsf_models = ''
+  if product
+    assign dsf_model = product.metafields.custom.size_finder_model.value | strip
+    assign dsf_model_2 = product.metafields.custom.size_finder_model_2.value | strip
+    if dsf_model != blank
+      assign dsf_models = dsf_model
+      if dsf_model_2 != blank and dsf_model_2 != dsf_model
+        assign dsf_models = dsf_model | append: '|' | append: dsf_model_2
+      endif
+    endif
+  endif
+  assign dsf_label = link_text | default: 'Find din størrelse'
+  assign dsf_sheet_url = sheet_url | default: 'https://script.google.com/macros/s/AKfycbw_KSI3rBEPYyH2uaYHKpq2ZyZui0KtjAxaQHeu_sE8w1IiVqPm66ODpNzYKDEneBHw7A/exec' | strip
+-%}
+
+<script type="application/json" data-dsf-config>
+  {
+    "models": {{ dsf_models | json }},
+    "title": {% if product %}{{ product.title | json }}{% else %}""{% endif %},
+    "productId": {% if product %}{{ product.id | json }}{% else %}""{% endif %},
+    "label": {{ dsf_label | json }},
+    "sheetUrl": {{ dsf_sheet_url | json }}
+  }
+</script>
+
+<template data-dsf-template>
+  <button type="button" class="dsf-trigger" data-dsf-open aria-haspopup="dialog" aria-controls="__ID__">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="10" rx="1"/><path d="M6 7v4M10 7v3M14 7v4M18 7v3"/></svg>
+    <span>__LABEL__</span>
+  </button>
+
+  <dialog id="__ID__" class="dsf-drawer" aria-labelledby="__ID__-title">
+    <div class="dsf-panel">
+      <header class="dsf-head">
+        <h2 id="__ID__-title" class="dsf-title">Find din størrelse</h2>
+        <button type="button" class="dsf-close" data-dsf-close aria-label="Luk">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+      </header>
+
+      <nav class="dsf-progress" aria-label="Fremskridt">
+        <ol class="dsf-progress-list" data-dsf-progress>
+          <li><span class="dsf-progress-bar"></span><span class="dsf-progress-label">Mål</span></li>
+          <li><span class="dsf-progress-bar"></span><span class="dsf-progress-label">Kropsform</span></li>
+          <li><span class="dsf-progress-bar"></span><span class="dsf-progress-label">Pasform</span></li>
+          <li><span class="dsf-progress-bar"></span><span class="dsf-progress-label">Resultat</span></li>
+        </ol>
+      </nav>
+
+      <div class="dsf-body" data-dsf-body>
+        <form class="dsf-form" data-dsf-form novalidate>
+          <section class="dsf-step" data-dsf-step="1">
+            <p class="dsf-kicker">Trin 1 af 3</p>
+            <h3 class="dsf-step-title" tabindex="-1">Hvad er dine mål?</h3>
+            <p class="dsf-intro" data-dsf-intro></p>
+            <div class="dsf-row">
+              <label class="dsf-field">
+                <span class="dsf-label">Højde</span>
+                <span class="dsf-input-wrap">
+                  <input type="number" name="height" inputmode="numeric" min="140" max="210" step="1" placeholder="fx 170" autocomplete="off">
+                  <span class="dsf-unit">cm</span>
+                </span>
+              </label>
+              <label class="dsf-field">
+                <span class="dsf-label">Vægt</span>
+                <span class="dsf-input-wrap">
+                  <input type="number" name="weight" inputmode="numeric" min="35" max="150" step="1" placeholder="fx 65" autocomplete="off">
+                  <span class="dsf-unit">kg</span>
+                </span>
+              </label>
+            </div>
+          </section>
+
+          <section class="dsf-step" data-dsf-step="2" hidden>
+            <p class="dsf-kicker">Trin 2 af 3</p>
+            <h3 class="dsf-step-title" tabindex="-1" data-dsf-shape-title></h3>
+            <p class="dsf-intro" data-dsf-shape-intro></p>
+            <div data-dsf-shape-groups></div>
+          </section>
+
+          <section class="dsf-step" data-dsf-step="3" hidden>
+            <p class="dsf-kicker">Trin 3 af 3</p>
+            <h3 class="dsf-step-title" tabindex="-1">Hvordan kan du lide, at den sidder?</h3>
+            <p class="dsf-intro" data-dsf-fit-intro></p>
+            <div data-dsf-fit-groups></div>
+          </section>
+
+          <p class="dsf-error" data-dsf-error role="alert" hidden></p>
+          <button type="submit" hidden aria-hidden="true" tabindex="-1"></button>
+        </form>
+
+        <section class="dsf-step dsf-result" data-dsf-step="4" hidden aria-live="polite">
+          <h3 class="dsf-kicker dsf-result-kicker" tabindex="-1">Vi anbefaler</h3>
+          <div data-dsf-results></div>
+          <ul class="dsf-chips" data-dsf-summary></ul>
+          <p class="dsf-note" data-dsf-note hidden></p>
+          <div data-dsf-measures></div>
+
+          <p class="dsf-disclaimer">Anbefalingen er vejledende og bygger på højde, vægt og din egen vurdering af kropsform. Er du i tvivl, er du velkommen til at kontakte os.</p>
+        </section>
+      </div>
+
+      <footer class="dsf-foot">
+        <button type="button" class="dsf-btn dsf-btn--ghost" data-dsf-prev>Tilbage</button>
+        <button type="button" class="dsf-btn dsf-btn--primary" data-dsf-next>Næste</button>
+      </footer>
+    </div>
+  </dialog>
+</template>
+
+<style>
+  /* Tilpas farver/afstande her */
+  .dsf { --dsf-ink: #111; --dsf-muted: #6b6b6b; --dsf-line: #dcdcdc; --dsf-bg: #fff; --dsf-soft: #f5f4f2; --dsf-accent: #111; --dsf-accent-ink: #fff; --dsf-body: #dcd7d0; --dsf-radius: 0px; --dsf-width: 460px; }
+  .dsf-trigger { display: inline-flex; align-items: center; gap: .5em; padding: 0; margin: .25rem 0; background: none; border: 0; color: inherit; font: inherit; font-size: .9em; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .dsf-drawer { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(var(--dsf-width), 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh; padding: 0; border: 0; background: var(--dsf-bg); color: var(--dsf-ink); font: inherit; box-shadow: -8px 0 40px rgba(0,0,0,.12); transform: translateX(100%); transition: transform .3s ease, overlay .3s allow-discrete, display .3s allow-discrete; }
+  .dsf-drawer[open] { transform: translateX(0); }
+  @starting-style { .dsf-drawer[open] { transform: translateX(100%); } }
+  .dsf-drawer::backdrop { background: rgba(0,0,0,.4); }
+  .dsf-panel { display: flex; flex-direction: column; height: 100%; }
+  .dsf-head { display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 1.5rem .9rem; }
+  .dsf-title { margin: 0; font-size: 1.05rem; font-weight: 500; letter-spacing: .02em; }
+  .dsf-close { display: grid; place-items: center; width: 40px; height: 40px; margin-right: -10px; background: none; border: 0; color: inherit; cursor: pointer; }
+
+  /* Progressbar */
+  .dsf-progress { padding: 0 1.5rem 1rem; border-bottom: 1px solid var(--dsf-line); }
+  .dsf-progress-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .dsf-progress-list li { display: flex; flex-direction: column; gap: .45rem; }
+  .dsf-progress-bar { position: relative; display: block; height: 3px; background: var(--dsf-line); overflow: hidden; }
+  .dsf-progress-bar::after { content: ""; position: absolute; inset: 0; background: var(--dsf-ink); transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
+  .dsf-progress-list li.is-done .dsf-progress-bar::after, .dsf-progress-list li.is-current .dsf-progress-bar::after { transform: scaleX(1); }
+  .dsf-progress-label { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--dsf-muted); }
+  .dsf-progress-list li.is-current .dsf-progress-label { color: var(--dsf-ink); font-weight: 500; }
+
+  .dsf-body { flex: 1; overflow-y: auto; padding: 1.5rem; }
+  .dsf-step { animation: dsf-in .3s ease; }
+  @keyframes dsf-in { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+  .dsf-kicker { display: block; margin: 0 0 .35rem; color: var(--dsf-muted); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+  .dsf-step-title { display: block; margin: 0 0 .5rem; padding: 0; font-size: 1.35rem; font-weight: 400; line-height: 1.25; outline: none; }
+  .dsf-intro { margin: 0 0 1.5rem; color: var(--dsf-muted); font-size: .92rem; line-height: 1.5; }
+  .dsf-intro strong { color: var(--dsf-ink); font-weight: 500; }
+  .dsf-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .dsf-field { display: flex; flex-direction: column; gap: .4rem; }
+  .dsf-label { display: block; margin: 0 0 .5rem; font-size: .75rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+  .dsf-field .dsf-label { margin: 0; }
+  .dsf-input-wrap { position: relative; display: block; }
+  .dsf-input-wrap input { box-sizing: border-box; width: 100%; height: 52px; padding: 0 2.6rem 0 .9rem; border: 1px solid var(--dsf-line); border-radius: var(--dsf-radius); background: var(--dsf-bg); color: inherit; font: inherit; font-size: 1.05rem; -moz-appearance: textfield; }
+  .dsf-input-wrap input::-webkit-outer-spin-button, .dsf-input-wrap input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .dsf-input-wrap input:focus { outline: 2px solid var(--dsf-ink); outline-offset: -1px; }
+  .dsf-unit { position: absolute; right: .9rem; top: 50%; transform: translateY(-50%); color: var(--dsf-muted); font-size: .9rem; pointer-events: none; }
+  .dsf-group { scroll-margin-top: 1rem; }
+  .dsf-group + .dsf-group { margin-top: 1.75rem; }
+  .dsf-group-title { margin: 0 0 .25rem; font-size: .8rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+  .dsf-group-hint { margin: 0 0 .7rem; color: var(--dsf-muted); font-size: .85rem; }
+
+  /* Billedkort */
+  .dsf-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+  .dsf-card { position: relative; display: block; }
+  .dsf-card input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .dsf-card-inner { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; border: 1px solid var(--dsf-line); border-radius: var(--dsf-radius); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+  .dsf-card-img { display: grid; place-items: center; padding: .9rem .5rem .4rem; background: var(--dsf-soft); }
+  .dsf-card-img svg { display: block; width: 100%; max-width: 92px; height: auto; }
+  .dsf-card-text { padding: .6rem .6rem .7rem; text-align: center; }
+  .dsf-card-text b { display: block; font-weight: 500; font-size: .88rem; line-height: 1.25; }
+  .dsf-card-text small { display: block; margin-top: .25rem; color: var(--dsf-muted); font-size: .76rem; line-height: 1.35; }
+  .dsf-card:hover .dsf-card-inner { border-color: #999; }
+  .dsf-card input:checked + .dsf-card-inner { border-color: var(--dsf-ink); box-shadow: inset 0 0 0 1px var(--dsf-ink); }
+  .dsf-card input:focus-visible + .dsf-card-inner { outline: 2px solid var(--dsf-ink); outline-offset: 2px; }
+
+  /* Silhuetter */
+  .dsf-sil-body { fill: var(--dsf-body); }
+  .dsf-sil-garment { fill: var(--dsf-ink); fill-opacity: .1; stroke: var(--dsf-ink); stroke-width: 1.1; stroke-linejoin: round; }
+  .dsf-sil-line { fill: none; stroke: var(--dsf-ink); stroke-width: .8; stroke-linecap: round; }
+  .dsf-sil-contour { fill: none; stroke: #8c857c; stroke-width: .7; stroke-linecap: round; }
+  .dsf-sil-mark { fill: var(--dsf-ink); }
+
+  .dsf-error { margin: 1rem 0 0; color: #b42318; font-size: .9rem; }
+
+  /* Resultat */
+  .dsf-result { text-align: center; }
+  .dsf-result-kicker { margin-top: .5rem; font-weight: 400; outline: none; }
+  .dsf-results--multi { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: .6rem 0 1rem; }
+  .dsf-result-item { padding: 1rem .5rem; background: var(--dsf-soft); }
+  .dsf-result-part { margin: 0; font-size: .75rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+  .dsf-result-item .dsf-result-size { margin: .3rem 0 .2rem; font-size: 2rem; }
+  .dsf-result-item .dsf-result-model { margin: 0; font-size: .8rem; }
+  .dsf-result-size { margin: .2rem 0 .3rem; font-size: 3rem; font-weight: 400; line-height: 1.1; }
+  .dsf-result-model { margin: 0 0 1rem; color: var(--dsf-muted); font-size: .92rem; }
+  .dsf-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin: 0 0 1.5rem; padding: 0; list-style: none; }
+  .dsf-chips li { padding: .35rem .7rem; background: var(--dsf-soft); font-size: .8rem; }
+  .dsf-note { margin: 0 0 1.5rem; padding: .8rem .9rem; background: var(--dsf-soft); font-size: .88rem; line-height: 1.45; text-align: left; }
+  .dsf-measure { margin: 0 0 1.25rem; text-align: left; }
+  .dsf-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  .dsf-table th, .dsf-table td { padding: .55rem 0; border-bottom: 1px solid var(--dsf-line); font-weight: 400; text-align: left; }
+  .dsf-table td { text-align: right; font-variant-numeric: tabular-nums; }
+  .dsf-small { margin: .5rem 0 0; color: var(--dsf-muted); font-size: .76rem; }
+  .dsf-measure-note { margin: -.5rem 0 1.25rem; text-align: left; }
+  .dsf-disclaimer { margin: 0; color: var(--dsf-muted); font-size: .76rem; line-height: 1.5; text-align: left; }
+
+  /* Footer-knapper */
+  .dsf-foot { display: flex; gap: .6rem; padding: 1rem 1.5rem calc(1rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--dsf-line); background: var(--dsf-bg); }
+  .dsf-btn { flex: 1 1 auto; min-height: 50px; padding: .8rem 1rem; white-space: nowrap; border: 1px solid var(--dsf-accent); border-radius: var(--dsf-radius); font: inherit; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+  .dsf-btn[hidden] { display: none; }
+  .dsf-btn--primary { flex: 2; background: var(--dsf-accent); color: var(--dsf-accent-ink); }
+  .dsf-btn--ghost { background: transparent; color: var(--dsf-ink); }
+
+  @media (max-width: 480px) {
+    .dsf-head, .dsf-progress, .dsf-body, .dsf-foot { padding-left: 1rem; padding-right: 1rem; }
+    .dsf-cards { gap: .4rem; }
+    .dsf-card-text small { display: none; }
+    .dsf-progress-label { font-size: .62rem; letter-spacing: .03em; }
+  }
+  /* Inline: vises direkte i din egen container/drawer */
+  .dsf--inline { color: var(--dsf-ink); }
+  .dsf--inline .dsf-panel { height: auto; }
+  .dsf--inline .dsf-progress { padding: 0 0 1rem; }
+  .dsf--inline .dsf-body { overflow: visible; padding: 1.5rem 0; }
+  .dsf--inline .dsf-foot { position: sticky; bottom: 0; z-index: 1; padding: 1rem 0 calc(1rem + env(safe-area-inset-bottom)); }
+  @media (prefers-reduced-motion: reduce) { .dsf-drawer, .dsf-step, .dsf-progress-bar::after { transition: none; animation: none; } }
+</style>
+
+<script>
+(function () {
+  if (window.DonnaSizeFinder) return;
+
+  /* ===== DATA (fra Excel) ===== */
+  /* Basisstørrelse: rækker = højde-intervaller á 5 cm, kolonner = vægt-intervaller á 5 kg */
+  var GRIDS = {
+    lower: { h0: 160, w0: 55, rows: [ // Bukser + nederdel: 160–189 cm, 55–89 kg
+      [34,34,36,38,40,42,44],
+      [34,34,36,38,40,42,44],
+      [34,36,38,38,40,42,44],
+      [36,36,38,40,42,44,44],
+      [36,38,38,40,42,44,44],
+      [38,38,40,40,42,44,44]
+    ]},
+    upper: { h0: 155, w0: 50, rows: [ // Blazere + skjorter: 155–189 cm, 50–89 kg
+      [34,34,36,38,40,42,44,44],
+      [34,34,36,38,40,42,44,44],
+      [34,34,36,38,40,40,42,44],
+      [34,34,36,38,38,40,42,44],
+      [34,34,36,38,38,40,42,44],
+      [34,34,36,36,38,38,40,42],
+      [34,34,36,36,38,40,40,42]
+    ]}
+  };
+
+  /* Justering i EU-point (+2 = én størrelse op).
+     adj[kropsform][pasform]; kropsform 0=smal/mindre, 1=proportionel, 2=kurvet/fyldig;
+     pasform 0=tætsiddende, 1=normal, 2=løs */
+  var MODELS = {
+    'Wide Leg':                { grid: 'lower', shape: 'hips', max: 44, adj: [[0,0,0],[0,0,0],[0,0,0]] },
+    'Straight Fit':            { grid: 'lower', shape: 'hips', max: 44, adj: [[0,0,2],[0,0,2],[0,0,2]] },
+    'Flare Pants':             { grid: 'lower', shape: 'hips', max: 44, adj: [[0,2,4],[0,2,4],[2,2,4]] },
+    'Skirt':                   { grid: 'lower', shape: 'hips', max: 42, adj: [[0,2,4],[0,2,4],[0,2,4]] },
+    'Fitted Blazer':           { grid: 'upper', shape: 'bust', max: 44, adj: [[0,0,2],[0,0,2],[0,2,4]] },
+    'Regular Blazer':          { grid: 'upper', shape: 'bust', max: 44, adj: [[-4,-2,0],[-4,-2,0],[-2,0,2]] },
+    'Oversized Blazer':        { grid: 'upper', shape: 'bust', max: 42, adj: [[-4,-2,0],[-4,-2,0],[-4,-2,2]] },
+    'Cropped Double-Breasted': { grid: 'upper', shape: 'bust', max: 44, adj: [[0,0,2],[0,0,2],[0,2,4]] },
+    'Design 5 Jacket':         { grid: 'upper', shape: 'bust', max: 42, adj: [[0,0,4],[0,0,4],[0,2,4]] },
+    'Fitted Shirt':            { grid: 'upper', shape: 'bust', max: 46, adj: [[0,0,2],[0,0,2],[2,2,4]] },
+    'Statement Shirt':         { grid: 'upper', shape: 'bust', max: 46, adj: [[-4,-2,0],[-4,-2,0],[-2,0,2]] }
+  };
+
+  var MIN_SIZE = 34;
+  var ALPHA = { 34: 'XS', 36: 'S', 38: 'M', 40: 'L', 42: 'XL', 44: 'XXL', 46: '3XL' };
+
+  /* Produktets mål pr. størrelse [34,36,38,40,42,44,46]; null = findes ikke */
+  var MEASUREMENTS = {
+    'Wide Leg': [
+      ['Taljevidde', [75,79,83,87,91,95,null]],
+      ['Hoftevidde', [101,105,109,113,117,121,null]],
+      ['Ydre benlængde', [116.5,116.5,117,117.5,118,118.5,null]]
+    ],
+    'Straight Fit': [
+      ['Taljevidde', [74,78,82,86,90,94,null]],
+      ['Hoftevidde', [96,100,104,108,112,116,null]],
+      ['Ydre benlængde', [109,109,109.5,110,110.5,111,null]]
+    ],
+    'Flare Pants': [
+      ['Taljevidde', [72,76,80,84,88,92,null]],
+      ['Hoftevidde', [89,93,97,101,105,109,null]],
+      ['Lårvidde', [57,59,61,63,65,67,null]],
+      ['Indvendig benlængde', [87,87,87,87,87,87,null]],
+      ['Benåbning (vidde)', [52,52.5,53,53.5,54,54.5,null]]
+    ],
+    'Skirt': [
+      ['Taljevidde', [70,74,78,82,86,null,null]],
+      ['Hoftevidde', [93,97,101,105,109,null,null]],
+      ['Længde bag', [40,41,42,43,44,null,null]]
+    ],
+    'Fitted Blazer': [
+      ['Skulderbredde', [39.8,41,42.2,43.4,44.6,45.8,null]],
+      ['Brystvidde', [92,96,100,104,108,112,null]],
+      ['Længde', [46.5,57.5,58.5,59.5,60.5,61.5,null]]
+    ],
+    'Regular Blazer': [
+      ['Skulderbredde', [41,43,45,47,49,51,null]],
+      ['Brystvidde', [100,104,108,114,120,126,null]],
+      ['Længde', [69.5,70.5,71.5,72.5,73.5,74.5,null]]
+    ],
+    'Oversized Blazer': [
+      ['Skulderbredde', [45,46,47,48,49,null,null]],
+      ['Brystvidde', [106,110,114,118,122,null,null]],
+      ['Længde', [73,74,75,76,77,null,null]]
+    ],
+    'Cropped Double-Breasted': [
+      ['Skulderbredde', [39.8,41,42.2,43.4,44.6,45.8,null]],
+      ['Brystvidde', [93,97,101,107,111,115,null]],
+      ['Længde', [59,60,61,62,63,64,null]]
+    ],
+    'Design 5 Jacket': [
+      ['Skulderbredde', [43,44,45,46,47,null,null]],
+      ['Brystvidde', [96,100,104,108,112,null,null]],
+      ['Taljevidde', [86,90,94,98,102,null,null]],
+      ['Hoftevidde', [97,101,105,109,113,null,null]],
+      ['Længde', [72,73,74,75,76,null,null]],
+      ['Ærmelængde', [62,63,64,65,66,null,null]]
+    ],
+    'Fitted Shirt': [
+      ['Brystvidde', [88,94,100,106,112,118,124]],
+      ['Taljevidde', [77,83,89,95,101,107,113]],
+      ['Skulderbredde', [39,40.5,42,43.5,45,46.5,48]],
+      ['Længde bag', [51.5,52.5,53.5,54.5,55.5,56.5,57.5]],
+      ['Ærmelængde', [60,60.55,61.1,61.65,62.2,62.75,63.2]]
+    ],
+    'Statement Shirt': [
+      ['Brystvidde', [100,106,112,118,124,130,136]],
+      ['Taljevidde', [101,107,114,121,128,135,142]],
+      ['Skulderbredde', [48,49.6,51.2,52.8,54.4,56,57.6]],
+      ['Længde bag', [71,72,73,74,75,76,77]],
+      ['Ærmelængde', [65,65.55,66.1,66.65,67.2,67.75,68.3]]
+    ]
+  };
+
+  var SHAPES = {
+    hips: { key: 'hips', legend: 'Hvordan vil du beskrive dine hofter?', intro: 'Sammenlign bredden af dine hofter med dine skuldre.', options: [
+      ['Smalle hofter', 'Smallere end skuldrene'],
+      ['Proportionelle hofter', 'Cirka som skuldrene'],
+      ['Kurvede hofter', 'Bredere end skuldrene']
+    ]},
+    bust: { key: 'bust', legend: 'Hvordan vil du beskrive dit bryst?', intro: 'Tænk på, hvordan skjorter og blazere plejer at sidde over brystet.', options: [
+      ['Mindre bryst', 'Sjældent stramt over brystet'],
+      ['Proportionelt bryst', 'Din normale størrelse passer'],
+      ['Fyldigt bryst', 'Kan stramme eller glippe']
+    ]}
+  };
+  var FITS = [
+    ['Tætsiddende', 'Tæt på kroppen'],
+    ['Normal', 'Som designet'],
+    ['Løs', 'Ekstra plads']
+  ];
+
+  /* ===== MOTOR ===== */
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  function recommend(modelName, height, weight, shapeIdx, fitIdx) {
+    var m = MODELS[modelName];
+    if (!m) return null;
+    var g = GRIDS[m.grid];
+    var h = Math.round(height), w = Math.round(weight);
+    var hi = Math.floor((h - g.h0) / 5), wi = Math.floor((w - g.w0) / 5);
+    var nRows = g.rows.length, nCols = g.rows[0].length;
+    var outOfRange = hi < 0 || hi >= nRows || wi < 0 || wi >= nCols;
+    var base = g.rows[clamp(hi, 0, nRows - 1)][clamp(wi, 0, nCols - 1)];
+    var raw = base + m.adj[shapeIdx][fitIdx];
+    var size = clamp(raw, MIN_SIZE, m.max);
+    return {
+      size: size,
+      alpha: ALPHA[size],
+      label: size + ' / ' + ALPHA[size],
+      base: base,
+      outOfRange: outOfRange,
+      overMax: raw > m.max,
+      range: { hMin: g.h0, hMax: g.h0 + nRows * 5 - 1, wMin: g.w0, wMax: g.w0 + nCols * 5 - 1 }
+    };
+  }
+
+  /* ===== SILHUETTER (tegnes som SVG) ===== */
+  // Halve bredder (fra midten) for en kjoleform-silhuet i et 80×100 felt
+  var BODY = { neck: 5, sh: 16, shr: 17, bust: 16, waist: 11, hip: 17.5, bottom: 15.5 };
+  var SHAPE_BODIES = {
+    hips: [ { hip: 13.5, bottom: 12 }, {}, { hip: 22.5, bottom: 19, waist: 11.5 } ],
+    bust: [ { bust: 14 }, {}, { bust: 20 } ]
+  };
+  // Hvilke niveauer tøjet dækker: bukser/nederdel fra taljen og ned, overdele fra skulder til hofte
+  var GARMENT = { lower: ['waistTop', 'waist', 'hip', 'bottom'], upper: ['shTop', 'sh', 'shr', 'bust', 'waist', 'hip'] };
+  var FIT_OFFSET = [0.7, 2.6, 5.2];
+
+  function r1(n) { return Math.round(n * 10) / 10; }
+  function body(over) { var b = {}, k; for (k in BODY) b[k] = BODY[k]; for (k in over || {}) b[k] = over[k]; return b; }
+  function curve(pts) { // Catmull-Rom → kubiske Bézier-kurver
+    var d = '';
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      d += ' C' + [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]].map(r1).join(' ');
+    }
+    return d;
+  }
+  function levelsFor(b) {
+    return { neckTop: [1, b.neck], neck: [9, b.neck + .3], shTop: [13, 10], sh: [17, b.sh], shr: [23, b.shr], bust: [36, b.bust],
+      waistTop: [47, b.waist + 1.2], waist: [52, b.waist], hip: [72, b.hip], bottom: [98, b.bottom] };
+  }
+  function formPath(b, off, keys) {
+    off = off || 0;
+    var L = levelsFor(b);
+    var levels = (keys || ['neckTop', 'neck', 'shTop', 'sh', 'shr', 'bust', 'waist', 'hip', 'bottom']).map(function (k) { return L[k]; });
+    var right = levels.map(function (l) { return [40 + l[1] + off, l[0]]; });
+    var left = levels.slice().reverse().map(function (l) { return [40 - l[1] - off, l[0]]; });
+    return 'M' + right[0].map(r1).join(' ') + curve(right) + ' L' + left[0].map(r1).join(' ') + curve(left) + ' Z';
+  }
+  function measureMark(y, half) { // målelinje med pile
+    var x1 = 40 - half - 3, x2 = 40 + half + 3;
+    return '<path class="dsf-sil-line" stroke-dasharray="1.6 1.4" d="M' + r1(x1) + ' ' + y + 'H' + r1(x2) + '"/>' +
+      '<path class="dsf-sil-mark" d="M' + r1(x1) + ' ' + y + 'l2.4 -1.6v3.2z M' + r1(x2) + ' ' + y + 'l-2.4 -1.6v3.2z"/>';
+  }
+  function bustContour(b) {
+    var depth = r1(Math.max(1, (b.bust - 12) * .7));
+    return '<path class="dsf-sil-contour" d="M38.5 37 Q' + r1(40 - b.bust * .55) + ' ' + r1(41 + depth) + ' ' + r1(40 - b.bust + 2) + ' 35"/>' +
+      '<path class="dsf-sil-contour" d="M41.5 37 Q' + r1(40 + b.bust * .55) + ' ' + r1(41 + depth) + ' ' + r1(40 + b.bust - 2) + ' 35"/>';
+  }
+  function svgWrap(inner) { return '<svg viewBox="0 0 80 100" aria-hidden="true" focusable="false">' + inner + '</svg>'; }
+
+  function shapeSVG(kind, idx) {
+    var b = body(SHAPE_BODIES[kind][idx]);
+    var inner = '<path class="dsf-sil-body" d="' + formPath(b) + '"/>';
+    if (kind === 'bust') inner += bustContour(b) + measureMark(36, b.bust);
+    else inner += measureMark(72, b.hip) + '<path class="dsf-sil-line" stroke-dasharray="1.6 1.4" opacity=".35" d="M' + r1(40 - b.shr - 3) + ' 21H' + r1(40 + b.shr + 3) + '"/>';
+    return svgWrap(inner);
+  }
+  function fitSVG(gridType, idx) {
+    var b = body();
+    return svgWrap(
+      '<path class="dsf-sil-body" d="' + formPath(b) + '"/>' +
+      '<path class="dsf-sil-garment" d="' + formPath(b, FIT_OFFSET[idx], GARMENT[gridType]) + '"/>'
+    );
+  }
+
+  /* ===== UI ===== */
+  /* Gem besvarelsen i Google Sheet (anonymt: ingen kunde-id, e-mail eller cookies) */
+  function logToSheet(url, data) {
+    if (!url || !/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) return;
+    try {
+      data.page = location.pathname;
+      data.locale = (window.Shopify && Shopify.locale) || document.documentElement.lang || '';
+      data.country = (window.Shopify && Shopify.country) || '';
+      data.device = window.matchMedia('(max-width: 749px)').matches ? 'Mobil' : 'Desktop';
+      var body = JSON.stringify(data);
+      // text/plain undgår CORS-preflight, som Apps Script ikke understøtter
+      if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain;charset=utf-8' }))) return;
+      fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body });
+    } catch (e) {}
+  }
+
+  var STORE = 'donna-size-finder';
+  function load() { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; } }
+  function save(d) { try { localStorage.setItem(STORE, JSON.stringify(d)); } catch (e) {} }
+  function fmt(n) { return String(Math.round(n * 10) / 10).replace('.', ','); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function cardHTML(name, idx, title, sub, svg) {
+    return '<label class="dsf-card"><input type="radio" name="' + name + '" value="' + idx + '">' +
+      '<span class="dsf-card-inner"><span class="dsf-card-img">' + svg + '</span>' +
+      '<span class="dsf-card-text"><b>' + title + '</b><small>' + sub + '</small></span></span></label>';
+  }
+
+  // Navn på delen, som kunden ser den (fx i jakkesæt)
+  function partName(name, m) {
+    if (/Shirt/.test(name)) return 'Skjorte';
+    if (/Skirt/.test(name)) return 'Nederdel';
+    if (/Jacket/.test(name)) return 'Jakke';
+    return m.grid === 'lower' ? 'Bukser' : 'Blazer';
+  }
+  function joinDa(list) { return list.length < 2 ? list.join('') : list.slice(0, -1).join(', ') + ' og ' + list[list.length - 1]; }
+
+  // En gruppe kort (ét spørgsmål). Ved flere grupper på samme trin får hver gruppe sin egen overskrift.
+  function groupHTML(id, name, heading, hint, cards, showHeading) {
+    return '<div class="dsf-group" role="radiogroup" data-dsf-group="' + name + '" ' +
+      (showHeading ? 'aria-labelledby="' + id + '"' : 'aria-label="' + esc(heading) + '"') + '>' +
+      (showHeading ? '<p class="dsf-group-title" id="' + id + '">' + esc(heading) + '</p>' + (hint ? '<p class="dsf-group-hint">' + esc(hint) + '</p>' : '') : '') +
+      '<div class="dsf-cards">' + cards + '</div></div>';
+  }
+
+  function init(root) {
+    if (root.__dsf) return;
+    root.__dsf = true;
+
+    // Én model, eller to adskilt med | (jakkesæt: blazer + bukser)
+    var items = [];
+    (root.getAttribute('data-dsf-model') || '').split('|').forEach(function (n) {
+      n = n.trim();
+      if (!n) return;
+      if (MODELS[n]) items.push({ name: n, m: MODELS[n], part: partName(n, MODELS[n]) });
+      else console.warn('[DONNA Size Finder] Ukendt model i metafelt:', n);
+    });
+    if (!items.length) { root.hidden = true; return; }
+    var multi = items.length > 1;
+    var shapeKinds = [];
+    items.forEach(function (it) { if (shapeKinds.indexOf(it.m.shape) < 0) shapeKinds.push(it.m.shape); });
+
+    var title = root.getAttribute('data-dsf-title') || items[0].name;
+    var dialog = root.querySelector('dialog');
+    var uid = root.getAttribute('data-dsf-uid') || (dialog && dialog.id) || 'dsf';
+    var form = root.querySelector('[data-dsf-form]');
+    var bodyEl = root.querySelector('[data-dsf-body]');
+    var errorEl = root.querySelector('[data-dsf-error]');
+    var steps = root.querySelectorAll('[data-dsf-step]');
+    var progress = root.querySelectorAll('[data-dsf-progress] li');
+    var prevBtn = root.querySelector('[data-dsf-prev]');
+    var nextBtn = root.querySelector('[data-dsf-next]');
+    var step = 1, advanceTimer;
+    var inline = !dialog;
+
+    var shapeNames = shapeKinds.map(function (k) { return 'shape-' + k; });
+    var fitNames = items.map(function (it, i) { return 'fit-' + i; });
+    var partsLower = items.map(function (it) { return it.part.toLowerCase(); });
+
+    // Trin 1
+    root.querySelector('[data-dsf-intro]').innerHTML = multi
+      ? 'Vi bruger din højde og vægt til at finde din størrelse i både ' + esc(joinDa(partsLower)) + ' til <strong>' + esc(title) + '</strong>.'
+      : 'Vi bruger din højde og vægt til at finde den størrelse i <strong>' + esc(title) + '</strong>, der passer dig bedst.';
+
+    // Trin 2: kropsform (bryst og/eller hofter)
+    var twoShapes = shapeKinds.length > 1;
+    root.querySelector('[data-dsf-shape-title]').textContent = twoShapes ? 'Hvordan vil du beskrive din krop?' : SHAPES[shapeKinds[0]].legend;
+    root.querySelector('[data-dsf-shape-intro]').textContent = twoShapes
+      ? 'Svar på begge spørgsmål, så vi kan ramme både ' + joinDa(partsLower) + '.'
+      : SHAPES[shapeKinds[0]].intro;
+    root.querySelector('[data-dsf-shape-groups]').innerHTML = shapeKinds.map(function (k) {
+      var sh = SHAPES[k];
+      var cards = sh.options.map(function (o, i) { return cardHTML('shape-' + k, i, o[0], o[1], shapeSVG(k, i)); }).join('');
+      return groupHTML(uid + '-shape-' + k, 'shape-' + k, sh.legend, sh.intro, cards, twoShapes);
+    }).join('');
+
+    // Trin 3: pasform (én pr. del)
+    root.querySelector('[data-dsf-fit-intro]').textContent = multi
+      ? 'Vælg pasform for hver del. Du må gerne vælge forskelligt.'
+      : 'Vælg den pasform, du foretrækker i denne model.';
+    root.querySelector('[data-dsf-fit-groups]').innerHTML = items.map(function (it, i) {
+      var cards = FITS.map(function (o, j) { return cardHTML('fit-' + i, j, o[0], o[1], fitSVG(it.m.grid, j)); }).join('');
+      return groupHTML(uid + '-fit-' + i, 'fit-' + i, it.part, '', cards, multi);
+    }).join('');
+
+    function checked(name) { return form.querySelector('input[name="' + name + '"]:checked'); }
+    function check(name, value) { var el = form.querySelector('input[name="' + name + '"][value="' + value + '"]'); if (el) el.checked = true; }
+    function num(v) { return parseFloat(String(v).replace(',', '.')); }
+    function setError(msg) { errorEl.textContent = msg || ''; errorEl.hidden = !msg; }
+    function stepNames(n) { return n === 2 ? shapeNames : n === 3 ? fitNames : []; }
+    function firstMissing(n) { return stepNames(n).filter(function (name) { return !checked(name); })[0]; }
+    function scrollToGroup(name) {
+      var g = form.querySelector('[data-dsf-group="' + name + '"]');
+      if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function prefill() {
+      var d = load();
+      form.height.value = d.height || '';
+      form.weight.value = d.weight || '';
+      form.querySelectorAll('input[type=radio]').forEach(function (i) { i.checked = false; });
+      shapeKinds.forEach(function (k) { if (d[k] != null) check('shape-' + k, d[k]); });
+      items.forEach(function (it, i) {
+        var f = d['fit_' + it.m.grid] != null ? d['fit_' + it.m.grid] : d.fit;
+        if (f != null) check('fit-' + i, f);
+      });
+    }
+
+    function go(n, quiet) {
+      clearTimeout(advanceTimer);
+      step = n;
+      setError('');
+      steps.forEach(function (s) { s.hidden = +s.getAttribute('data-dsf-step') !== n; });
+      progress.forEach(function (li, i) {
+        li.classList.toggle('is-done', i + 1 < n);
+        li.classList.toggle('is-current', i + 1 === n);
+        if (i + 1 === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      });
+      prevBtn.hidden = n === 1;
+      prevBtn.textContent = n === 4 ? 'Ret mine svar' : 'Tilbage';
+      nextBtn.textContent = n === 3 ? (multi ? 'Se mine størrelser' : 'Se min størrelse') : n === 4 ? 'Luk' : 'Næste';
+      nextBtn.hidden = inline && n === 4; // inline: dit eget drawer lukker sig selv
+      bodyEl.scrollTop = 0;
+      if (quiet) return; // ingen fokus/scroll ved første visning
+      if (inline && root.getBoundingClientRect().top < 0) root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var focusEl = root.querySelector('[data-dsf-step="' + n + '"] [tabindex="-1"]');
+      if (n === 1) { if (!form.height.value) focusEl = form.height; }
+      if (focusEl) setTimeout(function () { focusEl.focus({ preventScroll: true }); }, 50);
+    }
+
+    function next() {
+      if (step === 1) {
+        var h = num(form.height.value), w = num(form.weight.value);
+        if (!(h >= 140 && h <= 210)) { setError('Indtast din højde i cm (140–210).'); form.height.focus(); return; }
+        if (!(w >= 35 && w <= 150)) { setError('Indtast din vægt i kg (35–150).'); form.weight.focus(); return; }
+        return go(2);
+      }
+      if (step === 2 || step === 3) {
+        var missing = firstMissing(step);
+        if (missing) {
+          setError(step === 2
+            ? (twoShapes ? 'Svar på begge spørgsmål om kropsform.' : 'Vælg den kropsform, der passer bedst på dig.')
+            : (multi ? 'Vælg pasform for både ' + joinDa(partsLower) + '.' : 'Vælg hvordan du kan lide, at den sidder.'));
+          scrollToGroup(missing);
+          return;
+        }
+        return step === 2 ? go(3) : showResult();
+      }
+      if (step === 4 && dialog) dialog.close();
+    }
+
+    function showResult() {
+      var h = num(form.height.value), w = num(form.weight.value);
+      var d = load();
+      d.height = Math.round(h); d.weight = Math.round(w);
+      shapeKinds.forEach(function (k) { d[k] = +checked('shape-' + k).value; });
+
+      var results = items.map(function (it, i) {
+        var shapeIdx = +checked('shape-' + it.m.shape).value;
+        var fitIdx = +checked('fit-' + i).value;
+        d['fit_' + it.m.grid] = fitIdx; d.fit = fitIdx;
+        return { it: it, shapeIdx: shapeIdx, fitIdx: fitIdx, r: recommend(it.name, h, w, shapeIdx, fitIdx) };
+      });
+      save(d);
+
+      // Størrelser
+      root.querySelector('[data-dsf-results]').innerHTML = multi
+        ? '<div class="dsf-results--multi">' + results.map(function (x) {
+            return '<div class="dsf-result-item"><p class="dsf-result-part">' + esc(x.it.part) + '</p>' +
+              '<p class="dsf-result-size">' + esc(x.r.label) + '</p>' +
+              '<p class="dsf-result-model">' + esc(x.it.name) + '</p></div>';
+          }).join('') + '</div><p class="dsf-result-model">til ' + esc(title) + '</p>'
+        : '<p class="dsf-result-size">' + esc(results[0].r.label) + '</p><p class="dsf-result-model">i ' + esc(title) + '</p>';
+
+      // Svar som chips
+      var chips = [Math.round(h) + ' cm', Math.round(w) + ' kg'];
+      shapeKinds.forEach(function (k) { chips.push(SHAPES[k].options[d[k]][0]); });
+      results.forEach(function (x) { chips.push(multi ? x.it.part + ': ' + FITS[x.fitIdx][0].toLowerCase() : FITS[x.fitIdx][0] + ' pasform'); });
+      root.querySelector('[data-dsf-summary]').innerHTML = chips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+
+      // Bemærkninger
+      var notes = [];
+      var out = results.filter(function (x) { return x.r.outOfRange; });
+      var over = results.filter(function (x) { return x.r.overMax; });
+      if (out.length) {
+        var rg = out[0].r.range;
+        notes.push(multi
+          ? 'Dine mål ligger uden for det, vi har testet ' + joinDa(out.map(function (x) { return x.it.part.toLowerCase(); })) + ' på. Se anbefalingen som et udgangspunkt, og kontakt os gerne for personlig vejledning.'
+          : 'Dine mål ligger uden for det, vi har testet modellen på (' + rg.hMin + '–' + rg.hMax + ' cm, ' + rg.wMin + '–' + rg.wMax + ' kg). Se anbefalingen som et udgangspunkt, og kontakt os gerne for personlig vejledning.');
+      }
+      if (over.length) {
+        notes.push('Ud fra dine svar kan du have brug for mere plads, end vores største størrelse ' +
+          (multi ? 'i ' + joinDa(over.map(function (x) { return x.it.part.toLowerCase(); })) + ' ' : 'i denne model ') +
+          'giver. Tjek målene nedenfor, eller kontakt os gerne.');
+      }
+      var note = root.querySelector('[data-dsf-note]');
+      note.textContent = notes.join(' ');
+      note.hidden = !notes.length;
+
+      // Produktmål for hver del
+      var measureHTML = results.map(function (x) {
+        var idx = (x.r.size - 34) / 2;
+        var rows = (MEASUREMENTS[x.it.name] || []).filter(function (m) { return m[1][idx] != null; });
+        if (!rows.length) return '';
+        return '<div class="dsf-measure"><p class="dsf-label">' + esc((multi ? x.it.part + ' · mål i str. ' : 'Produktets mål i str. ') + x.r.label) + '</p>' +
+          '<table class="dsf-table"><tbody>' + rows.map(function (m) {
+            return '<tr><th scope="row">' + m[0] + '</th><td>' + fmt(m[1][idx]) + ' cm</td></tr>';
+          }).join('') + '</tbody></table></div>';
+      }).join('');
+      root.querySelector('[data-dsf-measures]').innerHTML = measureHTML
+        ? measureHTML + '<p class="dsf-small dsf-measure-note">Målene er produktets mål (ikke kropsmål) og kan afvige ±1 cm.</p>'
+        : '';
+
+      // Én række pr. del i Google Sheet
+      var sheetUrl = root.getAttribute('data-dsf-sheet-url');
+      results.forEach(function (x) {
+        logToSheet(sheetUrl, {
+          source: 'donna-size-finder',
+          product: title,
+          productId: root.getAttribute('data-dsf-product-id') || '',
+          model: x.it.name,
+          height: Math.round(h),
+          weight: Math.round(w),
+          shape: SHAPES[x.it.m.shape].options[x.shapeIdx][0],
+          fit: FITS[x.fitIdx][0],
+          size: x.r.size,
+          label: x.r.label,
+          base: x.r.base,
+          outOfRange: x.r.outOfRange,
+          overMax: x.r.overMax
+        });
+      });
+
+      root.dispatchEvent(new CustomEvent('sizefinder:result', { bubbles: true, detail: {
+        product: title,
+        productId: root.getAttribute('data-dsf-product-id') || '',
+        results: results.map(function (x) { return { part: x.it.part, model: x.it.name, size: x.r.size, label: x.r.label }; })
+      }}));
+
+      go(4);
+    }
+
+    root.__dsfReset = function () { prefill(); go(1, true); };
+    if (dialog) {
+      root.querySelector('[data-dsf-open]').addEventListener('click', function () {
+        prefill(); go(1);
+        if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
+        document.documentElement.style.overflow = 'hidden';
+      });
+      root.querySelectorAll('[data-dsf-close]').forEach(function (b) { b.addEventListener('click', function () { dialog.close(); }); });
+      dialog.addEventListener('close', function () { clearTimeout(advanceTimer); document.documentElement.style.overflow = ''; });
+      dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); }); // klik på baggrund
+    } else {
+      root.__dsfReset(); // inline: vis trin 1 med det samme
+    }
+
+    nextBtn.addEventListener('click', next);
+    prevBtn.addEventListener('click', function () { go(step === 4 ? 1 : step - 1); });
+    form.addEventListener('submit', function (e) { e.preventDefault(); next(); }); // Enter i felterne
+    form.addEventListener('click', function (e) { // gå videre, når alle spørgsmål på trinnet er besvaret
+      if (e.target.type !== 'radio') return;
+      setError('');
+      clearTimeout(advanceTimer);
+      var missing = firstMissing(step);
+      advanceTimer = setTimeout(function () {
+        if (missing) scrollToGroup(missing); else next();
+      }, missing ? 250 : 350);
+    });
+  }
+
+  /* ===== PLACEHOLDERS: <div data-sizefinder></div> ===== */
+  function readConfig() {
+    var el = document.querySelector('script[data-dsf-config]');
+    try { return el ? JSON.parse(el.textContent) : {}; } catch (e) { return {}; }
+  }
+  var mountCounter = 0;
+  function mount(ph) {
+    if (ph.querySelector(':scope > .dsf')) return; // allerede monteret
+    var tpl = document.querySelector('template[data-dsf-template]');
+    if (!tpl) return;
+    var cfg = readConfig();
+    var models = ph.getAttribute('data-model') || cfg.models || '';
+    if (!String(models).trim()) { ph.hidden = true; return; } // intet produkt/metafelt → vis intet
+    ph.hidden = false;
+    var root = document.createElement('div');
+    root.className = 'dsf';
+    root.setAttribute('data-dsf-model', models);
+    root.setAttribute('data-dsf-title', ph.getAttribute('data-title') || cfg.title || '');
+    root.setAttribute('data-dsf-product-id', ph.getAttribute('data-product-id') || (cfg.productId != null ? String(cfg.productId) : ''));
+    root.setAttribute('data-dsf-sheet-url', ph.hasAttribute('data-sheet-url') ? ph.getAttribute('data-sheet-url') : (cfg.sheetUrl || ''));
+    var uid = 'dsf-' + (++mountCounter);
+    root.setAttribute('data-dsf-uid', uid);
+    root.innerHTML = tpl.innerHTML
+      .split('__ID__').join(uid)
+      .split('__LABEL__').join(esc(ph.getAttribute('data-label') || cfg.label || 'Find din størrelse'));
+    if (ph.getAttribute('data-mode') !== 'button') {
+      // Inline: kun selve indholdet (progressbar, trin, knapper) – uden knap, drawer og overskrift
+      var panel = root.querySelector('.dsf-panel');
+      var head = panel.querySelector('.dsf-head');
+      if (head) head.remove();
+      root.innerHTML = '';
+      root.appendChild(panel);
+      root.classList.add('dsf--inline');
+    }
+    ph.appendChild(root);
+    init(root);
+  }
+  function mountAll(scope) {
+    (scope && scope.querySelectorAll ? scope : document).querySelectorAll('[data-sizefinder]').forEach(mount);
+  }
+
+  function resetAll(scope) {
+    (scope && scope.querySelectorAll ? scope : document).querySelectorAll('.dsf').forEach(function (r) { if (r.__dsfReset) r.__dsfReset(); });
+  }
+
+  window.DonnaSizeFinder = { recommend: recommend, MODELS: MODELS, mount: mountAll, reset: resetAll };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { mountAll(); });
+  else mountAll();
+  // Theme-editoren og sektioner, der genindlæses (fx når en variant skiftes)
+  document.addEventListener('shopify:section:load', function (e) { mountAll(e.target); });
+  var pending = false;
+  new MutationObserver(function () {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(function () { pending = false; mountAll(); });
+  }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>

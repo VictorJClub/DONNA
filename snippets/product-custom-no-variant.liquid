@@ -720,6 +720,8 @@
 
                   <div class="product-information-drawer__viewport" data-product-information-drawer-viewport>
                     <div class="product-information-drawer__content product-information-drawer__content--restrict-top-space">
+                      {%- comment -%} DONNA Size Finder (vises kun for produkter med custom.size_finder_model) {%- endcomment -%}
+                      {%- render 'donna-size-finder-slot', product: product -%}
                       {% if text != blank %}
                         <div class="rte">
                           {{ text }}

@@ -1,0 +1,20 @@
+{%- comment -%}
+  DONNA Size Finder – placeholder for et bestemt produkt (fx inde i Størrelsesguide-draweret).
+  Brug:  {% render 'donna-size-finder-slot', product: product %}
+  Viser intet, hvis produktet ikke har metafeltet custom.size_finder_model.
+  Selve size-finderen indlæses én gang i layout/theme.liquid:  {% render 'donna-size-finder' %}
+{%- endcomment -%}
+{%- liquid
+  assign dsf_m1 = product.metafields.custom.size_finder_model.value | strip
+  assign dsf_m2 = product.metafields.custom.size_finder_model_2.value | strip
+  assign dsf_models = ''
+  if dsf_m1 != blank
+    assign dsf_models = dsf_m1
+    if dsf_m2 != blank and dsf_m2 != dsf_m1
+      assign dsf_models = dsf_m1 | append: '|' | append: dsf_m2
+    endif
+  endif
+-%}
+{%- if dsf_models != blank -%}
+  <div class="donna-size-finder-slot" data-sizefinder data-model="{{ dsf_models | escape }}" data-title="{{ product.title | escape }}" data-product-id="{{ product.id }}"></div>
+{%- endif -%}
