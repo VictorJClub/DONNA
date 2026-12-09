@@ -19,11 +19,12 @@
   # Højre: modelnavn præcis som i size-finderen / Excel-arket.
   # Stilarter, der ikke står her, får ingen size-finder.
   assign dsf_map = 'suit pants i=Straight Fit;suit pants iv=Wide Leg;suit pants flare=Flare Pants;suit skirt ii=Skirt;suit skirt iii=Skirt;statement shirt=Statement Shirt;sculpted shirt=Fitted Shirt;blazer i=Regular Blazer;blazer ii=Oversized Blazer;blazer iii=Cropped Double-Breasted;blazer iv=Fitted Blazer;blazer v=Design 5 Jacket'
-  # Gæt ud fra produktbeskrivelserne (ret hvis forkert):
-  #   Blazer I "klassisk enkeltradet" → Regular Blazer, Blazer II "boxy" → Oversized Blazer,
-  #   Blazer III dobbeltradet → Cropped Double-Breasted, Blazer IV "kort, figursyet" → Fitted Blazer,
-  #   Blazer V → Design 5 Jacket, Suit Pants IV "bredt fald" → Wide Leg, Sculpted Shirt → Fitted Shirt
   assign dsf_map = dsf_map | split: ';'
+
+  # ===== JAKKESÆT → MODELLER (reserve) =====
+  # Bruges kun hvis et jakkesæt ikke har delene i "Bundle samlet sæt" (custom.bundle_product).
+  # Blazer først, så bukser/nederdel, adskilt af +.
+  assign dsf_suits = 'suit i=Regular Blazer+Straight Fit;suit ii=Oversized Blazer+Skirt;suit iii=Cropped Double-Breasted+Skirt;suit iv=Fitted Blazer+Wide Leg;suit v=Regular Blazer+Straight Fit;suit vi=Regular Blazer+Skirt;suit vii=Cropped Double-Breasted+Wide Leg;suit ix=Oversized Blazer+Skirt;suit x=Oversized Blazer+Wide Leg;suit xi=Design 5 Jacket+Flare Pants;suit xii=Fitted Blazer+Flare Pants' | split: ';'
 
   assign dsf_models = ''
   assign dsf_parts = ''
@@ -82,6 +83,21 @@
         endif
       endfor
     endfor
+
+    # Reserve: jakkesæt uden "Bundle samlet sæt"
+    if dsf_models == blank
+      assign dsf_suit = product.title | split: '–' | first | split: ' - ' | first | strip | downcase
+      for dsf_entry in dsf_suits
+        assign dsf_key = dsf_entry | split: '=' | first | strip
+        if dsf_key == dsf_suit
+          assign dsf_pair = dsf_entry | split: '=' | last | split: '+'
+          assign dsf_models = dsf_pair | join: '|'
+          assign dsf_parts = ''
+          assign dsf_targets = ''
+          break
+        endif
+      endfor
+    endif
   endif
 -%}
 {%- if dsf_models != blank -%}
